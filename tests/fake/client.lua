@@ -721,8 +721,9 @@ end
 
 -- The "Current Priority" preview icons on the open settings page, left to right as the player
 -- sees them: { icon = FileDataID, x =, y = } with the offset of each icon's top left corner.
--- A preview icon is a frame (not a button) that shows an icon and a tooltip on hover.
-local function previewFrames(self)
+-- A preview icon is a frame (not a button) that shows an icon and a tooltip on hover. On a page
+-- with several rows, `heading` picks the row laid out below the heading with that text.
+local function previewFrames(self, heading)
   local category = self.displayedSettingsCategory()
   if not category then error("the settings panel isn't open", 3) end
   local found, root = {}, nil
@@ -731,6 +732,7 @@ local function previewFrames(self)
       for _, texture in ipairs(Widgets.textures(frame)) do
         if texture:IsVisible() and type(texture:GetTexture()) == "number" then
           local origin, x, y = Widgets.topLeftOffset(frame)
+          if heading and not (origin.GetText and origin:GetText() == heading) then break end
           if root and origin ~= root then error("the preview icons aren't laid out in one row", 3) end
           root = origin
           table.insert(found, { frame = frame, icon = texture:GetTexture(), x = x, y = y })
@@ -746,9 +748,9 @@ local function previewFrames(self)
   return found
 end
 
-function Client:previewIcons()
+function Client:previewIcons(heading)
   local icons = {}
-  for i, found in ipairs(previewFrames(self)) do
+  for i, found in ipairs(previewFrames(self, heading)) do
     icons[i] = { icon = found.icon, x = found.x, y = found.y }
   end
   return icons

@@ -70,6 +70,11 @@ L["Eat the food that restores the least health first and keep the better food fo
 L["Weakest Drink First"] = "Weakest Drink First"
 L["Drink what restores the least mana first and keep the better drinks for later. Meant for leveling. Any drink in your bags counts, whatever its level. Conjured drinks still go first, the weakest one first."] =
 "Drink what restores the least mana first and keep the better drinks for later. Meant for leveling. Any drink in your bags counts, whatever its level. Conjured drinks still go first, the weakest one first."
+L["Eats the best food and drinks the best drink with one press, with settings of its own."] =
+"Eats the best food and drinks the best drink with one press, with settings of its own."
+L["Create the AutoFoodDrink macro"] = "Create the AutoFoodDrink macro"
+L["Create an AutoFoodDrink macro that eats your best food and drinks your best drink with one press. It takes one of your general macro slots; untick it to delete the macro."] =
+"Create an AutoFoodDrink macro that eats your best food and drinks your best drink with one press. It takes one of your general macro slots; untick it to delete the macro."
 L["Go back to your first heal once its cooldown is over"] = "Go back to your first heal once its cooldown is over"
 L["If you don't press the macro for as long as your first heal's cooldown (talents included), the macro starts over with it. Works when the first heal is a spell or a Healthstone. A later heal with a longer cooldown can still make the macro wait."] =
 "If you don't press the macro for as long as your first heal's cooldown (talents included), the macro starts over with it. Works when the first heal is a spell or a Healthstone. A later heal with a longer cooldown can still make the macro wait."
@@ -145,6 +150,7 @@ L["AutoPotion"] = "AutoPotion"   -- DO NOT TRANSLATE
 L["AutoBandage"] = "AutoBandage" -- DO NOT TRANSLATE
 L["AutoFood"] = "AutoFood"       -- DO NOT TRANSLATE
 L["AutoDrink"] = "AutoDrink"     -- DO NOT TRANSLATE
+L["AutoFoodDrink"] = "AutoFoodDrink" -- DO NOT TRANSLATE
 L["AutoManaPotion"] = "AutoManaPotion" -- DO NOT TRANSLATE
 L["AutoManaGem"] = "AutoManaGem" -- DO NOT TRANSLATE
 

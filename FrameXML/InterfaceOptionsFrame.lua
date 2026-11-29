@@ -131,6 +131,7 @@ function ham.settingsFrame:OnEvent(event, addOnName)
 		ham.manaPotionSettingsFrame:InitializeOptions()
 		ham.foodSettingsFrame:InitializeOptions()
 		ham.drinkSettingsFrame:InitializeOptions()
+		ham.foodDrinkSettingsFrame:InitializeOptions()
 		ham.bandageSettingsFrame:InitializeOptions()
 	end
 	if event == "PLAYER_LOGIN" then
@@ -472,9 +473,14 @@ function ham.settingsFrame:InitializeOptions()
 	btn:SetScript("OnClick", function()
 		local deleteManaGemPending = (ham.options and ham.options.separateManaGemMacro)
 			or (HAMDB and HAMDB.deleteManaGemMacroPending)
+		local deleteFoodDrinkPending = (ham.options and ham.options.foodDrinkMacro)
+			or (HAMDB and HAMDB.deleteFoodDrinkMacroPending)
 		HAMDB = CopyTable(ham.defaults)
 		if deleteManaGemPending and ham.scheduleManaGemMacroDelete then
 			ham.scheduleManaGemMacroDelete()
+		end
+		if deleteFoodDrinkPending then
+			ham.scheduleFoodDrinkMacroDelete()
 		end
 		ham.refreshOptions()
 		self:refreshCheckboxes()

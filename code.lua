@@ -6,6 +6,7 @@ local foodMacroName = L["AutoFood"] or "AutoFood"
 local drinkMacroName = L["AutoDrink"] or "AutoDrink"
 local manaPotionMacroName = L["AutoManaPotion"] or "AutoManaPotion"
 local manaGemMacroName = L["AutoManaGem"] or "AutoManaGem"
+local foodDrinkMacroName = L["AutoFoodDrink"] or "AutoFoodDrink"
 
 local function isInInstancedPvP()
   if not ham.isRetail then return false end
@@ -415,38 +416,43 @@ local function buildBandageMacroString()
   return "#showtooltip\n/use [@player] " .. sequence[1]
 end
 
--- Build food macro string (highest available food first)
-local function buildFoodMacroString()
-  local sequence = {}
-  local food = ham.getFood()
-  for _, item in ipairs(food) do
-    if item.getCount() > 0 then
-      table.insert(sequence, "item:" .. tostring(item.getId()))
-      break
+-- The first item of a priority list (best first) that is in the bags, or nil.
+local function firstInBags(list)
+  for _, item in ipairs(list) do
+    if item.getCount() > 0 then return item end
+  end
+  return nil
+end
+
+-- A macro that uses each of these items (nils skipped, an item that came before skipped too) on
+-- the player, one /use line each in this order; "#showtooltip" alone without any.
+local function buildUseMacroString(...)
+  local lines, used = { "#showtooltip" }, {}
+  for i = 1, select("#", ...) do
+    local item = select(i, ...)
+    if item and not used[item.getId()] then
+      used[item.getId()] = true
+      table.insert(lines, "/use [@player] item:" .. tostring(item.getId()))
     end
   end
+  return table.concat(lines, "\n")
+end
 
-  if #sequence == 0 then
-    return "#showtooltip"
-  end
-  return "#showtooltip\n/use [@player] " .. sequence[1]
+-- Build food macro string (highest available food first)
+local function buildFoodMacroString()
+  return buildUseMacroString(firstInBags(ham.getFood()))
 end
 
 -- Build drink macro string (highest available drink first)
 local function buildDrinkMacroString()
-  local sequence = {}
-  local drink = ham.getDrink()
-  for _, item in ipairs(drink) do
-    if item.getCount() > 0 then
-      table.insert(sequence, "item:" .. tostring(item.getId()))
-      break
-    end
-  end
+  return buildUseMacroString(firstInBags(ham.getDrink()))
+end
 
-  if #sequence == 0 then
-    return "#showtooltip"
-  end
-  return "#showtooltip\n/use [@player] " .. sequence[1]
+-- The food-and-drink macro: the best food, then the best drink, each picked with its own
+-- settings. A dual-restore item that is both is used once.
+local function buildFoodDrinkMacroString()
+  local settings = ham.FOOD_DRINK_SETTINGS
+  return buildUseMacroString(firstInBags(ham.getFood(settings)), firstInBags(ham.getDrink(settings)))
 end
 
 local manaCooldownTimer = nil
@@ -677,6 +683,26 @@ function ham.updateManaGemMacro()
   end
 end
 
+function ham.scheduleFoodDrinkMacroDelete()
+  if HAMDB then
+    HAMDB.deleteFoodDrinkMacroPending = true
+  end
+end
+
+-- While the food-and-drink macro is on, every rebuild writes it; turning it off leaves a pending
+-- delete, which the next rebuild outside combat carries out, after a reload too.
+function ham.updateFoodDrinkMacro()
+  if ham.options and ham.options.foodDrinkMacro then
+    if HAMDB then HAMDB.deleteFoodDrinkMacroPending = nil end
+    writeMacro(foodDrinkMacroName, buildFoodDrinkMacroString())
+    return
+  end
+  if HAMDB and HAMDB.deleteFoodDrinkMacroPending then
+    HAMDB.deleteFoodDrinkMacroPending = nil
+    deleteMacro(foodDrinkMacroName)
+  end
+end
+
 -- A hidden page's preview is left alone: its OnShow refreshes it when the player opens it.
 local function isShown(page)
   return page.panel ~= nil and page.panel:IsVisible()
@@ -691,6 +717,7 @@ function ham.refreshPreviews()
   if isShown(ham.bandageSettingsFrame) then ham.bandageSettingsFrame:updateBandagePrio() end
   if isShown(ham.foodSettingsFrame) then ham.foodSettingsFrame:updateFoodPrio() end
   if isShown(ham.drinkSettingsFrame) then ham.drinkSettingsFrame:updateDrinkPrio() end
+  if isShown(ham.foodDrinkSettingsFrame) then ham.foodDrinkSettingsFrame:updatePrio() end
   if isShown(ham.manaPotionSettingsFrame) then ham.manaPotionSettingsFrame:updateManaPotionPrio() end
 end
 
@@ -700,6 +727,7 @@ local function rebuildMacros()
   ham.updateBandageMacro()
   ham.updateFoodMacro()
   ham.updateDrinkMacro()
+  ham.updateFoodDrinkMacro()
   ham.updateManaPotionMacro()
   ham.updateManaGemMacro()
 end
