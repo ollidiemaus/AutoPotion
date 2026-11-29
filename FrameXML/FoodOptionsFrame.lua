@@ -35,14 +35,15 @@ local BUFF_KIND_LABELS = {
 local BUFF_KIND_COLUMNS = 3
 local BUFF_KIND_COLUMN_WIDTH = 170
 
--- A box per buff kind of the flavor's buff food and drinks, in columns below `relativeTo`,
--- indented like the other refinements of "Include Buff Food" and greyed out while it's unticked.
--- Buff food with no ticked kind isn't eaten. Returns the first box of the last row (`relativeTo`
--- without kinds).
-function ham.foodSettingsFrame:createBuffKindBoxes(relativeTo)
+-- A box per buff kind of the flavor's buff food and drinks on `content`, in columns below
+-- `relativeTo`, indented like the other refinements of "Include Buff Food" and greyed out while
+-- it's unticked. They tick the kinds of a set of food and drink settings (ham.FOOD_SETTINGS when
+-- nil, Core/DB.lua). Buff food with no ticked kind isn't eaten. Returns the first box of the last
+-- row (`relativeTo` without kinds).
+function ham.createBuffKindBoxes(content, relativeTo, settings)
 	local rowStart = relativeTo
 	for i, kind in ipairs(ham.buffKindsOfFlavor()) do
-		local button = CreateFrame("CheckButton", nil, self.content, "InterfaceOptionsCheckButtonTemplate")
+		local button = CreateFrame("CheckButton", nil, content, "InterfaceOptionsCheckButtonTemplate")
 		local column = (i - 1) % BUFF_KIND_COLUMNS
 		if column == 0 then
 			button:SetPoint("TOPLEFT", rowStart, "BOTTOMLEFT", 0, 0)
@@ -52,7 +53,7 @@ function ham.foodSettingsFrame:createBuffKindBoxes(relativeTo)
 		end
 		button.Text:SetText(BUFF_KIND_LABELS[kind])
 		button:HookScript("OnClick", function(_, btn, down)
-			ham.setBuffKindWanted(kind, button:GetChecked())
+			ham.setBuffKindWanted(kind, button:GetChecked(), settings)
 			ham.refreshPreviews()
 			ham.requestMacroUpdate()
 		end)
@@ -67,8 +68,8 @@ function ham.foodSettingsFrame:createBuffKindBoxes(relativeTo)
 		button:HookScript("OnLeave", function(_, btn, down)
 			GameTooltip:Hide()
 		end)
-		ham.settingsFrame:trackCheckbox(button, function() return ham.isBuffKindWanted(kind) end)
-		ham.settingsFrame:trackEnabled(button, function() return ham.options.includeBuffFood end)
+		ham.settingsFrame:trackCheckbox(button, function() return ham.isBuffKindWanted(kind, settings) end)
+		ham.settingsFrame:trackEnabled(button, function() return ham.foodOption(settings, "includeBuffFood") end)
 	end
 	return rowStart
 end
@@ -153,7 +154,7 @@ function ham.foodSettingsFrame:InitializeOptions()
 	ham.settingsFrame:trackOptionCheckbox(onlyWhenMissingButton, "buffFoodOnlyWhenMissing")
 	ham.settingsFrame:trackEnabled(onlyWhenMissingButton, function() return ham.options.includeBuffFood end)
 
-	local lastBuffRow = self:createBuffKindBoxes(onlyWhenMissingButton)
+	local lastBuffRow = ham.createBuffKindBoxes(self.content, onlyWhenMissingButton)
 
 	-- weakest food first toggle (the food restoring the least health first, for leveling)
 	local weakestFoodButton = CreateFrame("CheckButton", nil, self.content, "InterfaceOptionsCheckButtonTemplate")

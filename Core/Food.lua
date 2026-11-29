@@ -968,9 +968,10 @@ function ham.weakestFirst(list, stat)
 end
 
 -- Return a prioritized list of food items for the current client, best first or, with "Weakest
--- Food First", weakest first, buff food placed by the food buff.
-function ham.getFood()
+-- Food First", weakest first, buff food placed by the food buff. `settings` is the set of food and
+-- drink settings to pick with (Core/DB.lua), ham.FOOD_SETTINGS when nil.
+function ham.getFood(settings)
   local list = ham.allFood()
-  if ham.options.weakestFoodFirst then list = ham.weakestFirst(list, "hp") end
-  return ham.orderBuffFood(list, ham.hasFoodBuff)
+  if ham.foodOption(settings, "weakestFoodFirst") then list = ham.weakestFirst(list, "hp") end
+  return ham.orderBuffFood(list, ham.hasFoodBuff, settings)
 end

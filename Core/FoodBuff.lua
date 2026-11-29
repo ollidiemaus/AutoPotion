@@ -197,10 +197,11 @@ ham.BUFF_KINDS = {
   "resist", "fishing", "other",
 }
 
--- Whether the player wants this buff food eaten: one of its buff kinds is ticked.
-local function isWanted(item)
+-- Whether the player wants this buff food eaten: one of its buff kinds is ticked in the set of
+-- food and drink settings.
+local function isWanted(item, settings)
   for kind in pairs(item.buffKinds) do
-    if ham.isBuffKindWanted(kind) then return true end
+    if ham.isBuffKindWanted(kind, settings) then return true end
   end
   return false
 end
@@ -221,24 +222,24 @@ function ham.buffKindsOfFlavor()
   return kinds
 end
 
--- Buff food (items tagged buffFood) of a food or drink list for the options: left out unless
--- "Include Buff Food" is on, and then too when none of its buff kinds is ticked. With "only when
--- the buff is missing" it goes first, ahead of conjured food, while buffActive() says the player
--- lacks its buff (the food buff or Relaxed), and last while they have it. Either way it keeps its
--- relative order.
-function ham.orderBuffFood(list, buffActive)
-  local options = ham.options
+-- Buff food (items tagged buffFood) of a food or drink list for a set of food and drink settings
+-- (ham.FOOD_SETTINGS when nil): left out unless "Include Buff Food" is on, and then too when none
+-- of its buff kinds is ticked. With "only when the buff is missing" it goes first, ahead of
+-- conjured food, while buffActive() says the player lacks its buff (the food buff or Relaxed), and
+-- last while they have it. Either way it keeps its relative order.
+function ham.orderBuffFood(list, buffActive, settings)
+  local includeBuffFood = ham.foodOption(settings, "includeBuffFood")
   local kept, buffFood, otherFood = {}, {}, {}
   for _, item in ipairs(list) do
     if not item.hasTag("buffFood") then
       table.insert(kept, item)
       table.insert(otherFood, item)
-    elseif options.includeBuffFood and isWanted(item) then
+    elseif includeBuffFood and isWanted(item, settings) then
       table.insert(kept, item)
       table.insert(buffFood, item)
     end
   end
-  if not (options.includeBuffFood and options.buffFoodOnlyWhenMissing) then
+  if not (includeBuffFood and ham.foodOption(settings, "buffFoodOnlyWhenMissing")) then
     return kept
   end
   local first, last = buffFood, otherFood
@@ -249,10 +250,16 @@ function ham.orderBuffFood(list, buffActive)
   return first
 end
 
--- ham.options is there from ADDON_LOADED on
+-- Whether a set of food and drink settings orders buff food by its buff.
+local function ordersByBuff(settings)
+  return ham.foodOption(settings, "includeBuffFood") and ham.foodOption(settings, "buffFoodOnlyWhenMissing")
+end
+
+-- Whether AutoFood and AutoDrink or the food-and-drink macro (and its page's preview, while the
+-- macro is off too) order buff food by its buff. ham.options is there from ADDON_LOADED on.
 local function watching()
-  local options = ham.options
-  return options ~= nil and options.includeBuffFood and options.buffFoodOnlyWhenMissing
+  if ham.options == nil then return false end
+  return ordersByBuff(ham.FOOD_SETTINGS) or ordersByBuff(ham.FOOD_DRINK_SETTINGS)
 end
 
 -- A change of the food buff or Relaxed rebuilds the macros and redraws the open settings pages'

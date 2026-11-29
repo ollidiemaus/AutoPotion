@@ -18,7 +18,7 @@ local function changedSettings(defaults)
   return settings
 end
 
-local MACRO_NAMES = { "AutoPotion", "AutoFood", "AutoDrink", "AutoBandage", "AutoManaPotion" }
+local MACRO_NAMES = { "AutoPotion", "AutoFood", "AutoDrink", "AutoFoodDrink", "AutoBandage", "AutoManaPotion" }
 
 local function macros(client)
   local texts = {}
@@ -110,7 +110,7 @@ local KIND_FOOD = {
   },
 }
 
-local function characterFor(flavor, label)
+local function characterFor(flavor, label, page)
   local options = copy(CHARACTERS[flavor])
   options.flavor = flavor
   options.knownSpells = options.knownSpells or {}
@@ -125,6 +125,10 @@ local function characterFor(flavor, label)
   end
   local kindFood = KIND_FOOD[flavor][label]
   if kindFood then options.bags = { [kindFood] = 5 } end
+  -- the AutoFoodDrink page's boxes change the macro once the player asked for it
+  if page and page[2] == "AutoFoodDrink" then
+    options.savedVariables = { HAMDB = { foodDrinkMacro = true } }
+  end
   return options
 end
 
@@ -217,7 +221,7 @@ for _, flavor in ipairs(Client.FLAVOR_NAMES) do
       player:openSettings(unpack(page))
       for _, label in ipairs(player:checkboxLabels()) do
         local box = table.concat(page, " > ") .. ": " .. label
-        local client = Client.new(characterFor(flavor, label))
+        local client = Client.new(characterFor(flavor, label, page))
         client:login()
         client:openSettings(unpack(page))
         if not client:isEnabled(label) then

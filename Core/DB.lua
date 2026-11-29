@@ -26,6 +26,14 @@ ham.defaults = {
     -- the food / drink restoring the least health / mana first, conjured items still first
     weakestFoodFirst = false,
     weakestDrinkFirst = false,
+    -- the food-and-drink macro (AutoFoodDrink), off until the player asks for it, and its own
+    -- copy of the food and drink settings above (ham.FOOD_DRINK_SETTINGS)
+    foodDrinkMacro = false,
+    foodDrinkIncludeBuffFood = false,
+    foodDrinkBuffFoodOnlyWhenMissing = false,
+    foodDrinkUnwantedBuffKinds = {},
+    foodDrinkWeakestFoodFirst = false,
+    foodDrinkWeakestDrinkFirst = false,
     includeRejuvenation = true,
     -- AutoManaPotion uses the best mana gem before the mana potion
     useManaGems = true,
@@ -83,16 +91,43 @@ function ham.refreshOptions()
     ham.options = options
 end
 
--- Whether buff food of this buff kind is wanted (ticked).
-function ham.isBuffKindWanted(kind)
-    return not ham.options.unwantedBuffKinds[kind]
+-- A set of food and drink settings: for each setting the food and drink priorities read, the key
+-- of ham.options (and HAMDB) it is stored under. AutoFood and AutoDrink pick with
+-- ham.FOOD_SETTINGS, the food-and-drink macro with its own copy, ham.FOOD_DRINK_SETTINGS.
+ham.FOOD_SETTINGS = {
+    includeBuffFood = "includeBuffFood",
+    buffFoodOnlyWhenMissing = "buffFoodOnlyWhenMissing",
+    unwantedBuffKinds = "unwantedBuffKinds",
+    weakestFoodFirst = "weakestFoodFirst",
+    weakestDrinkFirst = "weakestDrinkFirst",
+}
+ham.FOOD_DRINK_SETTINGS = {
+    includeBuffFood = "foodDrinkIncludeBuffFood",
+    buffFoodOnlyWhenMissing = "foodDrinkBuffFoodOnlyWhenMissing",
+    unwantedBuffKinds = "foodDrinkUnwantedBuffKinds",
+    weakestFoodFirst = "foodDrinkWeakestFoodFirst",
+    weakestDrinkFirst = "foodDrinkWeakestDrinkFirst",
+}
+
+-- The value of a food and drink setting ("includeBuffFood", ...) in a set (ham.FOOD_SETTINGS
+-- when nil).
+function ham.foodOption(settings, name)
+    return ham.options[(settings or ham.FOOD_SETTINGS)[name]]
 end
 
--- Ticks or unticks a buff kind: the saved settings get a new set of unticked kinds, then ham.options.
-function ham.setBuffKindWanted(kind, wanted)
-    local unwanted = CopyTable(ham.options.unwantedBuffKinds)
+-- Whether buff food of this buff kind is wanted (ticked) in a set of food and drink settings
+-- (ham.FOOD_SETTINGS when nil).
+function ham.isBuffKindWanted(kind, settings)
+    return not ham.foodOption(settings, "unwantedBuffKinds")[kind]
+end
+
+-- Ticks or unticks a buff kind in a set of food and drink settings (ham.FOOD_SETTINGS when nil):
+-- the saved settings get a new set of unticked kinds, then ham.options.
+function ham.setBuffKindWanted(kind, wanted, settings)
+    local key = (settings or ham.FOOD_SETTINGS).unwantedBuffKinds
+    local unwanted = CopyTable(ham.options[key])
     unwanted[kind] = (not wanted) or nil
-    HAMDB.unwantedBuffKinds = unwanted
+    HAMDB[key] = unwanted
     ham.refreshOptions()
 end
 

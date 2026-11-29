@@ -177,9 +177,10 @@ end
 
 -- Return a prioritized list of drink items for the current client, best first or, with "Weakest
 -- Drink First", weakest first (ham.weakestFirst), buff drinks placed by Relaxed on Retail and by
--- the food buff on Forever, whose Nutritious drinks leave that.
-function ham.getDrink()
+-- the food buff on Forever, whose Nutritious drinks leave that. `settings` is the set of food and
+-- drink settings to pick with (Core/DB.lua), ham.FOOD_SETTINGS when nil.
+function ham.getDrink(settings)
   local list = ham.allDrink()
-  if ham.options.weakestDrinkFirst then list = ham.weakestFirst(list, "mp") end
-  return ham.orderBuffFood(list, ham.isForever and ham.hasFoodBuff or ham.isRelaxed)
+  if ham.foodOption(settings, "weakestDrinkFirst") then list = ham.weakestFirst(list, "mp") end
+  return ham.orderBuffFood(list, ham.isForever and ham.hasFoodBuff or ham.isRelaxed, settings)
 end
