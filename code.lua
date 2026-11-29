@@ -665,42 +665,39 @@ function ham.updateManaPotionMacro()
   writeMacro(manaPotionMacroName, buildManaPotionMacroString())
 end
 
-function ham.scheduleManaGemMacroDelete()
-  if HAMDB then
-    HAMDB.deleteManaGemMacroPending = true
+-- An opt-in macro: while ham.options[option] is on, every rebuild writes it with build(); turning it
+-- off leaves a pending delete in HAMDB[pendingKey], which the next rebuild outside combat carries
+-- out, after a reload too.
+local function scheduleDelete(pendingKey)
+  if HAMDB then HAMDB[pendingKey] = true end
+end
+
+local function updateOptInMacro(name, option, pendingKey, build)
+  if ham.options and ham.options[option] then
+    if HAMDB then HAMDB[pendingKey] = nil end
+    writeMacro(name, build())
+    return
   end
+  if HAMDB and HAMDB[pendingKey] then
+    HAMDB[pendingKey] = nil
+    deleteMacro(name)
+  end
+end
+
+function ham.scheduleManaGemMacroDelete()
+  scheduleDelete("deleteManaGemMacroPending")
 end
 
 function ham.updateManaGemMacro()
-  if ham.options and ham.options.separateManaGemMacro then
-    if HAMDB then HAMDB.deleteManaGemMacroPending = nil end
-    writeMacro(manaGemMacroName, buildManaGemMacroString())
-    return
-  end
-  if HAMDB and HAMDB.deleteManaGemMacroPending then
-    HAMDB.deleteManaGemMacroPending = nil
-    deleteMacro(manaGemMacroName)
-  end
+  updateOptInMacro(manaGemMacroName, "separateManaGemMacro", "deleteManaGemMacroPending", buildManaGemMacroString)
 end
 
 function ham.scheduleFoodDrinkMacroDelete()
-  if HAMDB then
-    HAMDB.deleteFoodDrinkMacroPending = true
-  end
+  scheduleDelete("deleteFoodDrinkMacroPending")
 end
 
--- While the food-and-drink macro is on, every rebuild writes it; turning it off leaves a pending
--- delete, which the next rebuild outside combat carries out, after a reload too.
 function ham.updateFoodDrinkMacro()
-  if ham.options and ham.options.foodDrinkMacro then
-    if HAMDB then HAMDB.deleteFoodDrinkMacroPending = nil end
-    writeMacro(foodDrinkMacroName, buildFoodDrinkMacroString())
-    return
-  end
-  if HAMDB and HAMDB.deleteFoodDrinkMacroPending then
-    HAMDB.deleteFoodDrinkMacroPending = nil
-    deleteMacro(foodDrinkMacroName)
-  end
+  updateOptInMacro(foodDrinkMacroName, "foodDrinkMacro", "deleteFoodDrinkMacroPending", buildFoodDrinkMacroString)
 end
 
 -- A hidden page's preview is left alone: its OnShow refreshes it when the player opens it.

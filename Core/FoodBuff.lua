@@ -255,12 +255,11 @@ local function ordersByBuff(settings)
   return ham.foodOption(settings, "includeBuffFood") and ham.foodOption(settings, "buffFoodOnlyWhenMissing")
 end
 
--- Whether a macro orders buff food by its buff: AutoFood and AutoDrink, or the food-and-drink
--- macro while it is on. ham.options is there from ADDON_LOADED on.
+-- Whether AutoFood and AutoDrink or the food-and-drink macro (and its page's preview, while the
+-- macro is off too) order buff food by its buff. ham.options is there from ADDON_LOADED on.
 local function watching()
   if ham.options == nil then return false end
-  return ordersByBuff(ham.FOOD_SETTINGS)
-    or (ham.options.foodDrinkMacro and ordersByBuff(ham.FOOD_DRINK_SETTINGS))
+  return ordersByBuff(ham.FOOD_SETTINGS) or ordersByBuff(ham.FOOD_DRINK_SETTINGS)
 end
 
 -- A change of the food buff or Relaxed rebuilds the macros and redraws the open settings pages'

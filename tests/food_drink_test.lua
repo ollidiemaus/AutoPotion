@@ -298,6 +298,35 @@ for _, flavor in ipairs({ "classic", "forever" }) do
     client:nextFrame()
     assertEqual(client:macroText("AutoFoodDrink"), uses(GRILLED_SQUID, MORNING_GLORY_DEW), "after it fell off")
   end)
+
+  test(flavor .. ": AutoFood's only-when-missing and buff kinds leave AutoFoodDrink alone", function()
+    local client = withMacro(flavor, { [CONJURED_SWEET_ROLL] = 5, [GRILLED_SQUID] = 5, [MORNING_GLORY_DEW] = 5 },
+      { spells = BUFF_SPELLS })
+    client:openSettings("AutoPotion", "AutoFood")
+    preferBuffFood(client)
+    assertEqual(client:macroText("AutoFood"), uses(GRILLED_SQUID))
+    assertEqual(client:macroText("AutoFoodDrink"), uses(CONJURED_SWEET_ROLL, MORNING_GLORY_DEW))
+    client:openSettings("AutoPotion", "AutoFoodDrink")
+    click(client, "Include Buff Food")
+    assertEqual(client:macroText("AutoFoodDrink"), uses(CONJURED_SWEET_ROLL, MORNING_GLORY_DEW),
+      "buff food keeps its place without the page's only-when-missing")
+    client:openSettings("AutoPotion", "AutoFood")
+    click(client, BUFF_FOOD[flavor].kind)
+    assertEqual(client:macroText("AutoFood"), uses(CONJURED_SWEET_ROLL))
+    client:openSettings("AutoPotion", "AutoFoodDrink")
+    assertEqual(client:isChecked(BUFF_FOOD[flavor].kind), true, "the page's box for the kind")
+    assertEqual(client:isChecked("Only when the buff is missing"), false)
+  end)
+
+  test(flavor .. ": with the macro off, the page's preview still follows the food buff", function()
+    local client = character(flavor, { [CONJURED_SWEET_ROLL] = 5, [GRILLED_SQUID] = 5 }, { spells = BUFF_SPELLS })
+    client:openSettings("AutoPotion", "AutoFoodDrink")
+    preferBuffFood(client)
+    assertEqual(previewOf(client, "Food Priority"), icons(GRILLED_SQUID, CONJURED_SWEET_ROLL))
+    client:gainAura(FOOD_BUFF)
+    assertEqual(previewOf(client, "Food Priority"), icons(CONJURED_SWEET_ROLL, GRILLED_SQUID), "with the food buff")
+    assertEqual(client:macroText("AutoFoodDrink"), nil)
+  end)
 end
 
 test("retail: with the page's only-when-missing, Relaxed moves buff drinks behind normal drink", function()
