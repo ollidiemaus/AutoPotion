@@ -1,7 +1,7 @@
 # AutoPotion
 
 An addon that keeps the player's macros pointed at the best consumable in their bags, one macro
-per category (potions and heals, bandages, food, drink, mana potions).
+per category (potions and heals, bandages, food, drink, food and drink together, mana potions).
 
 ## Language
 
@@ -26,6 +26,12 @@ Angel's Mercy for Desperate Prayer. Talents that shorten a cooldown while it run
 _Avoid_: Talent modifier, CD reduction
 
 ### Food and drink
+
+**Food-and-drink macro**:
+AutoFoodDrink: the macro that eats the best food and drinks the best drink with one press. It has
+its own copy of the food and drink settings, apart from AutoFood's and AutoDrink's, and uses a
+dual-restore item that is both picks only once. It exists only while the player has it turned on.
+_Avoid_: Meal macro, combined macro, AutoEat
 
 **Buff food**:
 A food or drink whose main value is the stat buff it leaves after eating, not what it restores.
