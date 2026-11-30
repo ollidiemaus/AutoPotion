@@ -20,6 +20,12 @@ L["Include Rejuvenation Potions"] = "包含复原药水"
 L["Use mana gems"] = "使用法力宝石"
 L["Use your best mana gem first. The next press drinks the mana potion, since they don't share a cooldown. The macro goes back to the mana gem when combat starts or ends, and when you haven't pressed it for as long as the mana gem's cooldown."] =
 "优先使用最好的法力宝石。两者不共享冷却，下次按键会改喝法力药水。战斗开始或结束、或停按达到法力宝石冷却后，宏会回到法力宝石。"
+L["Show mana potion when mana gem is on cooldown"] = "法力宝石冷却时显示法力药水"
+L["When your mana gem is on cooldown and a mana potion is ready (or comes off cooldown sooner), show and use the mana potion first until the mana gem is ready again. Because macros cannot be edited in combat, if the mana gem comes off cooldown mid-fight, the macro stays potion-only until combat ends."] =
+"当法力宝石处于冷却中，而法力药水已就绪（或会更早冷却完毕）时，优先显示并使用法力药水，直到法力宝石再次就绪。由于战斗中无法编辑宏，若法力宝石在战斗中途冷却完毕，宏会保持只使用药水，直到战斗结束。"
+L["Separate Mana Gem macro (AutoManaGem)"] = "单独的法力宝石宏（AutoManaGem）"
+L["Create a separate AutoManaGem macro for your best mana gem and keep AutoManaPotion for mana potions only."] =
+"为您最好的法力宝石单独创建一个 AutoManaGem 宏，并让 AutoManaPotion 只负责法力药水。"
 L["Also use potions that restore health and mana (Rejuvenation potions, Cavedweller's Delight, Refreshing Serum, ...). They are sorted by the amount of mana they restore."] =
 "也会使用同时恢复生命和法力的药水（复原药水、洞穴住民的挚爱、复苏血清等），按恢复法力排序。"
 L["Shows the mana potion that will currently be used, based on what is in your bags."] =
@@ -65,6 +71,11 @@ L["Eat the food that restores the least health first and keep the better food fo
 L["Weakest Drink First"] = "最弱饮料优先"
 L["Drink what restores the least mana first and keep the better drinks for later. Meant for leveling. Any drink in your bags counts, whatever its level. Conjured drinks still go first, the weakest one first."] =
 "优先使用恢复法力最少的饮料，更好的留到后面。适用于升级。任意等级的饮料都计入。法师造水仍优先，也先喝最弱的。"
+L["Eats the best food and drinks the best drink with one press, with settings of its own."] =
+"一次按键即可食用最好的食物并饮用最好的饮料，拥有独立设置。"
+L["Create the AutoFoodDrink macro"] = "创建 AutoFoodDrink 宏"
+L["Create an AutoFoodDrink macro that eats your best food and drinks your best drink with one press. It takes one of your general macro slots; untick it to delete the macro."] =
+"创建一个 AutoFoodDrink 宏，点击即可食用最好的食物并饮用最好的饮料。它会占用一个通用宏栏位；取消勾选即可删除该宏。"
 L["Go back to your first heal once its cooldown is over"] = "首个治疗技能冷却结束后，重新从它开始使用"
 L["If you don't press the macro for as long as your first heal's cooldown (talents included), the macro starts over with it. Works when the first heal is a spell or a Healthstone. A later heal with a longer cooldown can still make the macro wait."] =
 "停按达到首个治疗技能冷却（含天赋）后，宏会重新从它开始。首个治疗为法术或治疗石均有效。后续冷却更长的治疗仍可能让宏等待。"
@@ -74,7 +85,7 @@ L["Invalid option: "] = "无效选项："
 L["Items"] = "物品"
 L["Soulburn Healthstone"] = "灵魂燃烧治疗石"
 L["Casts Soulburn right before the macro in combat to empower your Healthstone. Costs a Soul Shard every time Soulburn is off cooldown, also on presses that use a potion or spell."] =
-"战斗中在宏前施放灵魂燃烧强化治疗石。灵魂燃烧每次冷却好都会消耗一枚灵魂碎片，即使当次按键用药水或法术。"
+"战斗中会在宏生效前施放灵魂燃烧，以强化治疗石。灵魂燃烧每次冷却完毕都会消耗一枚灵魂碎片，即使当次按键使用的是药水或法术，也是如此。"
 L["Low Priority Healthstones"] = "降低治疗石使用优先级"
 L["Other / Racial"] = "其他 / 种族"
 L["Potion of Withering Dreams"] = "凋零梦境药水"
@@ -109,13 +120,14 @@ L["AutoPotion creates the macros listed below. You find them under General Macro
 L["Drag the macros you want onto your action bars and bind a key."] =
 "将需要的宏拖到动作条上并绑定按键即可。"
 L["That's it. The macros update themselves out of combat whenever your bags, talents or gear change. You still press the key yourself - AutoPotion never casts anything for you."] =
-"就这样。当背包、天赋或装备发生变化时，宏会在战斗外自动更新。您仍需自己按键——AutoPotion 绝不会替您施放任何技能。"
+"就这样。当背包、天赋或装备发生变化时，宏会在战斗外自动更新。您仍需自己点击——AutoPotion 绝不会替您施放任何技能。"
 L["Each macro has its own settings page in the list on the left."] =
 "每个宏在左侧列表中都有独立的设置页面。"
 L["Macros"] = "宏"
 L["Healthstones, healing potions and class/racial self-heals."] =
 "治疗石、治疗药水以及职业/种族治疗技能。"
 L["The mana potion that restores the most mana."] = "恢复法力值最多的法力药水。"
+L["Your best conjured mana gem."] = "您制造最好的法力宝石。"
 L["The best food in your bags."] = "背包中最好的食物。"
 L["The best drink in your bags."] = "背包中最好的饮料。"
 L["Your strongest bandage, including battleground bandages."] =
@@ -139,7 +151,9 @@ L["AutoPotion"] = "AutoPotion"   -- DO NOT TRANSLATE
 L["AutoBandage"] = "AutoBandage" -- DO NOT TRANSLATE
 L["AutoFood"] = "AutoFood"       -- DO NOT TRANSLATE
 L["AutoDrink"] = "AutoDrink"     -- DO NOT TRANSLATE
+L["AutoFoodDrink"] = "AutoFoodDrink" -- DO NOT TRANSLATE
 L["AutoManaPotion"] = "AutoManaPotion" -- DO NOT TRANSLATE
+L["AutoManaGem"] = "AutoManaGem" -- DO NOT TRANSLATE
 
 -- code.lua
 L["Couldn't create the %s macro: your general macros are full. Delete one of them and it will be created."] =
