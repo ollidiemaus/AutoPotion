@@ -87,6 +87,14 @@ ham.perishableMinorHealingPotion = ham.Item.new(268881, "Perishable Minor Healin
 ham.tessasTonic = ham.Item.new(274935, "Tessa's Tonic") -- Forever only, restores mana too
 -- Forever only, zone-locked to Zephras Isle. Shares the potion cooldown, restores mana too.
 ham.windstone = ham.Item.new(255663, "Windstone", { zoneLocked = true })
+-- Forever only, discolored potions: heal at once, then deal 75% of it back over time. Only with
+-- the "Discolored Potions" box (ham.options.discoloredPotions), after every regular potion.
+ham.majorDiscolored = ham.Item.new(241650, "Major Discolored Healing Potion")
+ham.superiorDiscolored = ham.Item.new(247242, "Superior Discolored Healing Potion")
+ham.greaterDiscolored = ham.Item.new(247241, "Greater Discolored Healing Potion")
+ham.discoloredHealingPotion = ham.Item.new(247240, "Discolored Healing Potion")
+ham.lesserDiscolored = ham.Item.new(247239, "Lesser Discolored Healing Potion")
+ham.minorDiscolored = ham.Item.new(4596, "Minor Discolored Healing Potion")
 ham.greater = ham.Item.new(1710, "Greater Healing Potion")
 ham.greaterForever = ham.Item.new(287977, "Greater Healing Potion") -- Forever only, level 1 version
 ham.healingPotion = ham.Item.new(929, "Healing Potion")
@@ -178,10 +186,21 @@ local function getRawPots()
   return {}
 end
 
+local function getRawDiscoloredPots()
+  if ham.isForever and ham.options.discoloredPotions and ham.getDiscoloredPotsForForever then
+    return ham.getDiscoloredPotsForForever()
+  end
+  return {}
+end
+
 -- The health potions AutoPotion picks from, best first or, with "Weakest Potion First", weakest
--- first.
+-- first. Discolored potions, when ticked, come after all of them, turned around on their own.
 function ham.getPots()
-  return ham.potionPriority(getRawPots(), ham.options.weakestPotionFirst)
+  local pots = ham.potionPriority(getRawPots(), ham.options.weakestPotionFirst)
+  for _, item in ipairs(ham.potionPriority(getRawDiscoloredPots(), ham.options.weakestPotionFirst)) do
+    table.insert(pots, item)
+  end
+  return pots
 end
 
 function ham.getHealthstonesClassic()

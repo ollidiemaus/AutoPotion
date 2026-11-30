@@ -463,6 +463,29 @@ function ham.settingsFrame:InitializeOptions()
 
 		-- first button of the last row
 		lastStaticElement = soulburnButton or cavedwellerDelightButton
+	elseif ham.isForever then
+		local itemsTitle = self.content:CreateFontString(nil, "ARTWORK", "GameFontNormalHuge")
+		itemsTitle:SetPoint("TOPLEFT", lastStaticElement, 0, -PADDING_CATERGORY)
+		itemsTitle:SetText(L["Items"])
+
+		---Discolored potions---
+		local discoloredButton = createIconCheckButton(self.content,
+			C_Item.GetItemIconByID(ham.majorDiscolored.getId()), L["Discolored Potions"])
+		discoloredButton:SetPoint("TOPLEFT", itemsTitle, 0, -FIRST_ROW_OFFSET)
+		discoloredButton:HookScript("OnClick", function(_, btn, down)
+			ham.settingsFrame:updateConfig("discoloredPotions", discoloredButton:GetChecked())
+		end)
+		discoloredButton:HookScript("OnEnter", function(_, btn, down)
+			---@diagnostic disable-next-line: param-type-mismatch
+			GameTooltip:SetOwner(discoloredButton, "ANCHOR_TOPRIGHT")
+			GameTooltip:SetItemByID(ham.majorDiscolored.getId())
+			GameTooltip:Show()
+		end)
+		discoloredButton:HookScript("OnLeave", function(_, btn, down)
+			GameTooltip:Hide()
+		end)
+		self:trackOptionCheckbox(discoloredButton, "discoloredPotions")
+		lastStaticElement = discoloredButton
 	end
 
 	-- Class/racial spell groups are created dynamically in InitializeClassSpells, since

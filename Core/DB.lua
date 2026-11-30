@@ -12,6 +12,8 @@ ham.defaults = {
     -- the potion priority turned around: the weakest health / mana potion first
     weakestPotionFirst = false,
     weakestManaPotionFirst = false,
+    -- Forever: AutoPotion uses discolored potions (they damage afterwards) after every other potion
+    discoloredPotions = false,
     witheringPotion = false,
     witheringDreamsPotion = false,
     cavedwellerDelight = true,

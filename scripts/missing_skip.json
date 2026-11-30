@@ -10,13 +10,6 @@
     "flavors": [
       "forever"
     ],
-    "why": "Damage the player afterwards; adding them would need a new option",
-    "names": "Discolored"
-  },
-  {
-    "flavors": [
-      "forever"
-    ],
     "why": "Alcohol",
     "items": {
       "1072": "Full Moonshine",
