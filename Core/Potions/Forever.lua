@@ -67,12 +67,12 @@ end
 -- puts them after the list above.
 function ham.getDiscoloredPotsForForever()
   return {
-    ham.majorDiscolored,    -- 2800
-    ham.superiorDiscolored, -- 1600
-    ham.greaterDiscolored,  -- 1040
-    ham.discolored,         -- 640
-    ham.lesserDiscolored,   -- 320
-    ham.minorDiscolored,    -- 160
+    ham.majorDiscolored,         -- 2800
+    ham.superiorDiscolored,      -- 1600
+    ham.greaterDiscolored,       -- 1040
+    ham.discoloredHealingPotion, -- 640
+    ham.lesserDiscolored,        -- 320
+    ham.minorDiscolored,         -- 160
   }
 end
 

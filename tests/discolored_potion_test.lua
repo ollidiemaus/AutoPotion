@@ -13,6 +13,7 @@ local LESSER_DISCOLORED, MINOR_DISCOLORED = 247239, 4596
 local MAJOR_HEALING_POTION, MINOR_HEALING_POTION = 13446, 118
 local MAJOR_HEALTHSTONE = 9421
 local ZONE_MAJOR = 223913
+local MAJOR_HEALING_DRAUGHT = 17348
 local DUSKWOOD = 1431
 
 local function drinksPotion(...)
@@ -94,6 +95,12 @@ end)
 test("forever: a zone-locked potion still goes first in its zone with the box ticked", function()
   local client = character({ [ZONE_MAJOR] = 5, [MAJOR_DISCOLORED] = 5 }, { LABEL }, { mapId = DUSKWOOD })
   assertEqual(client:macroText("AutoPotion"), drinksPotion(ZONE_MAJOR))
+end)
+
+test("forever: a battleground draught still goes first in a battleground with the box ticked", function()
+  local client = character({ [MAJOR_HEALING_DRAUGHT] = 5, [MAJOR_DISCOLORED] = 5 }, { LABEL },
+    { instanceType = "pvp" })
+  assertEqual(client:macroText("AutoPotion"), drinksPotion(MAJOR_HEALING_DRAUGHT))
 end)
 
 test("forever: a Discolored potion above the player's level is skipped for the next one", function()
