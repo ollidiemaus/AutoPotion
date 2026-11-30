@@ -63,6 +63,19 @@ function ham.getPotsForForever()
   return pots
 end
 
+-- Discolored potions, best first by their instant heal. They share the potion cooldown; ham.getPots
+-- puts them after the list above.
+function ham.getDiscoloredPotsForForever()
+  return {
+    ham.majorDiscolored,    -- 2800
+    ham.superiorDiscolored, -- 1600
+    ham.greaterDiscolored,  -- 1040
+    ham.discolored,         -- 640
+    ham.lesserDiscolored,   -- 320
+    ham.minorDiscolored,    -- 160
+  }
+end
+
 function ham.getHealthstonesForForever()
   return {
     ham.major2,

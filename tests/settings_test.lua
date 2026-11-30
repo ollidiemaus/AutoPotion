@@ -125,6 +125,11 @@ local function characterFor(flavor, label, page)
   end
   local kindFood = KIND_FOOD[flavor][label]
   if kindFood then options.bags = { [kindFood] = 5 } end
+  -- Forever's Discolored potions only get in when no regular health potion is in the bags
+  if label == "Discolored Potions" then
+    options.bags[13446], options.bags[118] = nil, nil -- Major, Minor Healing Potion
+    options.bags[241650] = 5                          -- Major Discolored Healing Potion
+  end
   -- the AutoFoodDrink page's boxes change the macro once the player asked for it
   if page and page[2] == "AutoFoodDrink" then
     options.savedVariables = { HAMDB = { foodDrinkMacro = true } }
