@@ -99,10 +99,17 @@ _Avoid_: Potion list, pot order
 A setting that turns the potion priority around for health potions: the weakest potion in the
 bags first, for leveling, when a big heal matters less than saving the good potions. Only the
 strength order turns around: within one strength the usual order stays (an expiring potion before
-the plain one, a plain mana potion before a rejuvenation potion), and zone-locked items still go
-first. Its twin, Weakest mana potion first, does the same for mana potions. Healthstones and mana
+the plain one, a plain mana potion before a rejuvenation potion), zone-locked items still go
+first, and discolored potions still go last, the weakest one first among them. Its twin, Weakest mana potion first, does the same for mana potions. Healthstones and mana
 gems keep their order: the best one first.
 _Avoid_: Reverse order, leveling mode, lowest potion first
+
+**Discolored potion**:
+Forever's health potion that heals at once and then deals a share of that heal back over time,
+as a poison or a disease. It heals more at once than the plain potion of its name, but less in
+total. It is off unless the player turns it on, and then it goes after every other health potion,
+the best one first.
+_Avoid_: Unstable potion, poison potion, backlash potion
 
 ### Mana potions
 
