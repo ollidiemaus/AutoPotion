@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Static sanity checks for AutoPotion. Run from anywhere; exits non-zero on hard errors.
-#   1. Lua syntax of every addon .lua file (luac -p)
+#   1. Lua syntax of every addon .lua file (Lua 5.1's luac -p)
 #   2. Every ham.<name> used in a priority list (Core/<Category>/<Flavor>.lua) is defined
 #   3. Variables defined twice, and item IDs used more than once (review: often intentional)
 set -uo pipefail
@@ -9,13 +9,20 @@ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 1
 status=0
 
 echo "== Lua syntax"
-if command -v luac >/dev/null; then
+# The game runs Lua 5.1. A newer luac (Homebrew's lua) fails valid 5.1, such as assigning a for-loop
+# variable, and passes what the game rejects (goto, //, &), so only a 5.1 luac counts: ~/.lua51 here,
+# the one on PATH in CI.
+luac=""
+for c in "$HOME/.lua51/bin/luac" luac; do
+  if command -v "$c" >/dev/null && "$c" -v 2>&1 | grep -q '^Lua 5\.1'; then luac=$c; break; fi
+done
+if [ -n "$luac" ]; then
   while IFS= read -r f; do
-    luac -p "$f" || status=1
+    "$luac" -p "$f" || status=1
   done < <(git ls-files '*.lua' | grep -v '^Libs/')
   [ $status -eq 0 ] && echo "ok"
 else
-  echo "luac not found, skipped (brew install lua)"
+  echo "no Lua 5.1 luac found, skipped (put Lua 5.1 in ~/.lua51)"
 fi
 
 echo "== List entries without a definition"
