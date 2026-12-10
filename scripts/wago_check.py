@@ -96,12 +96,14 @@ BUFF_KINDS = ("ap", "sp", "healing", "sta", "str", "agi", "int", "spi", "primary
               "hit", "crit", "haste", "mastery", "vers", "expertise", "armorPen", "dodge", "parry", "armor",
               "resist", "fishing", "other")
 # The buff's aura types: MOD_STAT (misc value = stat, -1 all), attack power, spell damage, healing,
-# regen, MOD_RESISTANCE (misc bit 0 armor, the others magic schools), MOD_SKILL, MOD_RATING
-# (misc value = a mask of combat ratings), crit chance and bonus armor.
+# regen, MOD_RESISTANCE (misc bit 0 armor, the others magic schools; Forever has armor on an aura
+# type of its own, 674), MOD_SKILL, MOD_RATING (misc value = a mask of combat ratings), crit
+# chance and bonus armor.
 STAT_KINDS = {0: "str", 1: "agi", 2: "sta", 3: "int", 4: "spi"}
 AURA_KINDS = {"99": "ap", "124": "ap", "13": "sp", "135": "healing", "84": "hpRegen", "161": "hpRegen",
               "8": "hpRegen", "290": "crit", "465": "armor"}
 MANA_REGEN_AURAS = {"85", "24"}
+RESISTANCE_AURAS = {"22", "674"}
 FISHING_SKILL = 356
 RATING_KINDS = {2: "dodge", 3: "parry", 5: "hit", 6: "hit", 7: "hit", 8: "crit", 9: "crit", 10: "crit",
                 17: "haste", 18: "haste", 19: "haste", 23: "expertise", 24: "armorPen", 25: "mastery",
@@ -486,7 +488,7 @@ class Client:
             return {AURA_KINDS[aura]}
         if aura in MANA_REGEN_AURAS:
             return {"mpRegen"} if misc == 0 else set()
-        if aura == "22":
+        if aura in RESISTANCE_AURAS:
             return ({"armor"} if misc & 1 else set()) | ({"resist"} if misc & 126 else set())
         if aura == "30":
             return {"fishing"} if misc == FISHING_SKILL else set()

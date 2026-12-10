@@ -17,8 +17,8 @@ function ham.getPotsForForever()
       ham.combat,
       ham.superior,
       ham.superiorForever,
-      ham.tessasTonic,
     },
+    ham.tessasTonic,
     {
       ham.greater,
       ham.greaterForever,
@@ -67,12 +67,12 @@ end
 -- puts them after the list above.
 function ham.getDiscoloredPotsForForever()
   return {
-    ham.majorDiscolored,         -- 2800
-    ham.superiorDiscolored,      -- 1600
-    ham.greaterDiscolored,       -- 1040
-    ham.discoloredHealingPotion, -- 640
-    ham.lesserDiscolored,        -- 320
-    ham.minorDiscolored,         -- 160
+    ham.majorDiscolored,         -- 3500
+    ham.superiorDiscolored,      -- 2000
+    ham.greaterDiscolored,       -- 1300
+    ham.discoloredHealingPotion, -- 800
+    ham.lesserDiscolored,        -- 400
+    ham.minorDiscolored,         -- 200
   }
 end
 

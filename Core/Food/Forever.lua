@@ -18,7 +18,6 @@ function ham.getFoodForForever()
     ham.restorativeBread,
     -- Nutritious food and Filet o' Flank - only used when the includeBuffFood option is enabled.
     -- Highest amount first, an Expiring food above the normal one of its amount.
-    ham.filetOFlank,
     ham.soaringPamplona,
     ham.batHachee,
     ham.savoryTurtleStew,
@@ -31,6 +30,7 @@ function ham.getFoodForForever()
     ham.bakedSalmonForever,
     ham.lobsterStewForever,
     ham.poachedSunscaleSalmonForever,
+    ham.filetOFlank,
     ham.savoryStagSliders,
     ham.raptorRouladen,
     ham.platedArmorfish,
@@ -129,8 +129,8 @@ function ham.getFoodForForever()
     ham.winterVeilCookie,
     ham.cactusAppleSurprise,
     -- Dual restore (health AND mana, no stats) - included regardless of includeBuffFood
-    ham.alteracMannaBiscuit,
     ham.ketharasHyjalStew,
+    ham.alteracMannaBiscuit,
     ham.essenceMango,
     ham.enrichedMannaBiscuit,
     ham.graccusMinceMeatFruitcake,
@@ -203,7 +203,6 @@ function ham.getFoodForForever()
     ham.digRatStew,
     ham.lightningInABottle,
     ham.smokedSausage,
-    ham.scorpidSurprise,
     ham.clamChowder,
     ham.haunchOfMeat,
     ham.dalaranSharp,
@@ -223,6 +222,7 @@ function ham.getFoodForForever()
     ham.pungentSkycheddar,
     ham.redDeliciousStormapple,
     ham.hardBoiledEggs,
+    ham.scorpidSurprise,
     ham.toughJerky,
     ham.boiledClamsForever,
     ham.beanSoup,
