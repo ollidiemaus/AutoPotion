@@ -8,7 +8,8 @@ local Api = require("fake.api")
 local FOOD_BOX = "Weakest Food First"
 local DRINK_BOX = "Weakest Drink First"
 
--- Classic Era and Forever, with what they restore there, in their order in the lists
+-- Classic Era and Forever, in their order in the lists, with what they restore on Classic Era. On
+-- Forever all but Senggin Root restore about a quarter more.
 local CONJURED_SWEET_ROLL = 8076  -- conjured, 2148 health
 local CONJURED_BREAD = 1113       -- conjured, 243.6 health
 local CONJURED_MUFFIN = 5349      -- conjured, 61.2 health
@@ -145,17 +146,17 @@ for _, flavor in ipairs({ "classic", "forever" }) do
   end)
 
   test(flavor .. ": dual-restore food ranks by health on AutoFood and by mana on AutoDrink", function()
-    -- Senggin Root restores 294 health and 294 mana: more health than Haunch of Meat, less mana
+    -- Senggin Root restores 294 health and 294 mana: more health than Tough Jerky, less mana
     -- than Ice Cold Milk. It goes ahead of both normally.
-    local client = ticked(FOOD_BOX, flavor, { [SENGGIN_ROOT] = 5, [HAUNCH_OF_MEAT] = 5,
+    local client = ticked(FOOD_BOX, flavor, { [SENGGIN_ROOT] = 5, [TOUGH_JERKY] = 5,
       [FINE_AGED_CHEDDAR] = 5, [ICE_COLD_MILK] = 5, [REFRESHING_SPRING_WATER] = 5 })
     client:openSettings("AutoPotion", "AutoDrink")
     client:clickCheckbox(DRINK_BOX)
     client:nextFrame()
-    assertEqual(client:macroText("AutoFood"), uses(HAUNCH_OF_MEAT))
+    assertEqual(client:macroText("AutoFood"), uses(TOUGH_JERKY))
     assertEqual(client:macroText("AutoDrink"), uses(REFRESHING_SPRING_WATER))
 
-    eatUp(client, HAUNCH_OF_MEAT)
+    eatUp(client, TOUGH_JERKY)
     eatUp(client, REFRESHING_SPRING_WATER)
     assertEqual(client:macroText("AutoFood"), uses(SENGGIN_ROOT))
     assertEqual(client:macroText("AutoDrink"), uses(SENGGIN_ROOT))

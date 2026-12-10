@@ -45,33 +45,33 @@ ham.sanguithornTea = ham.Item.new(242299, "Sanguithorn Tea", { buffFood = true, 
 ham.azerootTea = ham.Item.new(242301, "Azeroot Tea", { buffFood = true, buff = { other = true }, mpPct = 160 })
 
 -- Classic - vendor water (mana restore, no stats)
-ham.refreshingSpringWater = ham.Item.new(159, "Refreshing Spring Water", { mp = 151.2 })
-ham.iceColdMilk = ham.Item.new(1179, "Ice Cold Milk", { mp = 436.8 })
-ham.melonJuice = ham.Item.new(1205, "Melon Juice", { mp = 835.2 })
-ham.sweetNectar = ham.Item.new(1708, "Sweet Nectar", { mp = 1344.6 })
-ham.moonberryJuice = ham.Item.new(1645, "Moonberry Juice", { mp = 1992 })
-ham.morningGloryDew = ham.Item.new(8766, "Morning Glory Dew", { mp = 2934 })
+ham.refreshingSpringWater = ham.Item.new(159, "Refreshing Spring Water", { mp = 151.2, forever = { mp = 190.8 } })
+ham.iceColdMilk = ham.Item.new(1179, "Ice Cold Milk", { mp = 436.8, forever = { mp = 546 } })
+ham.melonJuice = ham.Item.new(1205, "Melon Juice", { mp = 835.2, forever = { mp = 1046.4 } })
+ham.sweetNectar = ham.Item.new(1708, "Sweet Nectar", { mp = 1344.6, forever = { mp = 1679.4 } })
+ham.moonberryJuice = ham.Item.new(1645, "Moonberry Juice", { mp = 1992, forever = { mp = 2490 } })
+ham.morningGloryDew = ham.Item.new(8766, "Morning Glory Dew", { mp = 2934, forever = { mp = 3666 } })
 ham.morningGloryDewForever = ham.Item.new(287964, "Morning Glory Dew", { mp = 2934 }) -- Forever only, level 1 version
 
 -- Classic - more plain vendor/drop water (no stats), reskins of the same mana-restore
 -- mechanic at the same level tiers as the list above
-ham.blendedBeanBrew = ham.Item.new(17404, "Blended Bean Brew", { mp = 436.8 })
-ham.bottledWinterspringWater = ham.Item.new(19300, "Bottled Winterspring Water", { mp = 1992 })
-ham.bubblingWater = ham.Item.new(9451, "Bubbling Water", { mp = 835.2 })
-ham.enchantedWater = ham.Item.new(4791, "Enchanted Water", { mp = 1344.6 })
-ham.fizzyFaireDrink = ham.Item.new(19299, "Fizzy Faire Drink", { mp = 835.2 })
+ham.blendedBeanBrew = ham.Item.new(17404, "Blended Bean Brew", { mp = 436.8, forever = { mp = 546 } })
+ham.bottledWinterspringWater = ham.Item.new(19300, "Bottled Winterspring Water", { mp = 1992, forever = { mp = 2490 } })
+ham.bubblingWater = ham.Item.new(9451, "Bubbling Water", { mp = 835.2, forever = { mp = 1046.4 } })
+ham.enchantedWater = ham.Item.new(4791, "Enchanted Water", { mp = 1344.6, forever = { mp = 1679.4 } })
+ham.fizzyFaireDrink = ham.Item.new(19299, "Fizzy Faire Drink", { mp = 835.2, forever = { mp = 1046.4 } })
 ham.goldthornTea = ham.Item.new(10841, "Goldthorn Tea", { mp = 1344.6 })
-ham.hyjalNectar = ham.Item.new(18300, "Hyjal Nectar", { mp = 4200 })
+ham.hyjalNectar = ham.Item.new(18300, "Hyjal Nectar", { mp = 4200, forever = { mp = 5250 } })
 ham.bottledAlteracSpringWater = ham.Item.new(19318, "Bottled Alterac Spring Water", { mp = 4410 }) -- leaves a small Spirit buff too, not the food buff
 
 -- Classic - conjured (Mage), prioritized first: free and doesn't consume bag/gold
-ham.conjuredWater = ham.Item.new(5350, "Conjured Water", { conjured = true, mp = 151.2 })
-ham.conjuredFreshWater = ham.Item.new(2288, "Conjured Fresh Water", { conjured = true, mp = 436.8 })
-ham.conjuredPurifiedWater = ham.Item.new(2136, "Conjured Purified Water", { conjured = true, mp = 835.2 })
-ham.conjuredSpringWater = ham.Item.new(3772, "Conjured Spring Water", { conjured = true, mp = 1344.6 })
-ham.conjuredMineralWater = ham.Item.new(8077, "Conjured Mineral Water", { conjured = true, mp = 1992 })
-ham.conjuredSparklingWater = ham.Item.new(8078, "Conjured Sparkling Water", { conjured = true, mp = 2934 })
-ham.conjuredCrystalWater = ham.Item.new(8079, "Conjured Crystal Water", { conjured = true, mp = 4200 })
+ham.conjuredWater = ham.Item.new(5350, "Conjured Water", { conjured = true, mp = 151.2, forever = { mp = 190.8 } })
+ham.conjuredFreshWater = ham.Item.new(2288, "Conjured Fresh Water", { conjured = true, mp = 436.8, forever = { mp = 546 } })
+ham.conjuredPurifiedWater = ham.Item.new(2136, "Conjured Purified Water", { conjured = true, mp = 835.2, forever = { mp = 1046.4 } })
+ham.conjuredSpringWater = ham.Item.new(3772, "Conjured Spring Water", { conjured = true, mp = 1344.6, forever = { mp = 1679.4 } })
+ham.conjuredMineralWater = ham.Item.new(8077, "Conjured Mineral Water", { conjured = true, mp = 1992, forever = { mp = 2490 } })
+ham.conjuredSparklingWater = ham.Item.new(8078, "Conjured Sparkling Water", { conjured = true, mp = 2934, forever = { mp = 3666 } })
+ham.conjuredCrystalWater = ham.Item.new(8079, "Conjured Crystal Water", { conjured = true, mp = 4200, forever = { mp = 5250 } })
 
 -- TBC - plain drink (mana restore, no stats), reskins of the same mechanic
 ham.blackCoffee = ham.Item.new(33042, "Black Coffee", { mp = 7200 })
@@ -143,25 +143,25 @@ ham.timelessTea = ham.Item.new(104348, "Timeless Tea", { mp = 300000 })
 ham.viseclawSoup = ham.Item.new(85501, "Viseclaw Soup", { mp = 200000 })
 
 -- Forever - plain drink
-ham.mountainSpringWater = ham.Item.new(231778, "Mountain Spring Water", { mp = 5100 }) -- Forever only
-ham.gustberryJuice = ham.Item.new(252027, "Gustberry Juice", { mp = 436.8 }) -- Forever only
-ham.crispSpringWater = ham.Item.new(252031, "Crisp Spring Water", { mp = 151.2 }) -- Forever only
+ham.mountainSpringWater = ham.Item.new(231778, "Mountain Spring Water", { mp = 6378 }) -- Forever only
+ham.gustberryJuice = ham.Item.new(252027, "Gustberry Juice", { mp = 546 }) -- Forever only
+ham.crispSpringWater = ham.Item.new(252031, "Crisp Spring Water", { mp = 190.8 }) -- Forever only
 
 -- Forever - Nutritious drinks, buff food: they leave the food buff
-ham.sagesTea = ham.Item.new(249870, "Sage's Tea", { buffFood = true, buff = { healing = true }, mp = 2934 }) -- Forever only
-ham.wickedSmoothie = ham.Item.new(249876, "Wicked Smoothie", { buffFood = true, buff = { spi = true }, mp = 2934 }) -- Forever only
-ham.sunnyTea = ham.Item.new(249869, "Sunny Tea", { buffFood = true, buff = { healing = true }, mp = 1992 }) -- Forever only
-ham.spicySmoothie = ham.Item.new(249875, "Spicy Smoothie", { buffFood = true, buff = { spi = true }, mp = 1992 }) -- Forever only
-ham.triageTea = ham.Item.new(249868, "Triage Tea", { buffFood = true, buff = { healing = true }, mp = 1344.6 }) -- Forever only
-ham.calcifiedSmoothie = ham.Item.new(249874, "Calcified Smoothie", { buffFood = true, buff = { spi = true }, mp = 1344.6 }) -- Forever only
-ham.rootTea = ham.Item.new(249867, "Root Tea", { buffFood = true, buff = { healing = true }, mp = 835.2 }) -- Forever only
-ham.mrrgglSmrrthle = ham.Item.new(249873, "Mrrggl Smrrthle", { buffFood = true, buff = { spi = true }, mp = 835.2 }) -- Forever only
-ham.royalTea = ham.Item.new(249866, "Royal Tea", { buffFood = true, buff = { healing = true }, mp = 436.8 }) -- Forever only
-ham.slimySmoothie = ham.Item.new(249872, "Slimy Smoothie", { buffFood = true, buff = { spi = true }, mp = 436.8 }) -- Forever only
-ham.peaceTea = ham.Item.new(249865, "Peace Tea", { buffFood = true, buff = { healing = true }, mp = 151.2 }) -- Forever only
-ham.venomousSmoothie = ham.Item.new(249871, "Venomous Smoothie", { buffFood = true, buff = { spi = true }, mp = 151.2 }) -- Forever only
+ham.sagesTea = ham.Item.new(249870, "Sage's Tea", { buffFood = true, buff = { healing = true }, mp = 3666 }) -- Forever only
+ham.wickedSmoothie = ham.Item.new(249876, "Wicked Smoothie", { buffFood = true, buff = { spi = true }, mp = 3666 }) -- Forever only
+ham.sunnyTea = ham.Item.new(249869, "Sunny Tea", { buffFood = true, buff = { healing = true }, mp = 2490 }) -- Forever only
+ham.spicySmoothie = ham.Item.new(249875, "Spicy Smoothie", { buffFood = true, buff = { spi = true }, mp = 2490 }) -- Forever only
+ham.triageTea = ham.Item.new(249868, "Triage Tea", { buffFood = true, buff = { healing = true }, mp = 1679.4 }) -- Forever only
+ham.calcifiedSmoothie = ham.Item.new(249874, "Calcified Smoothie", { buffFood = true, buff = { spi = true }, mp = 1679.4 }) -- Forever only
+ham.rootTea = ham.Item.new(249867, "Root Tea", { buffFood = true, buff = { healing = true }, mp = 1046.4 }) -- Forever only
+ham.mrrgglSmrrthle = ham.Item.new(249873, "Mrrggl Smrrthle", { buffFood = true, buff = { spi = true }, mp = 1046.4 }) -- Forever only
+ham.royalTea = ham.Item.new(249866, "Royal Tea", { buffFood = true, buff = { healing = true }, mp = 546 }) -- Forever only
+ham.slimySmoothie = ham.Item.new(249872, "Slimy Smoothie", { buffFood = true, buff = { spi = true }, mp = 546 }) -- Forever only
+ham.peaceTea = ham.Item.new(249865, "Peace Tea", { buffFood = true, buff = { healing = true }, mp = 190.8 }) -- Forever only
+ham.venomousSmoothie = ham.Item.new(249871, "Venomous Smoothie", { buffFood = true, buff = { spi = true }, mp = 190.8 }) -- Forever only
 -- Plain on the other flavors, Nutritious on Forever
-ham.goldthornTeaForever = ham.Item.new(10841, "Goldthorn Tea", { buffFood = true, buff = { other = true }, mp = 1344.6 })
+ham.goldthornTeaForever = ham.Item.new(10841, "Goldthorn Tea", { buffFood = true, buff = { other = true }, mp = 1679.4 })
 
 -- The flavor's whole drink list, best first, before any option.
 function ham.allDrink()
