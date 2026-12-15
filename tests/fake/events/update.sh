@@ -7,9 +7,9 @@ cd "$(dirname "$0")"
 wow=~/.claude/skills/wow-data/scripts/wow.py
 for flavor in retail classic forever; do
   source=$(python3 "$wow" ui -f "$flavor" | tail -1)
-  docs="$(cut -f1 <<<"$source")/Interface/AddOns/Blizzard_APIDocumentationGenerated"
+  docs="$source/Interface/AddOns/Blizzard_APIDocumentationGenerated"
   {
-    echo "# $(cut -f2- <<<"$source" | tr '\t' ' ')"
+    echo "# $(basename "$source") $(git -C "$source" log -1 --date=short --format='%cd %s')"
     grep -rhoE 'LiteralName = "[A-Z0-9_]+"' "$docs" | cut -d'"' -f2 | LC_ALL=C sort -u
   } >"$flavor.txt"
 done
