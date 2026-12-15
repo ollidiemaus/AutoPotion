@@ -3,6 +3,8 @@ local addonName, ham = ...
 ham.healthstone = ham.Item.new(5512, "Healthstone")
 ham.demonicHealthstone = ham.Item.new(224464, "Demonic Healthstone") ---1 Minute CD due to Pact of Gluttony
 --Midnight
+ham.transcendentSilvermoonPotion2 = ham.Item.new(288946, "Transcendent Silvermoon Health Potion")
+ham.transcendentSilvermoonPotion1 = ham.Item.new(288945, "Transcendent Silvermoon Health Potion")
 ham.concentratedSilvermoonPotion2 = ham.Item.new(271884, "Concentrated Silvermoon Health Potion")
 ham.concentratedSilvermoonPotion1 = ham.Item.new(271883, "Concentrated Silvermoon Health Potion")
 ham.fleetingSilvermoonPotion2 = ham.Item.new(245918, "Fleeting Silvermoon Health Potion")
