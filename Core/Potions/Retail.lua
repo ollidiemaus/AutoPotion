@@ -22,6 +22,8 @@ end
 
 function ham.getPotsForRetail()
   local pots = {
+    ham.transcendentSilvermoonPotion2,
+    ham.transcendentSilvermoonPotion1,
     ham.concentratedSilvermoonPotion2,
     ham.concentratedSilvermoonPotion1,
     {
