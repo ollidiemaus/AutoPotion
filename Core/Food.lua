@@ -254,10 +254,10 @@ ham.winterVeilCookie = ham.Item.new(21254, "Winter Veil Cookie", { buffFood = tr
 -- Classic - dual restore (health AND mana, no stats). Shared with Core/Drink.lua's priority
 -- list since these satisfy either need; referencing the same ham.Item object from both lists
 -- is safe (same underlying item, whichever macro runs first uses it).
-ham.alteracMannaBiscuit = ham.Item.new(19301, "Alterac Manna Biscuit", { hp = 4410, mp = 4410 })
+ham.alteracMannaBiscuit = ham.Item.new(19301, "Alterac Manna Biscuit", { hp = 4410, mp = 4410, forever = { hp = 5514, mp = 4410 } })
 ham.bobbingApple = ham.Item.new(20516, "Bobbing Apple", { hpPct = 48, cata = { hpPct = 75 }, mists = { hpPct = 75 } })
 ham.cookedCrabClaw = ham.Item.new(2682, "Cooked Crab Claw", { hp = 294, mp = 294 })
-ham.enrichedMannaBiscuit = ham.Item.new(13724, "Enriched Manna Biscuit", { hp = 2148, mp = 4410 })
+ham.enrichedMannaBiscuit = ham.Item.new(13724, "Enriched Manna Biscuit", { hp = 2148, mp = 4410, forever = { hp = 2688, mp = 4410 } })
 ham.essenceMango = ham.Item.new(20031, "Essence Mango", { hp = 4320, mp = 4410, classic = { hp = 2550, mp = 4410 }, forever = { hp = 2550, mp = 4410 } })
 ham.graccusMinceMeatFruitcake = ham.Item.new(21215, "Graccu's Mince Meat Fruitcake", { hpPct = 100, wrath = { hpPct = 100, mpPct = 100 }, cata = { hpPct = 100, mpPct = 100 }, mists = { hpPct = 100, mpPct = 100 } })
 ham.greenTeaLeaf = ham.Item.new(1401, "Green Tea Leaf", { hp = 30, mp = 60 })
@@ -360,7 +360,7 @@ ham.ungoroEtherfruit = ham.Item.new(12763, "Un'Goro Etherfruit", { hp = 2148, fo
 ham.undermineClamChowder = ham.Item.new(16766, "Undermine Clam Chowder", { hp = 1392, forever = { hp = 1740 } })
 ham.versicolorTreat = ham.Item.new(16167, "Versicolor Treat", { hp = 243.6, forever = { hp = 306.6 } })
 ham.westfallStew = ham.Item.new(733, "Westfall Stew", { hp = 552 })
-ham.whipperRootTuber = ham.Item.new(11951, "Whipper Root Tuber", { hp = 800 })
+ham.whipperRootTuber = ham.Item.new(11951, "Whipper Root Tuber", { hp = 800, forever = { hp = 1000 } })
 ham.wildRicecake = ham.Item.new(16169, "Wild Ricecake", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
 ham.winterKimchi = ham.Item.new(22324, "Winter Kimchi", { hp = 2148, forever = { hp = 2688 } })
 ham.winterSquid = ham.Item.new(13755, "Winter Squid", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
