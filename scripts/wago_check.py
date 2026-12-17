@@ -19,6 +19,8 @@ build of each listed interface version (cached between runs) and reports:
   BUFF     a buff food item doesn't record in its buff tag the buff kinds (GLOSSARY.md) of the
            buff it leaves in that flavor's client: the stats its Well Fed auras raise (Retail:
            the stats its description names), Other when none
+  BUFF     a food or drink item not marked as buff food leaves a buff that raises a stat there.
+           NOT_FOOD_BUFFS keeps the deliberate exceptions. A buff that names no stat isn't found.
   NOTE     the item is only partly in wago's data for that flavor (encrypted or hotfix item);
            confirm it on Wowhead
   MISSING  with --missing only: an item in that flavor's client restores health or mana on use,
@@ -603,6 +605,11 @@ def unit(cat, kind):
 checked_restores = set()
 # the same for the buff kinds of buff food
 checked_buffs = set()
+# food and drinks whose long buff isn't the food buff, so they count as plain: {var: what it leaves}
+NOT_FOOD_BUFFS = {
+    "poachedSunscaleSalmon": "Health Regeneration, a few health every 5 s (not Well Fed)",
+    "bottledAlteracSpringWater": "a small Spirit buff (not Well Fed)",
+}
 
 
 def check_order(flavor, cat, fname, sections, defs, client, dump, out):
@@ -637,6 +644,13 @@ def check_order(flavor, cat, fname, sections, defs, client, dump, out):
                         out.append(f"BUFF     [{flavor}] {d['where']} {e['var']} ({e['id']}) records buff = "
                                    f"{lua_buff_kinds(have)} but its buff raises {lua_buff_kinds(want)} "
                                    f"in this client")
+                elif (not d["tags"].get("buffFood") and d["var"] not in NOT_FOOD_BUFFS
+                      and (d["var"], flavor) not in checked_buffs):
+                    checked_buffs.add((d["var"], flavor))
+                    kinds = client.buff_kinds(e["id"])
+                    if kinds != {"other"}:
+                        out.append(f"BUFF     [{flavor}] {d['where']} {e['var']} ({e['id']}) isn't marked as buff "
+                                   f"food but leaves a buff that raises {lua_buff_kinds(kinds)} in this client")
         if re.search(UNORDERED, heading, re.I):
             continue
         for kind in ("flat", "pct"):

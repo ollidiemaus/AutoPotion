@@ -8,11 +8,9 @@ function ham.getDrinkForMists()
     ham.conjuredManaPudding,
     -- Dual restore (health AND mana, no stats) - shared with Core/Food/Mists.lua's list
     ham.lemonFlowerPudding,
-    ham.madBrewersBreakfast,
     ham.freezeDriedHyenaJerky,
     ham.ginsengTea,
     ham.kRE,
-    ham.megaFood4000,
     ham.perfectlyCookedInstantNoodles,
     ham.perpetualLeftovers,
     ham.scorpionCrunchies,
