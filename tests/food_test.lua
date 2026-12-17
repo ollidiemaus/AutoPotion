@@ -9,9 +9,17 @@ local function autoFood(flavor, bags)
   return client:macroText("AutoFood")
 end
 
--- Forever's Boiled Clams cast plain Food (spell 433, like Tough Jerky) and give no food buff.
-test("forever: Boiled Clams are eaten like plain food with buff food left out", function()
-  assertEqual(autoFood("forever", { [BOILED_CLAMS] = 5 }), "#showtooltip\n/use [@player] item:5525")
+-- Forever's clam dishes cast Nutritious Food, also those that are plain food on other flavors.
+local CLAM_CHOWDER, UNDERMINE_CLAM_CHOWDER, CLAM_LINGUINE = 5526, 16766, 250081
+
+test("forever: clam dishes are Nutritious food and left out", function()
+  for _, id in ipairs({ BOILED_CLAMS, CLAM_CHOWDER, UNDERMINE_CLAM_CHOWDER, CLAM_LINGUINE }) do
+    assertEqual(autoFood("forever", { [id] = 5 }), "#showtooltip")
+  end
+end)
+
+test("classic: Clam Chowder is eaten like plain food", function()
+  assertEqual(autoFood("classic", { [CLAM_CHOWDER] = 5 }), "#showtooltip\n/use [@player] item:5526")
 end)
 
 test("classic: Boiled Clams are buff food and left out", function()

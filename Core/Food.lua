@@ -163,8 +163,6 @@ ham.worldRootsBanquet = ham.Item.new(260287, "World Roots Banquet", { hpPct = 12
 
 -- Classic - vendor/cooked food (no stats)
 ham.toughJerky = ham.Item.new(117, "Tough Jerky", { hp = 61.2, forever = { hp = 75.6 } })
--- Forever's Boiled Clams cast plain Food and give no food buff
-ham.boiledClamsForever = ham.Item.new(5525, "Boiled Clams", { hp = 75.6 })
 ham.haunchOfMeat = ham.Item.new(2287, "Haunch of Meat", { hp = 243.6, forever = { hp = 306.6 } })
 ham.muttonChop = ham.Item.new(3770, "Mutton Chop", { hp = 552, forever = { hp = 691.2 } })
 ham.wildHogShank = ham.Item.new(3771, "Wild Hog Shank", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
@@ -277,7 +275,7 @@ ham.bristleWhiskerCatfish = ham.Item.new(4593, "Bristle Whisker Catfish", { hp =
 ham.cabbageKimchi = ham.Item.new(21031, "Cabbage Kimchi", { hp = 2148, forever = { hp = 2688 } })
 ham.candyCane = ham.Item.new(17344, "Candy Cane", { hp = 61.2, forever = { hp = 75.6 } })
 ham.charredWolfMeat = ham.Item.new(2679, "Charred Wolf Meat", { hp = 61.2, forever = { hp = 75.6 } })
-ham.clamChowder = ham.Item.new(5526, "Clam Chowder", { hp = 552, forever = { hp = 306.6 } })
+ham.clamChowder = ham.Item.new(5526, "Clam Chowder", { hp = 552 })
 ham.crunchyFrog = ham.Item.new(19306, "Crunchy Frog", { hp = 1392, forever = { hp = 1740 } })
 ham.dalaranSharp = ham.Item.new(414, "Dalaran Sharp", { hp = 243.6, forever = { hp = 306.6 } })
 ham.darkmoonDog = ham.Item.new(19223, "Darkmoon Dog", { hp = 61.2, forever = { hp = 75.6 } })
@@ -357,7 +355,7 @@ ham.telabimBanana = ham.Item.new(4537, "Tel'Abim Banana", { hp = 243.6, forever 
 ham.tigulesStrawberryIceCream = ham.Item.new(7228, "Tigule's Strawberry Ice Cream", { hp = 552, forever = { hp = 691.2 } })
 ham.toughHunkOfBread = ham.Item.new(4540, "Tough Hunk of Bread", { hp = 61.2, forever = { hp = 75.6 } })
 ham.ungoroEtherfruit = ham.Item.new(12763, "Un'Goro Etherfruit", { hp = 2148, forever = { hp = 2688 } })
-ham.undermineClamChowder = ham.Item.new(16766, "Undermine Clam Chowder", { hp = 1392, forever = { hp = 1740 } })
+ham.undermineClamChowder = ham.Item.new(16766, "Undermine Clam Chowder", { hp = 1392 })
 ham.versicolorTreat = ham.Item.new(16167, "Versicolor Treat", { hp = 243.6, forever = { hp = 306.6 } })
 ham.westfallStew = ham.Item.new(733, "Westfall Stew", { hp = 552 })
 ham.whipperRootTuber = ham.Item.new(11951, "Whipper Root Tuber", { hp = 800, forever = { hp = 1000 } })
@@ -514,7 +512,8 @@ ham.agedYolk = ham.Item.new(44722, "Aged Yolk", { hp = 22500 })
 ham.berryPieSlice = ham.Item.new(42432, "Berry Pie Slice", { hp = 18480 })
 ham.blackMushroom = ham.Item.new(41751, "Black Mushroom", { hp = 4320 })
 ham.bowelsNBrains = ham.Item.new(38706, "Bowels 'n' Brains", { hp = 22500 })
-ham.breadOfTheDead = ham.Item.new(46691, "Bread of the Dead", { hpPct = 48, mists = { scaled = true } })
+ham.breadOfTheDead = ham.Item.new(46691, "Bread of the Dead", { hpPct = 48 })
+ham.breadOfTheDeadMists = ham.Item.new(46691, "Bread of the Dead", { buffFood = true, buff = { sta = true, str = true, agi = true, int = true, spi = true }, scaled = true }) -- leaves Well Fed on Mists only
 ham.brinyHardcheese = ham.Item.new(35952, "Briny Hardcheese", { hp = 22500 })
 ham.candySkull = ham.Item.new(46690, "Candy Skull", { hp = 61.2 })
 ham.carrotCupcake = ham.Item.new(42428, "Carrot Cupcake", { hp = 18480 })
@@ -604,7 +603,7 @@ ham.scaldingMurglesnout = ham.Item.new(68687, "Scalding Murglesnout", { hp = 675
 
 -- Cata - plain food (no stats), reskins of the same restore-only mechanic
 ham.bearSteaks = ham.Item.new(62909, "\"Bear\" Steaks", { hp = 243.6 })
-ham.deliciousWormSteak = ham.Item.new(64641, "\"Delicious\" Worm Steak", { hp = 874.8 })
+ham.deliciousWormSteak = ham.Item.new(64641, "\"Delicious\" Worm Steak", { buffFood = true, buff = { sta = true, spi = true }, hp = 874.8 })
 ham.acidicDrink = ham.Item.new(67378, "Acidic Drink", { hp = 61.2 })
 ham.acidicFood = ham.Item.new(67384, "Acidic Food", { hp = 61.2 })
 ham.beerBastedShortRibs = ham.Item.new(75029, "Beer-Basted Short Ribs", { hpPct = 50 })
@@ -806,8 +805,8 @@ ham.freezeDriedHyenaJerky = ham.Item.new(98116, "Freeze-Dried Hyena Jerky", { hp
 ham.ginsengTea = ham.Item.new(75026, "Ginseng Tea", { hp = 200000, mp = 200000 })
 ham.kRE = ham.Item.new(98111, "K.R.E.", { hp = 200000, mp = 200000 })
 ham.lemonFlowerPudding = ham.Item.new(108920, "Lemon Flower Pudding", { hp = 300000, mp = 300000 })
-ham.madBrewersBreakfast = ham.Item.new(75038, "Mad Brewer's Breakfast", { hp = 300000, mp = 300000 })
-ham.megaFood4000 = ham.Item.new(80239, "Mega Food 4000", { scaled = true })
+ham.madBrewersBreakfast = ham.Item.new(75038, "Mad Brewer's Breakfast", { buffFood = true, buff = { str = true }, hp = 300000, mp = 300000 })
+ham.megaFood4000 = ham.Item.new(80239, "Mega Food 4000", { buffFood = true, buff = { int = true }, scaled = true })
 ham.perfectlyCookedInstantNoodles = ham.Item.new(86026, "Perfectly Cooked Instant Noodles", { hp = 200000, mp = 200000 })
 ham.perpetualLeftovers = ham.Item.new(87253, "Perpetual Leftovers")
 ham.scorpionCrunchies = ham.Item.new(98118, "Scorpion Crunchies", { hp = 200000, mp = 200000 })
@@ -839,7 +838,6 @@ ham.tortoiseJerky = ham.Item.new(83097, "Tortoise Jerky", { hp = 200000 })
 
 -- Forever - plain food
 ham.carrotSalad = ham.Item.new(278122, "Carrot Salad", { hp = 2688 }) -- Forever only
-ham.clamLinguine = ham.Item.new(250081, "Clam Linguine", { hp = 2688 }) -- Forever only
 ham.savoryShendralarSteak = ham.Item.new(260627, "Savory Shen'dralar Steak", { hp = 2688 }) -- Forever only
 ham.stuffedPumpkin = ham.Item.new(260628, "Stuffed Pumpkin", { hp = 2688 }) -- Forever only
 ham.garnishedRiceCake = ham.Item.new(260625, "Garnished Rice Cake", { hp = 1740 }) -- Forever only
@@ -889,7 +887,11 @@ ham.breakfastOmelette = ham.Item.new(250080, "Breakfast Omelette", { buffFood = 
 ham.tastyRaptorBites = ham.Item.new(250079, "Tasty Raptor Bites", { buffFood = true, buff = { int = true }, hp = 75.6 }) -- Forever only
 ham.skywallSouffle = ham.Item.new(263509, "Skywall Souffle", { buffFood = true, buff = { sta = true }, hp = 75.6 }) -- Forever only
 ham.pincerBites = ham.Item.new(263512, "Pincer Bites", { buffFood = true, buff = { int = true }, hp = 75.6 }) -- Forever only
--- Plain on the other flavors, Nutritious on Forever
+ham.clamLinguine = ham.Item.new(250081, "Clam Linguine", { buffFood = true, buff = { sta = true }, hp = 2688 }) -- Forever only
+-- Nutritious on Forever, plain or with another buff on the other flavors
+ham.undermineClamChowderForever = ham.Item.new(16766, "Undermine Clam Chowder", { buffFood = true, buff = { sta = true }, hp = 1740 })
+ham.clamChowderForever = ham.Item.new(5526, "Clam Chowder", { buffFood = true, buff = { sta = true }, hp = 306.6 })
+ham.boiledClamsForever = ham.Item.new(5525, "Boiled Clams", { buffFood = true, buff = { sta = true }, hp = 75.6 })
 ham.cookedCrabClawForever = ham.Item.new(2682, "Cooked Crab Claw", { buffFood = true, buff = { int = true }, hp = 75.6 })
 ham.bakedSalmonForever = ham.Item.new(13935, "Baked Salmon", { buffFood = true, buff = { sp = true }, hp = 2688 })
 ham.lobsterStewForever = ham.Item.new(13933, "Lobster Stew", { buffFood = true, buff = { sp = true }, hp = 2688 })

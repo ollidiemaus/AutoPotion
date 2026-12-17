@@ -1,8 +1,8 @@
 ---@diagnostic disable: undefined-global
 local addonName, ham = ...
 
--- Forever is Vanilla-based: the Classic Era list, where Forever's client doesn't differ (Boiled
--- Clams are plain food there), and Forever's own food.
+-- Forever is Vanilla-based: the Classic Era list, where Forever's client doesn't differ, and
+-- Forever's own food.
 function ham.getFoodForForever()
   return {
     -- Conjured food first: free and doesn't consume bag space or gold
@@ -27,6 +27,7 @@ function ham.getFoodForForever()
     ham.swiftstrikeSteak,
     ham.prehistoricPulledRaptor,
     ham.sweetpawJam,
+    ham.clamLinguine,
     ham.bakedSalmonForever,
     ham.lobsterStewForever,
     ham.poachedSunscaleSalmonForever,
@@ -34,6 +35,7 @@ function ham.getFoodForForever()
     ham.savoryStagSliders,
     ham.raptorRouladen,
     ham.platedArmorfish,
+    ham.undermineClamChowderForever,
     ham.spinefinHalibutForever,
     ham.filetOfRedgillForever,
     ham.spottedYellowtailForever,
@@ -51,10 +53,12 @@ function ham.getFoodForForever()
     ham.expiringCrocoliskSteak,
     ham.twiceSpicedRaptorSlice,
     ham.breakfastOmelette,
+    ham.clamChowderForever,
     ham.westfallStewForever,
     ham.slitherskinMackerelForever,
     ham.tastyRaptorBites,
     ham.skywallSouffle,
+    ham.boiledClamsForever,
     ham.pincerBites,
     ham.cookedCrabClawForever,
     ham.lochFrenzyDelightForever,
@@ -154,7 +158,6 @@ function ham.getFoodForForever()
     ham.shinsollo,
     ham.ungoroEtherfruit,
     ham.winterKimchi,
-    ham.clamLinguine,
     ham.savoryShendralarSteak,
     ham.stuffedPumpkin,
     ham.carrotSalad,
@@ -172,7 +175,6 @@ function ham.getFoodForForever()
     ham.softBananaBread,
     ham.spicyBeefstick,
     ham.stripedYellowtail,
-    ham.undermineClamChowder,
     ham.bloodbellyFish,
     ham.hyjalBerries,
     ham.pristinePeach,
@@ -203,7 +205,6 @@ function ham.getFoodForForever()
     ham.digRatStew,
     ham.lightningInABottle,
     ham.smokedSausage,
-    ham.clamChowder,
     ham.haunchOfMeat,
     ham.dalaranSharp,
     ham.darkshoreGrouper,
@@ -224,7 +225,6 @@ function ham.getFoodForForever()
     ham.hardBoiledEggs,
     ham.scorpidSurprise,
     ham.toughJerky,
-    ham.boiledClamsForever,
     ham.beanSoup,
     ham.candyCane,
     ham.charredWolfMeat,
