@@ -4,7 +4,7 @@
 ## Interface-WOTLKC: 30405
 ## Interface-Cata: 40402
 ## Interface-Mists: 50504
-## Interface-Forever: 16001
+## Interface-Forever: 16001, 16002
 ## Version: @project-version@
 ## Title: Auto Potion
 ## Author: ollidiemaus
