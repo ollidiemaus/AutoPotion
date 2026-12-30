@@ -173,7 +173,8 @@ end
 -- this flavor has, by name. Forever lists C_SkillInfo (GetNumSkillLines, GetSkillLineInfo,
 -- GetSkillLineInfoByID). Classic Era's docs list no skill functions, but its SkillFrame
 -- (Blizzard_UIPanels_Game/Classic) calls the globals GetNumSkillLines and GetSkillLineInfo, which
--- return the fields as values. Retail has no First Aid and the fake offers it no skill API.
+-- return the fields as values. Its C_SkillInfo has GetSkillLineInfoByID but no GetNumSkillLines
+-- (seen in game, issue #199). Retail has no First Aid and the fake offers it no skill API.
 local function installSkills(client, env)
   local function lines()
     local found = { { name = "Secondary Skills", isHeader = true, rank = 0 } }
@@ -198,6 +199,11 @@ local function installSkills(client, env)
       skillLineCategoryID = 0, description = "",
     }
   end
+  local function lineByID(id)
+    for _, line in ipairs(lines()) do
+      if line.skillID == id then return attributes(line) end
+    end
+  end
   if client.flavorName == "forever" then
     env.C_SkillInfo = {
       GetNumSkillLines = function() return #lines() end,
@@ -205,13 +211,10 @@ local function installSkills(client, env)
         local line = lines()[index]
         return line and attributes(line)
       end,
-      GetSkillLineInfoByID = function(id)
-        for _, line in ipairs(lines()) do
-          if line.skillID == id then return attributes(line) end
-        end
-      end,
+      GetSkillLineInfoByID = lineByID,
     }
   elseif client.flavorName == "classic" then
+    env.C_SkillInfo = { GetSkillLineInfoByID = lineByID }
     env.GetNumSkillLines = function() return #lines() end
     -- skillName, header, isExpanded, skillRank, numTempPoints, skillModifier, skillMaxRank, ...
     env.GetSkillLineInfo = function(index)
