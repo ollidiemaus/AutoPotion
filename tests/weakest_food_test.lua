@@ -25,6 +25,8 @@ local CONJURED_WATER = 5350       -- conjured, 151.2 mana
 local MORNING_GLORY_DEW = 8766    -- 2934 mana
 local ICE_COLD_MILK = 1179        -- 436.8 mana
 local REFRESHING_SPRING_WATER = 159 -- 151.2 mana
+local HARVEST_NECTAR = 19997      -- 60% of maximum mana, listed last
+local WINTER_VEIL_EGGNOG = 21241  -- 60% of maximum mana, listed last
 -- Forever
 local RESTORATIVE_BREAD = 282018  -- a share of health and mana, listed right after conjured food
 -- Retail, with the share of maximum health or mana they restore
@@ -284,6 +286,33 @@ test("forever: Restorative Bread, a share among flat amounts, goes last with Wea
   eatUp(client, ROASTED_QUAIL)
   assertEqual(client:macroText("AutoFood"), uses(RESTORATIVE_BREAD))
 end)
+
+-- Holiday drinks restore a share of maximum mana among flat amounts: last, whichever way round.
+for _, flavor in ipairs({ "classic", "forever" }) do
+  for name, holiday in pairs({ ["Harvest Nectar"] = HARVEST_NECTAR, ["Winter Veil Eggnog"] = WINTER_VEIL_EGGNOG }) do
+    local bags = { [holiday] = 5, [CONJURED_WATER] = 5, [REFRESHING_SPRING_WATER] = 5, [MORNING_GLORY_DEW] = 5 }
+
+    test(flavor .. ": " .. name .. " is drunk once every other drink is used up", function()
+      local client = Client.new({ flavor = flavor, class = "MAGE", bags = bags })
+      client:login()
+      for _, itemId in ipairs({ CONJURED_WATER, MORNING_GLORY_DEW, REFRESHING_SPRING_WATER }) do
+        assertEqual(client:macroText("AutoDrink"), uses(itemId))
+        eatUp(client, itemId)
+      end
+      assertEqual(client:macroText("AutoDrink"), uses(holiday))
+    end)
+
+    test(flavor .. ": " .. name .. " stays last with Weakest Drink First", function()
+      local client = ticked(DRINK_BOX, flavor, bags)
+      assertEqual(previewOf(client), icons(CONJURED_WATER, REFRESHING_SPRING_WATER, MORNING_GLORY_DEW, holiday))
+      for _, itemId in ipairs({ CONJURED_WATER, REFRESHING_SPRING_WATER, MORNING_GLORY_DEW }) do
+        assertEqual(client:macroText("AutoDrink"), uses(itemId))
+        eatUp(client, itemId)
+      end
+      assertEqual(client:macroText("AutoDrink"), uses(holiday))
+    end)
+  end
+end
 
 test("retail: food and drink rank by the share of health or mana they restore", function()
   local client = ticked(FOOD_BOX, "retail", { [AKILSTEW] = 5, [TASTY_MEAT] = 5, [BLOOD_KNIGHT_BURGER] = 5,
