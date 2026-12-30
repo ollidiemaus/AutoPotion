@@ -14,6 +14,8 @@ local ICE_COLD_MILK = 1179        -- 436.8 mana
 local SENGGIN_ROOT = 3448         -- dual restore, in the food and the drink list
 local CONJURED_WATER = 5350       -- conjured, mana only
 local GRILLED_SQUID = 13928       -- buff food (Agility)
+local WINTER_VEIL_ROAST = 21235   -- 50% of maximum health
+local WINTER_VEIL_EGGNOG = 21241  -- 60% of maximum mana
 -- Retail
 local AKILSTEW = 260276           -- 120% health
 local MANA_LILY_TEA = 242297      -- 160% mana
@@ -82,6 +84,13 @@ for _, flavor in ipairs(FLAVORS) do
     assertEqual(client:macroText("AutoFood"), uses(plain.food))
     assertEqual(client:macroText("AutoDrink"), uses(plain.drink))
     assertEqual(client.errors, {})
+  end)
+end
+
+for _, flavor in ipairs({ "classic", "forever" }) do
+  test(flavor .. ": Winter Veil Roast and Eggnog are used together when they are all there is", function()
+    local client = withMacro(flavor, { [WINTER_VEIL_ROAST] = 5, [WINTER_VEIL_EGGNOG] = 5 })
+    assertEqual(client:macroText("AutoFoodDrink"), uses(WINTER_VEIL_ROAST, WINTER_VEIL_EGGNOG))
   end)
 end
 

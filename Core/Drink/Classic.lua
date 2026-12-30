@@ -35,5 +35,9 @@ function ham.getDrinkForClassic()
     ham.iceColdMilk,
     ham.blendedBeanBrew,
     ham.refreshingSpringWater,
+    -- Holiday drinks restore a share of maximum mana, so they can't be sorted among the flat
+    -- amounts. Last by decision, not by strength: they are used when no other drink is left.
+    ham.harvestNectar,
+    ham.winterVeilEggnog,
   }
 end
