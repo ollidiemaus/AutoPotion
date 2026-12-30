@@ -76,7 +76,7 @@ local FIRST_AID_SPELL = 3273
 local function readFirstAidRank()
   if ham.isRetail then return nil end
   -- Forever
-  if C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID then
+  if C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID and C_SkillInfo.GetNumSkillLines then
     if C_SkillInfo.GetNumSkillLines() == 0 then return nil end
     local info = C_SkillInfo.GetSkillLineInfoByID(FIRST_AID_SKILL)
     return info and info.rank or 0
