@@ -36,3 +36,14 @@ end)
 test("classic: Longjaw Mud Snapper is eaten like plain food", function()
   assertEqual(autoFood("classic", { [LONGJAW_MUD_SNAPPER] = 5 }), "#showtooltip\n/use [@player] item:4592")
 end)
+
+-- Forever's Essence Mango restores 3186 health, Enriched Manna Biscuit 2688 and Alterac Manna
+-- Biscuit 5514.
+local ESSENCE_MANGO, ENRICHED_MANNA_BISCUIT, ALTERAC_MANNA_BISCUIT = 20031, 13724, 19301
+
+test("forever: Essence Mango is eaten before Enriched Manna Biscuit, after Alterac Manna Biscuit", function()
+  assertEqual(autoFood("forever", { [ESSENCE_MANGO] = 5, [ENRICHED_MANNA_BISCUIT] = 5 }),
+    "#showtooltip\n/use [@player] item:20031")
+  assertEqual(autoFood("forever", { [ESSENCE_MANGO] = 5, [ALTERAC_MANNA_BISCUIT] = 5 }),
+    "#showtooltip\n/use [@player] item:19301")
+end)

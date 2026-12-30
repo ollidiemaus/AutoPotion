@@ -135,8 +135,8 @@ function ham.getFoodForForever()
     -- Dual restore (health AND mana, no stats) - included regardless of includeBuffFood
     ham.ketharasHyjalStew,
     ham.alteracMannaBiscuit,
-    ham.enrichedMannaBiscuit,
     ham.essenceMango,
+    ham.enrichedMannaBiscuit,
     ham.graccusMinceMeatFruitcake,
     ham.refreshingRedApple,
     ham.bobbingApple,

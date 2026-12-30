@@ -64,6 +64,10 @@ ham.goldthornTea = ham.Item.new(10841, "Goldthorn Tea", { mp = 1344.6 })
 ham.hyjalNectar = ham.Item.new(18300, "Hyjal Nectar", { mp = 4200, forever = { mp = 5250 } })
 ham.bottledAlteracSpringWater = ham.Item.new(19318, "Bottled Alterac Spring Water", { mp = 4410 }) -- leaves a small Spirit buff too, not the food buff
 
+-- Classic - holiday drinks, which restore a share of maximum mana (no stats)
+ham.harvestNectar = ham.Item.new(19997, "Harvest Nectar", { mpPct = 60 })
+ham.winterVeilEggnog = ham.Item.new(21241, "Winter Veil Eggnog", { mpPct = 60 })
+
 -- Classic - conjured (Mage), prioritized first: free and doesn't consume bag/gold
 ham.conjuredWater = ham.Item.new(5350, "Conjured Water", { conjured = true, mp = 151.2, forever = { mp = 190.8 } })
 ham.conjuredFreshWater = ham.Item.new(2288, "Conjured Fresh Water", { conjured = true, mp = 436.8, forever = { mp = 546 } })
