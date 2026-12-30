@@ -173,8 +173,17 @@ local function installSpells(client, env)
       client.apiCalls["C_Spell.GetSpellTexture"] = client:apiCallCount("C_Spell.GetSpellTexture") + 1
       return spell(spellId).icon or Api.spellIcon(spellId)
     end,
-    GetSpellCooldown = function()
-      return { startTime = 0, duration = 0, isEnabled = true, modRate = 1 }
+    GetSpellCooldown = function(spellId)
+      local cooldown = client.spellCooldowns[spellId]
+      local active = cooldown ~= nil and cooldown.start + cooldown.duration > client.time
+      local info = {
+        startTime = active and cooldown.start or 0, duration = active and cooldown.duration or 0,
+        isEnabled = true, isActive = active, modRate = 1,
+      }
+      if client.cooldownsHidden then
+        info.startTime, info.duration, info.modRate = client:secret(), client:secret(), client:secret()
+      end
+      return info
     end,
   }
   env.C_SpellBook = {
@@ -496,8 +505,7 @@ function Api.install(client, env)
     end,
   }
   env.geterrorhandler = function() return client.errorHandler end
-  -- the fake hands out no secret values
-  env.issecretvalue = function() return false end
+  env.issecretvalue = function(value) return client.secrets[value] == true end
 end
 
 return Api

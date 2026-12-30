@@ -1,5 +1,5 @@
 -- Rapid Regeneration, the Troll racial on Forever, as a bandage spell: the AutoBandage macro casts
--- it first and uses the best bandage in the bags while it's on cooldown.
+-- it before the best bandage in the bags. bandage_spell_cooldown_test.lua has what its cooldown changes.
 local Client = require("fake.client")
 local Api = require("fake.api")
 
@@ -20,10 +20,11 @@ local function troll(bags, options)
   return client
 end
 
-test("forever: the macro casts Rapid Regeneration, then the best bandage", function()
+test("forever: the macro casts Rapid Regeneration, and in combat then the best bandage", function()
+  local item = "item:" .. HEAVY_RUNECLOTH
   local client = troll({ [RUNECLOTH] = 5, [HEAVY_RUNECLOTH] = 5 })
-  assertEqual(client:macroText("AutoBandage"),
-    "#showtooltip\n/castsequence [@player] reset=combat/180 Rapid Regeneration, item:" .. HEAVY_RUNECLOTH)
+  assertEqual(client:macroText("AutoBandage"), "#showtooltip\n/cast [nocombat] Rapid Regeneration\n"
+    .. "/castsequence [combat,@player] reset=combat/180 Rapid Regeneration, " .. item .. ", " .. item .. ", " .. item)
 end)
 
 test("forever: with no bandage the macro casts Rapid Regeneration", function()
