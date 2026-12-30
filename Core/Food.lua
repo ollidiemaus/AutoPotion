@@ -921,38 +921,45 @@ ham.restorativeBread = ham.Item.new(282018, "Restorative Bread", { hpPct = 100, 
 -- change.
 local olderFood
 
+-- The items of an entry in an expansion block: one item, or a { } group of the same strength.
+local function itemsIn(entry)
+  return entry.getId and { entry } or entry
+end
+
 -- From a list of expansion blocks, newest first, each strongest first with { } groups of the same
 -- strength (Core/Food/Retail.lua). Normally each expansion's dual-restore items, those on the other
 -- list too, go before its plain ones. Weakest first starts with the oldest expansion's last group;
 -- a group shares one place.
 local function orderOlder(blocks, onOtherList)
-  local items, places, place = {}, {}, 0
-  local byId, normalPlaces = {}, {}
+  local items = {}
   for _, block in ipairs(blocks) do
     local plain = {}
     for _, entry in ipairs(block) do
-      for _, item in ipairs(entry.getId and { entry } or entry) do
+      for _, item in ipairs(itemsIn(entry)) do
         table.insert(onOtherList[item] and items or plain, item)
       end
     end
     for _, item in ipairs(plain) do table.insert(items, item) end
   end
+
+  local byId, normalPlaces = {}, {}
   for i, item in ipairs(items) do byId[item.getId()], normalPlaces[item] = item, i end
+
+  local weakestPlaces, place = {}, 0
   for b = #blocks, 1, -1 do
-    for g = #blocks[b], 1, -1 do
-      local entry = blocks[b][g]
+    for e = #blocks[b], 1, -1 do
       place = place + 1
-      for _, item in ipairs(entry.getId and { entry } or entry) do places[item] = place end
+      for _, item in ipairs(itemsIn(blocks[b][e])) do weakestPlaces[item] = place end
     end
   end
-  return { byId = byId, normalPlaces = normalPlaces, weakestPlaces = places }
+  return { byId = byId, normalPlaces = normalPlaces, weakestPlaces = weakestPlaces }
 end
 
 local function itemsOf(blocks)
   local set = {}
   for _, block in ipairs(blocks) do
     for _, entry in ipairs(block) do
-      for _, item in ipairs(entry.getId and { entry } or entry) do set[item] = true end
+      for _, item in ipairs(itemsIn(entry)) do set[item] = true end
     end
   end
   return set
@@ -1014,10 +1021,10 @@ local function amountOf(item, key)
   return item.restores[key]
 end
 
--- Conjured before the rest, comparable before not, the least first, then list order.
+-- By group (conjured, older, the rest; comparable before not), the lowest rank first, then list order.
 local function weaker(a, b)
   if a.group ~= b.group then return a.group < b.group end
-  if a.amount ~= b.amount then return a.amount < b.amount end
+  if a.rank ~= b.rank then return a.rank < b.rank end
   return a.index < b.index
 end
 
@@ -1040,14 +1047,16 @@ function ham.weakestFirst(list, stat)
   local slots, ranked = {}, {}
   for i, item in ipairs(list) do
     if not item.hasTag("buffFood") then
-      local amount, group = olderPlaces[item], 2
-      if not amount then
-        amount = amountOf(item, key)
+      -- groups: 0 and 1 conjured, 2 older food by its place, 3 and 4 the rest by amount; 1 and 4
+      -- can't be compared
+      local rank, group = olderPlaces[item], 2
+      if not rank then
+        rank = amountOf(item, key)
         group = item.hasTag("conjured") and 0 or 3
-        if amount == nil then group = group + 1 end
+        if rank == nil then group = group + 1 end
       end
       table.insert(slots, i)
-      table.insert(ranked, { item = item, group = group, amount = amount or 0, index = i })
+      table.insert(ranked, { item = item, group = group, rank = rank or 0, index = i })
     end
   end
   table.sort(ranked, weaker)

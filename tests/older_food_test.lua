@@ -47,7 +47,7 @@ local ROYAL_ROAST = 242275        -- buff food
 local CONJURED_MANA_BUN = 113509  -- conjured, health and mana
 
 local WELL_FED = 19705 -- the spell the addon reads the food buff's translated name from
-local OLDER_BUFF_FOOD = 197784    -- Dragonflight food that leaves Well Fed
+local OLDER_BUFF_FOOD = 197784    -- Dragonflight food that leaves the food buff
 
 local function click(client, page, label)
   client:openSettings("AutoPotion", page)

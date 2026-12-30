@@ -130,8 +130,9 @@ local function installItems(client, env)
   }
   -- The backpack, four bags and the reagent bag, SLOTS_PER_BAG each. The items the bags hold are
   -- dealt out over all six, one slot an item.
-  env.NUM_TOTAL_EQUIPPED_BAG_SLOTS = 5
-  local BAGS, SLOTS_PER_BAG = env.NUM_TOTAL_EQUIPPED_BAG_SLOTS + 1, 30
+  local BAGS, SLOTS_PER_BAG = 6, 30
+  -- Classic Era's UI code doesn't define this one
+  if client.flavorName ~= "classic" then env.NUM_TOTAL_EQUIPPED_BAG_SLOTS = BAGS - 1 end
   env.C_Container = {
     GetItemCooldown = env.C_Item.GetItemCooldown,
     GetContainerNumSlots = function(bag)

@@ -58,7 +58,8 @@ end
 -- Older drink (GLOSSARY.md) for characters still leveling: a block per expansion, newest first, each
 -- strongest first, { } holding what restores the same (Core/Food.lua orders them).
 -- Most of it follows the player's level: scripts/wago_check.py compares the scaling coefficients within
--- an expansion. What can't be compared there goes by required level.
+-- an expansion. A share and a coefficient, or the two scales of The War Within's coefficients, can't be
+-- compared: those go by required level, as far as the order by strength allows.
 function ham.getOlderDrinkForRetail()
   return {
     -- The War Within
@@ -76,18 +77,6 @@ function ham.getOlderDrinkForRetail()
         ham.nerubarNectar,
         ham.sniftedVoidEssence,
         ham.sparklingManaSupplement,
-      },
-      {
-        ham.delversWaterskin,
-        ham.grizzlyHillsSpringWater,
-        ham.titanshake,
-        ham.magmalaid,
-        ham.digspresso,
-        ham.afterglow,
-        ham.starfruitPuree,
-        ham.coffeeLightIce,
-        ham.tarragonSoda,
-        ham.eggnog,
       },
       ham.cinderNectar,
       {
@@ -119,6 +108,18 @@ function ham.getOlderDrinkForRetail()
         ham.genuineKareshiHoney,
         ham.kapowKanapes,
         ham.glassOfDaylightDew,
+      },
+      {
+        ham.delversWaterskin,
+        ham.grizzlyHillsSpringWater,
+        ham.titanshake,
+        ham.magmalaid,
+        ham.digspresso,
+        ham.afterglow,
+        ham.starfruitPuree,
+        ham.coffeeLightIce,
+        ham.tarragonSoda,
+        ham.eggnog,
       },
     },
     -- Dragonflight
@@ -313,17 +314,6 @@ function ham.getOlderDrinkForRetail()
         ham.pungentSealWhey,
       },
       {
-        ham.moonberryJuice,
-        ham.morningGloryDew,
-        ham.filteredDraenicWater,
-      },
-      {
-        ham.sweetNectar,
-        ham.melonJuice,
-        ham.iceColdMilk,
-        ham.refreshingSpringWater,
-      },
-      {
         ham.warmBrewfestPretzel,
         ham.lunarDumplings,
       },
@@ -489,6 +479,17 @@ function ham.getOlderDrinkForRetail()
         ham.illidariWaterskin,
         ham.highmountainSpringWater,
         ham.kafaccino,
+      },
+      {
+        ham.moonberryJuice,
+        ham.morningGloryDew,
+        ham.filteredDraenicWater,
+      },
+      {
+        ham.sweetNectar,
+        ham.melonJuice,
+        ham.iceColdMilk,
+        ham.refreshingSpringWater,
       },
       ham.undersporePod,
     },

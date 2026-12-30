@@ -6,7 +6,10 @@ each food and drink item records the health and mana it restores (a flat total, 
 maximum health or mana, as on Retail), and the setting sorts a copy of the normal priority by that
 amount, keeping the normal order on ties and putting items that can't be compared with the rest
 last. Retail's older food is the exception: its amounts follow the player's level, so it is ranked by
-expansion instead, the oldest first and ahead of the current expansion's food.
+expansion instead, the oldest first and ahead of the current expansion's food. Within an expansion its
+lists do group by strength, with `{ }` groups: the scaling coefficients compare, but recording them on
+each item would tie the items to numbers the player never sees. `ham.withOlderFood` puts the
+dual-restore food first for the normal order.
 
 Groups didn't fit: the normal order puts dual-restore food ahead of all plain food in its section
 and Forever's Restorative Bread right after conjured food, whatever their strength, and that order
