@@ -19,8 +19,8 @@ L["Mana Potion Priority"] = "法力药水优先级"
 L["Mana Spells"] = "法力技能"
 L["Include Rejuvenation Potions"] = "包含复原药水"
 L["Use mana gems"] = "使用法力宝石"
-L["Use your best mana gem first. The next press drinks the mana potion, since they don't share a cooldown. The macro goes back to the mana gem when combat starts or ends, and when you haven't pressed it for as long as the mana gem's cooldown."] =
-"优先使用最好的法力宝石。两者不共享冷却，下次按键会改喝法力药水。战斗开始或结束、或停按达到法力宝石冷却后，宏会回到法力宝石。"
+L["Use your best mana gem first. The next press drinks the mana potion, since they don't share a cooldown. The macro goes back to the mana gem when combat ends, and when you haven't pressed it for as long as the mana gem's cooldown."] =
+"优先使用最好的法力宝石。两者不共享冷却，下次按键会改喝法力药水。战斗结束、或停按达到法力宝石冷却后，宏会回到法力宝石。"
 L["Show mana potion when mana gem is on cooldown"] = "法力宝石冷却时显示法力药水"
 L["When your mana gem is on cooldown and a mana potion is ready (or comes off cooldown sooner), show and use the mana potion first until the mana gem is ready again. Because macros cannot be edited in combat, if the mana gem comes off cooldown mid-fight, the macro stays potion-only until combat ends."] =
 "当法力宝石处于冷却中，而法力药水已就绪（或会更早冷却完毕）时，优先显示并使用法力药水，直到法力宝石再次就绪。由于战斗中无法编辑宏，若法力宝石在战斗中途冷却完毕，宏会保持只使用药水，直到战斗结束。"

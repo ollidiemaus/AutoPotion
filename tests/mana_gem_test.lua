@@ -298,3 +298,12 @@ for _, flavor in ipairs({ "classic", "forever" }) do
     assertEqual(client.errors, {})
   end)
 end
+
+for flavor, gem in pairs({ retail = MANA_GEM, classic = MANA_RUBY, forever = MANA_RUBY }) do
+  test(flavor .. ": the \"Use mana gems\" tooltip says when the macro goes back to the gem", function()
+    local client = mage(flavor, { [gem] = 1 })
+    client:openSettings("AutoPotion", "AutoManaPotion")
+    local tooltip = table.concat(client:hoverCheckbox(LABEL), " ")
+    assert(tooltip:find("goes back to the mana gem when combat ends, and when", 1, true), tooltip)
+  end)
+end
