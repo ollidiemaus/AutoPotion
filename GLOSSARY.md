@@ -12,8 +12,8 @@ What a macro's sequence starts with, a spell or an item. A sequence reset always
 _Avoid_: First spell, top of the sequence
 
 **Sequence reset**:
-The macro's sequence starting over at its first entry: when combat starts or ends, or when the
-reset timer runs out.
+The macro's sequence starting over at its first entry: when combat ends, when the player dies, or
+when the reset timer runs out. Combat starting is not one.
 _Avoid_: Reset (also means Reset to Default), macro reset
 
 **Reset timer**:
