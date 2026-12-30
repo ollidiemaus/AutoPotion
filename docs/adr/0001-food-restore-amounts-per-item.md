@@ -5,7 +5,8 @@ potion lists, which carry strength as `{ }` groups that `ham.potionPriority` fla
 each food and drink item records the health and mana it restores (a flat total, or a share of
 maximum health or mana, as on Retail), and the setting sorts a copy of the normal priority by that
 amount, keeping the normal order on ties and putting items that can't be compared with the rest
-last.
+last. Retail's older food is the exception: its amounts follow the player's level, so it is ranked by
+expansion instead, the oldest first and ahead of the current expansion's food.
 
 Groups didn't fit: the normal order puts dual-restore food ahead of all plain food in its section
 and Forever's Restorative Bread right after conjured food, whatever their strength, and that order

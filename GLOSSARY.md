@@ -68,14 +68,23 @@ Food or drink that restores both health and mana and leaves no buff. It is on bo
 the drink priority.
 _Avoid_: Mana food, dual food
 
+**Older food**:
+On Retail, plain and dual-restore food and drink from an expansion before the current one, for
+characters that are still leveling. It goes below all of the current expansion's food, the newest
+expansion first. What it restores mostly follows the player's level, so its expansion stands in for
+its strength. Buff food from earlier expansions is not part of it.
+_Avoid_: Legacy food, old food, leveling food
+
 **Weakest food first**:
 A setting that turns the food priority around: the food restoring the least health first, for
 leveling, to eat up the weak food in the bags and keep the good food. What counts is the total
-over the whole eat: a flat amount, or on Retail, where all food restores a share of maximum
-health, that share. Conjured food still goes first, its weakest one first. Dual-restore food ranks
-by its health among the rest. Food that can't be compared with the rest, like Forever's
-Restorative Bread (a share among flat amounts), goes last. Food restoring the same keeps its usual
-order, and buff food keeps its place. The ranking covers every expansion's food the list holds.
+over the whole eat: a flat amount, or on Retail, where the current expansion's food restores a share
+of maximum health, that share. Conjured food still goes first, its weakest one first. Dual-restore
+food ranks by its health among the rest. Retail's older food counts as weaker than the current
+expansion's and goes before it, the oldest expansion first. Other food that can't be compared with
+the rest, like Forever's Restorative Bread (a share among flat amounts), goes last. Food restoring
+the same keeps its usual order, and buff food keeps its place. The ranking covers every expansion's
+food the list holds.
 Its twin, Weakest drink first, does the same for drinks by the mana they restore.
 _Avoid_: Reverse food order, leveling mode
 
