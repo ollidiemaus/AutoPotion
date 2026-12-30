@@ -128,8 +128,24 @@ local function installItems(client, env)
       return cd.start or 0, cd.duration or 0, cd.enable == nil and 1 or cd.enable
     end,
   }
+  -- The backpack, four bags and the reagent bag, SLOTS_PER_BAG each. The items the bags hold are
+  -- dealt out over all six, one slot an item.
+  env.NUM_TOTAL_EQUIPPED_BAG_SLOTS = 5
+  local BAGS, SLOTS_PER_BAG = env.NUM_TOTAL_EQUIPPED_BAG_SLOTS + 1, 30
   env.C_Container = {
     GetItemCooldown = env.C_Item.GetItemCooldown,
+    GetContainerNumSlots = function(bag)
+      return bag < BAGS and SLOTS_PER_BAG or 0
+    end,
+    GetContainerItemID = function(bag, slot)
+      client.apiCalls["C_Container.GetContainerItemID"] = client:apiCallCount("C_Container.GetContainerItemID") + 1
+      local held = {}
+      for itemId, count in pairs(client.bags) do
+        if count > 0 then table.insert(held, itemId) end
+      end
+      table.sort(held)
+      return held[(slot - 1) * BAGS + bag + 1]
+    end,
   }
   env.GetInventoryItemID = function(unit, slot)
     if unit == "player" then return client.equipped[slot] end

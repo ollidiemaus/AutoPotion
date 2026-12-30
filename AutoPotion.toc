@@ -75,6 +75,7 @@ Core/Drink/Wrath.lua
 Core/Drink/Cata.lua
 Core/Drink/Mists.lua
 Core/Drink/Forever.lua
+Core/OlderFood.lua
 Core/ManaPotions.lua
 Core/ManaPotions/Retail.lua
 Core/ManaPotions/Classic.lua

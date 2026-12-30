@@ -37,7 +37,7 @@ You never have to edit these macros yourself – Auto Potion keeps them updated 
   - Conjured food and water come first (free, and they don't take up bag space).
   - Food and drink that also give a "Well Fed" or "Relaxed" buff come next, but only if you turn on **Include Buff Food**. That includes WoW Forever's Nutritious food and drinks.
   - Then food and drink that restore health *and* mana, then plain food and drink, highest tier first.
-  - On TBC, Wrath, Cata and Mists, food and drink from the earlier expansions follow as a fallback for characters that are still leveling.
+  - On Retail, TBC, Wrath, Cata and Mists, food and drink from the earlier expansions follow as a fallback for characters that are still leveling.
 - **Bandage macro**:
   - Maintains an `AutoBandage` macro that uses the best bandage available for your current game version and content.
 - **Works across versions**:
