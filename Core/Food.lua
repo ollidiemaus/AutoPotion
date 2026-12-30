@@ -162,12 +162,12 @@ ham.voidfarersRespite = ham.Item.new(260297, "Voidfarer's Respite", { hpPct = 10
 ham.worldRootsBanquet = ham.Item.new(260287, "World Roots Banquet", { hpPct = 120 })
 
 -- Classic - vendor/cooked food (no stats)
-ham.toughJerky = ham.Item.new(117, "Tough Jerky", { hp = 61.2, forever = { hp = 75.6 } })
-ham.haunchOfMeat = ham.Item.new(2287, "Haunch of Meat", { hp = 243.6, forever = { hp = 306.6 } })
-ham.muttonChop = ham.Item.new(3770, "Mutton Chop", { hp = 552, forever = { hp = 691.2 } })
-ham.wildHogShank = ham.Item.new(3771, "Wild Hog Shank", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.curedHamSteak = ham.Item.new(4599, "Cured Ham Steak", { hp = 1392, forever = { hp = 1740 } })
-ham.roastedQuail = ham.Item.new(8952, "Roasted Quail", { hp = 2148, forever = { hp = 2688 } })
+ham.toughJerky = ham.Item.new(117, "Tough Jerky", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.haunchOfMeat = ham.Item.new(2287, "Haunch of Meat", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.muttonChop = ham.Item.new(3770, "Mutton Chop", { hp = 552, forever = { hp = 691.2 }, retail = { scaled = true } })
+ham.wildHogShank = ham.Item.new(3771, "Wild Hog Shank", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { hpPct = 80 } })
+ham.curedHamSteak = ham.Item.new(4599, "Cured Ham Steak", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.roastedQuail = ham.Item.new(8952, "Roasted Quail", { hp = 2148, forever = { hp = 2688 }, retail = { hpPct = 100 } })
 ham.roastedQuailForever = ham.Item.new(287963, "Roasted Quail", { hp = 2688 }) -- Forever only, level 1 version
 
 -- Classic - stat ("Well Fed") food, highly situational, opt-in via the includeBuffFood option
@@ -252,119 +252,119 @@ ham.winterVeilCookie = ham.Item.new(21254, "Winter Veil Cookie", { buffFood = tr
 -- Classic - dual restore (health AND mana, no stats). Shared with Core/Drink.lua's priority
 -- list since these satisfy either need; referencing the same ham.Item object from both lists
 -- is safe (same underlying item, whichever macro runs first uses it).
-ham.alteracMannaBiscuit = ham.Item.new(19301, "Alterac Manna Biscuit", { hp = 4410, mp = 4410, forever = { hp = 5514, mp = 4410 } })
-ham.bobbingApple = ham.Item.new(20516, "Bobbing Apple", { hpPct = 48, cata = { hpPct = 75 }, mists = { hpPct = 75 } })
-ham.cookedCrabClaw = ham.Item.new(2682, "Cooked Crab Claw", { hp = 294, mp = 294 })
-ham.enrichedMannaBiscuit = ham.Item.new(13724, "Enriched Manna Biscuit", { hp = 2148, mp = 4410, forever = { hp = 2688, mp = 4410 } })
-ham.essenceMango = ham.Item.new(20031, "Essence Mango", { hp = 4320, mp = 4410, classic = { hp = 2550, mp = 4410 }, forever = { hp = 3186, mp = 4410 } })
-ham.graccusMinceMeatFruitcake = ham.Item.new(21215, "Graccu's Mince Meat Fruitcake", { hpPct = 100, wrath = { hpPct = 100, mpPct = 100 }, cata = { hpPct = 100, mpPct = 100 }, mists = { hpPct = 100, mpPct = 100 } })
-ham.greenTeaLeaf = ham.Item.new(1401, "Green Tea Leaf", { hp = 30, mp = 60 })
+ham.alteracMannaBiscuit = ham.Item.new(19301, "Alterac Manna Biscuit", { hp = 4410, mp = 4410, forever = { hp = 5514, mp = 4410 }, retail = { scaled = true } })
+ham.bobbingApple = ham.Item.new(20516, "Bobbing Apple", { hpPct = 48, cata = { hpPct = 75 }, mists = { hpPct = 75 }, retail = { scaled = true } })
+ham.cookedCrabClaw = ham.Item.new(2682, "Cooked Crab Claw", { hp = 294, mp = 294, retail = { scaled = true } })
+ham.enrichedMannaBiscuit = ham.Item.new(13724, "Enriched Manna Biscuit", { hp = 2148, mp = 4410, forever = { hp = 2688, mp = 4410 }, retail = { scaled = true } })
+ham.essenceMango = ham.Item.new(20031, "Essence Mango", { hp = 4320, mp = 4410, classic = { hp = 2550, mp = 4410 }, forever = { hp = 3186, mp = 4410 }, retail = { scaled = true } })
+ham.graccusMinceMeatFruitcake = ham.Item.new(21215, "Graccu's Mince Meat Fruitcake", { hpPct = 100, wrath = { hpPct = 100, mpPct = 100 }, cata = { hpPct = 100, mpPct = 100 }, mists = { hpPct = 100, mpPct = 100 }, retail = { scaled = true } })
+ham.greenTeaLeaf = ham.Item.new(1401, "Green Tea Leaf", { hp = 30, mp = 60, retail = { scaled = true } })
 ham.refreshingRedApple = ham.Item.new(23172, "Refreshing Red Apple", { hpPct = 100 })
-ham.sengginRoot = ham.Item.new(3448, "Senggin Root", { hp = 294, mp = 294 })
+ham.sengginRoot = ham.Item.new(3448, "Senggin Root", { hp = 294, mp = 294, retail = { scaled = true } })
 
 -- Classic - more plain vendor/cooked food (no stats). Wowhead's Classic Era food & drinks
 -- category lists dozens of race/zone/fishing reskins of the same restore-only mechanic;
 -- included individually for coverage since a given player only ever owns one specific reskin.
-ham.alteracSwiss = ham.Item.new(8932, "Alterac Swiss", { hp = 2148, forever = { hp = 2688 } })
-ham.bakedSalmon = ham.Item.new(13935, "Baked Salmon", { hp = 2148 })
-ham.beanSoup = ham.Item.new(16166, "Bean Soup", { hp = 61.2, forever = { hp = 75.6 } })
-ham.bellarasNutterbar = ham.Item.new(18635, "Bellara's Nutterbar", { hp = 1392, forever = { hp = 1740 } })
-ham.bloodbellyFish = ham.Item.new(13546, "Bloodbelly Fish", { hp = 1392, forever = { hp = 1740 } })
-ham.brilliantSmallfish = ham.Item.new(6290, "Brilliant Smallfish", { hp = 61.2 })
-ham.bristleWhiskerCatfish = ham.Item.new(4593, "Bristle Whisker Catfish", { hp = 552 })
-ham.cabbageKimchi = ham.Item.new(21031, "Cabbage Kimchi", { hp = 2148, forever = { hp = 2688 } })
-ham.candyCane = ham.Item.new(17344, "Candy Cane", { hp = 61.2, forever = { hp = 75.6 } })
-ham.charredWolfMeat = ham.Item.new(2679, "Charred Wolf Meat", { hp = 61.2, forever = { hp = 75.6 } })
-ham.clamChowder = ham.Item.new(5526, "Clam Chowder", { hp = 552 })
-ham.crunchyFrog = ham.Item.new(19306, "Crunchy Frog", { hp = 1392, forever = { hp = 1740 } })
-ham.dalaranSharp = ham.Item.new(414, "Dalaran Sharp", { hp = 243.6, forever = { hp = 306.6 } })
-ham.darkmoonDog = ham.Item.new(19223, "Darkmoon Dog", { hp = 61.2, forever = { hp = 75.6 } })
-ham.darkshoreGrouper = ham.Item.new(12238, "Darkshore Grouper", { hp = 243.6, forever = { hp = 306.6 } })
-ham.darnassianBleu = ham.Item.new(2070, "Darnassian Bleu", { hp = 61.2, forever = { hp = 75.6 } })
-ham.darnassusKimchiPie = ham.Item.new(21030, "Darnassus Kimchi Pie", { hp = 1392, forever = { hp = 1740 } })
-ham.deepFriedCandybar = ham.Item.new(19225, "Deep Fried Candybar", { hp = 2148, forever = { hp = 2688 } })
-ham.deepFriedPlantains = ham.Item.new(8953, "Deep Fried Plantains", { hp = 2148, forever = { hp = 2688 } })
-ham.deeprunRatKabob = ham.Item.new(17119, "Deeprun Rat Kabob", { hp = 243.6, forever = { hp = 306.6 } })
-ham.deliciousCaveMold = ham.Item.new(4607, "Delicious Cave Mold", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.digRatStew = ham.Item.new(5478, "Dig Rat Stew", { hp = 552, forever = { hp = 691.2 } })
-ham.driedKingBolete = ham.Item.new(8948, "Dried King Bolete", { hp = 2148, forever = { hp = 2688 } })
-ham.dwarvenMild = ham.Item.new(422, "Dwarven Mild", { hp = 552, forever = { hp = 691.2 } })
-ham.filetOfRedgill = ham.Item.new(13930, "Filet of Redgill", { hp = 1392 })
-ham.fineAgedCheddar = ham.Item.new(3927, "Fine Aged Cheddar", { hp = 1392, forever = { hp = 1740 } })
-ham.fissurePlant = ham.Item.new(5066, "Fissure Plant", { hp = 243.6, forever = { hp = 306.6 } })
-ham.forestMushroomCap = ham.Item.new(4604, "Forest Mushroom Cap", { hp = 61.2, forever = { hp = 75.6 } })
-ham.freshlyBakedBread = ham.Item.new(4541, "Freshly Baked Bread", { hp = 243.6, forever = { hp = 306.6 } })
-ham.friendshipBread = ham.Item.new(23160, "Friendship Bread", { hp = 2148, forever = { hp = 2688 } })
-ham.frogLegStew = ham.Item.new(6807, "Frog Leg Stew", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.goldenbarkApple = ham.Item.new(4539, "Goldenbark Apple", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.graccusHomemadeMeatPie = ham.Item.new(17407, "Graccu's Homemade Meat Pie", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.grilledKingCrawlerLegs = ham.Item.new(9681, "Grilled King Crawler Legs", { hp = 1392, forever = { hp = 1740 } })
-ham.grimGuzzlerBoar = ham.Item.new(11444, "Grim Guzzler Boar", { hp = 2148, forever = { hp = 2688 } })
-ham.harvestBoar = ham.Item.new(19995, "Harvest Boar", { hpPct = 50 })
-ham.harvestBread = ham.Item.new(19696, "Harvest Bread", { hpPct = 50 })
-ham.harvestFish = ham.Item.new(19996, "Harvest Fish", { hpPct = 50 })
-ham.harvestFruit = ham.Item.new(19994, "Harvest Fruit", { hpPct = 50 })
-ham.healingHerb = ham.Item.new(961, "Healing Herb", { hp = 61.2, forever = { hp = 75.6 } })
-ham.heavenPeach = ham.Item.new(16168, "Heaven Peach", { hp = 1392, forever = { hp = 1740 } })
-ham.holidayCheesewheel = ham.Item.new(17406, "Holiday Cheesewheel", { hp = 243.6, forever = { hp = 306.6 } })
-ham.homemadeCherryPie = ham.Item.new(8950, "Homemade Cherry Pie", { hp = 2148, forever = { hp = 2688 } })
-ham.largeRawMightfish = ham.Item.new(13893, "Large Raw Mightfish", { hp = 1392, forever = { hp = 1740 } })
-ham.legMeat = ham.Item.new(7097, "Leg Meat", { hp = 61.2, forever = { hp = 75.6 } })
-ham.lobsterStew = ham.Item.new(13933, "Lobster Stew", { hp = 2148 })
-ham.lochFrenzyDelight = ham.Item.new(6316, "Loch Frenzy Delight", { hp = 243.6 })
-ham.longjawMudSnapper = ham.Item.new(4592, "Longjaw Mud Snapper", { hp = 243.6 })
-ham.mithrilHeadTrout = ham.Item.new(8364, "Mithril Head Trout", { hp = 874.8, mists = { scaled = true } })
-ham.mixedBerries = ham.Item.new(11415, "Mixed Berries", { hp = 2148, forever = { hp = 2688 } })
-ham.moistCornbread = ham.Item.new(4542, "Moist Cornbread", { hp = 552, forever = { hp = 691.2 } })
-ham.moonHarvestPumpkin = ham.Item.new(4602, "Moon Harvest Pumpkin", { hp = 1392, forever = { hp = 1740 } })
-ham.moonbrookRiotTaffy = ham.Item.new(18632, "Moonbrook Riot Taffy", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.mulgoreSpiceBread = ham.Item.new(4544, "Mulgore Spice Bread", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.pickledKodoFoot = ham.Item.new(19305, "Pickled Kodo Foot", { hp = 552, forever = { hp = 691.2 } })
-ham.poachedSunscaleSalmon = ham.Item.new(13932, "Poached Sunscale Salmon", { hp = 874.8 })
-ham.radishKimchi = ham.Item.new(21033, "Radish Kimchi", { hp = 2148, forever = { hp = 2688 } })
-ham.rainbowFinAlbacore = ham.Item.new(5095, "Rainbow Fin Albacore", { hp = 243.6 })
-ham.rawBlackTruffle = ham.Item.new(4608, "Raw Black Truffle", { hp = 1392, forever = { hp = 1740 } })
-ham.redHotWings = ham.Item.new(19224, "Red Hot Wings", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.redSpeckledMushroom = ham.Item.new(4605, "Red-speckled Mushroom", { hp = 243.6, forever = { hp = 306.6 } })
-ham.ripeWatermelon = ham.Item.new(5057, "Ripe Watermelon", { hp = 61.2, forever = { hp = 75.6 } })
-ham.roastedBoarMeat = ham.Item.new(2681, "Roasted Boar Meat", { hp = 61.2 })
-ham.rockscaleCod = ham.Item.new(4594, "Rockscale Cod", { hp = 874.8, mists = { scaled = true } })
-ham.runnTumTuber = ham.Item.new(18255, "Runn Tum Tuber", { hp = 1392, forever = { hp = 1740 } })
-ham.sauteedSunfish = ham.Item.new(1326, "Sauteed Sunfish", { hp = 243.6, forever = { hp = 306.6 } })
-ham.scorpidSurprise = ham.Item.new(5473, "Scorpid Surprise", { hp = 294 }) -- rarely inflicts a minor, brief poison
-ham.shinsollo = ham.Item.new(16171, "Shinsollo", { hp = 2148, forever = { hp = 2688 } })
-ham.shinyRedApple = ham.Item.new(4536, "Shiny Red Apple", { hp = 61.2, forever = { hp = 75.6 } })
-ham.sicklyLookingFish = ham.Item.new(6299, "Sickly Looking Fish", { hp = 30, forever = { hp = 39 } })
-ham.slitherskinMackerel = ham.Item.new(787, "Slitherskin Mackerel", { hp = 61.2 })
-ham.smallPumpkin = ham.Item.new(4656, "Small Pumpkin", { hp = 61.2, forever = { hp = 75.6 } })
-ham.smokedBearMeat = ham.Item.new(6890, "Smoked Bear Meat", { hp = 243.6 })
-ham.snapvineWatermelon = ham.Item.new(4538, "Snapvine Watermelon", { hp = 552, forever = { hp = 691.2 } })
-ham.softBananaBread = ham.Item.new(4601, "Soft Banana Bread", { hp = 1392, forever = { hp = 1740 } })
-ham.specialChickenFeed = ham.Item.new(11109, "Special Chicken Feed", { hp = 30, forever = { hp = 39 } })
-ham.spicedBeefJerky = ham.Item.new(19304, "Spiced Beef Jerky", { hp = 243.6, forever = { hp = 306.6 } })
-ham.spicyBeefstick = ham.Item.new(17408, "Spicy Beefstick", { hp = 1392, forever = { hp = 1740 } })
-ham.spinefinHalibut = ham.Item.new(8957, "Spinefin Halibut", { hp = 2148 })
-ham.spongyMorel = ham.Item.new(4606, "Spongy Morel", { hp = 552, forever = { hp = 691.2 } })
-ham.spottedYellowtail = ham.Item.new(6887, "Spotted Yellowtail", { hp = 1392 })
-ham.steamedMandu = ham.Item.new(16170, "Steamed Mandu", { hp = 552, forever = { hp = 691.2 } })
-ham.stormwindBrie = ham.Item.new(1707, "Stormwind Brie", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.stripedYellowtail = ham.Item.new(21552, "Striped Yellowtail", { hp = 1392, forever = { hp = 1740 } })
-ham.styleensSourSuckerpop = ham.Item.new(18633, "Styleen's Sour Suckerpop", { hp = 243.6, forever = { hp = 306.6 } })
-ham.succulentPorkRibs = ham.Item.new(2685, "Succulent Pork Ribs", { hp = 552 })
-ham.telabimBanana = ham.Item.new(4537, "Tel'Abim Banana", { hp = 243.6, forever = { hp = 306.6 } })
-ham.tigulesStrawberryIceCream = ham.Item.new(7228, "Tigule's Strawberry Ice Cream", { hp = 552, forever = { hp = 691.2 } })
-ham.toughHunkOfBread = ham.Item.new(4540, "Tough Hunk of Bread", { hp = 61.2, forever = { hp = 75.6 } })
+ham.alteracSwiss = ham.Item.new(8932, "Alterac Swiss", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.bakedSalmon = ham.Item.new(13935, "Baked Salmon", { hp = 2148, retail = { scaled = true } })
+ham.beanSoup = ham.Item.new(16166, "Bean Soup", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.bellarasNutterbar = ham.Item.new(18635, "Bellara's Nutterbar", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.bloodbellyFish = ham.Item.new(13546, "Bloodbelly Fish", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.brilliantSmallfish = ham.Item.new(6290, "Brilliant Smallfish", { hp = 61.2, retail = { scaled = true } })
+ham.bristleWhiskerCatfish = ham.Item.new(4593, "Bristle Whisker Catfish", { hp = 552, retail = { scaled = true } })
+ham.cabbageKimchi = ham.Item.new(21031, "Cabbage Kimchi", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.candyCane = ham.Item.new(17344, "Candy Cane", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.charredWolfMeat = ham.Item.new(2679, "Charred Wolf Meat", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.clamChowder = ham.Item.new(5526, "Clam Chowder", { hp = 552, retail = { scaled = true } })
+ham.crunchyFrog = ham.Item.new(19306, "Crunchy Frog", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.dalaranSharp = ham.Item.new(414, "Dalaran Sharp", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.darkmoonDog = ham.Item.new(19223, "Darkmoon Dog", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.darkshoreGrouper = ham.Item.new(12238, "Darkshore Grouper", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.darnassianBleu = ham.Item.new(2070, "Darnassian Bleu", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.darnassusKimchiPie = ham.Item.new(21030, "Darnassus Kimchi Pie", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.deepFriedCandybar = ham.Item.new(19225, "Deep Fried Candybar", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.deepFriedPlantains = ham.Item.new(8953, "Deep Fried Plantains", { hp = 2148, forever = { hp = 2688 }, retail = { hpPct = 60 } })
+ham.deeprunRatKabob = ham.Item.new(17119, "Deeprun Rat Kabob", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.deliciousCaveMold = ham.Item.new(4607, "Delicious Cave Mold", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { scaled = true } })
+ham.digRatStew = ham.Item.new(5478, "Dig Rat Stew", { hp = 552, forever = { hp = 691.2 }, retail = { scaled = true } })
+ham.driedKingBolete = ham.Item.new(8948, "Dried King Bolete", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.dwarvenMild = ham.Item.new(422, "Dwarven Mild", { hp = 552, forever = { hp = 691.2 }, retail = { scaled = true } })
+ham.filetOfRedgill = ham.Item.new(13930, "Filet of Redgill", { hp = 1392, retail = { scaled = true } })
+ham.fineAgedCheddar = ham.Item.new(3927, "Fine Aged Cheddar", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.fissurePlant = ham.Item.new(5066, "Fissure Plant", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.forestMushroomCap = ham.Item.new(4604, "Forest Mushroom Cap", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.freshlyBakedBread = ham.Item.new(4541, "Freshly Baked Bread", { hp = 243.6, forever = { hp = 306.6 }, retail = { hpPct = 60 } })
+ham.friendshipBread = ham.Item.new(23160, "Friendship Bread", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.frogLegStew = ham.Item.new(6807, "Frog Leg Stew", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { scaled = true } })
+ham.goldenbarkApple = ham.Item.new(4539, "Goldenbark Apple", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { hpPct = 60 } })
+ham.graccusHomemadeMeatPie = ham.Item.new(17407, "Graccu's Homemade Meat Pie", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { scaled = true } })
+ham.grilledKingCrawlerLegs = ham.Item.new(9681, "Grilled King Crawler Legs", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.grimGuzzlerBoar = ham.Item.new(11444, "Grim Guzzler Boar", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.harvestBoar = ham.Item.new(19995, "Harvest Boar", { hpPct = 50, retail = { scaled = true } })
+ham.harvestBread = ham.Item.new(19696, "Harvest Bread", { hpPct = 50, retail = { scaled = true } })
+ham.harvestFish = ham.Item.new(19996, "Harvest Fish", { hpPct = 50, retail = { scaled = true } })
+ham.harvestFruit = ham.Item.new(19994, "Harvest Fruit", { hpPct = 50, retail = { scaled = true } })
+ham.healingHerb = ham.Item.new(961, "Healing Herb", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.heavenPeach = ham.Item.new(16168, "Heaven Peach", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.holidayCheesewheel = ham.Item.new(17406, "Holiday Cheesewheel", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.homemadeCherryPie = ham.Item.new(8950, "Homemade Cherry Pie", { hp = 2148, forever = { hp = 2688 }, retail = { hpPct = 60 } })
+ham.largeRawMightfish = ham.Item.new(13893, "Large Raw Mightfish", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.legMeat = ham.Item.new(7097, "Leg Meat", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.lobsterStew = ham.Item.new(13933, "Lobster Stew", { hp = 2148, retail = { scaled = true } })
+ham.lochFrenzyDelight = ham.Item.new(6316, "Loch Frenzy Delight", { hp = 243.6, retail = { scaled = true } })
+ham.longjawMudSnapper = ham.Item.new(4592, "Longjaw Mud Snapper", { hp = 243.6, retail = { scaled = true } })
+ham.mithrilHeadTrout = ham.Item.new(8364, "Mithril Head Trout", { hp = 874.8, mists = { scaled = true }, retail = { scaled = true } })
+ham.mixedBerries = ham.Item.new(11415, "Mixed Berries", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.moistCornbread = ham.Item.new(4542, "Moist Cornbread", { hp = 552, forever = { hp = 691.2 }, retail = { hpPct = 60 } })
+ham.moonHarvestPumpkin = ham.Item.new(4602, "Moon Harvest Pumpkin", { hp = 1392, forever = { hp = 1740 }, retail = { hpPct = 60 } })
+ham.moonbrookRiotTaffy = ham.Item.new(18632, "Moonbrook Riot Taffy", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { scaled = true } })
+ham.mulgoreSpiceBread = ham.Item.new(4544, "Mulgore Spice Bread", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { hpPct = 60 } })
+ham.pickledKodoFoot = ham.Item.new(19305, "Pickled Kodo Foot", { hp = 552, forever = { hp = 691.2 }, retail = { scaled = true } })
+ham.poachedSunscaleSalmon = ham.Item.new(13932, "Poached Sunscale Salmon", { hp = 874.8, retail = { scaled = true } })
+ham.radishKimchi = ham.Item.new(21033, "Radish Kimchi", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.rainbowFinAlbacore = ham.Item.new(5095, "Rainbow Fin Albacore", { hp = 243.6, retail = { scaled = true } })
+ham.rawBlackTruffle = ham.Item.new(4608, "Raw Black Truffle", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.redHotWings = ham.Item.new(19224, "Red Hot Wings", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { scaled = true } })
+ham.redSpeckledMushroom = ham.Item.new(4605, "Red-speckled Mushroom", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.ripeWatermelon = ham.Item.new(5057, "Ripe Watermelon", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.roastedBoarMeat = ham.Item.new(2681, "Roasted Boar Meat", { hp = 61.2, retail = { scaled = true } })
+ham.rockscaleCod = ham.Item.new(4594, "Rockscale Cod", { hp = 874.8, mists = { scaled = true }, retail = { scaled = true } })
+ham.runnTumTuber = ham.Item.new(18255, "Runn Tum Tuber", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.sauteedSunfish = ham.Item.new(1326, "Sauteed Sunfish", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.scorpidSurprise = ham.Item.new(5473, "Scorpid Surprise", { hp = 294, retail = { scaled = true } }) -- rarely inflicts a minor, brief poison
+ham.shinsollo = ham.Item.new(16171, "Shinsollo", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.shinyRedApple = ham.Item.new(4536, "Shiny Red Apple", { hp = 61.2, forever = { hp = 75.6 }, retail = { hpPct = 60 } })
+ham.sicklyLookingFish = ham.Item.new(6299, "Sickly Looking Fish", { hp = 30, forever = { hp = 39 }, retail = { scaled = true } })
+ham.slitherskinMackerel = ham.Item.new(787, "Slitherskin Mackerel", { hp = 61.2, retail = { scaled = true } })
+ham.smallPumpkin = ham.Item.new(4656, "Small Pumpkin", { hp = 61.2, forever = { hp = 75.6 }, retail = { scaled = true } })
+ham.smokedBearMeat = ham.Item.new(6890, "Smoked Bear Meat", { hp = 243.6, retail = { scaled = true } })
+ham.snapvineWatermelon = ham.Item.new(4538, "Snapvine Watermelon", { hp = 552, forever = { hp = 691.2 }, retail = { hpPct = 60 } })
+ham.softBananaBread = ham.Item.new(4601, "Soft Banana Bread", { hp = 1392, forever = { hp = 1740 }, retail = { hpPct = 60 } })
+ham.specialChickenFeed = ham.Item.new(11109, "Special Chicken Feed", { hp = 30, forever = { hp = 39 }, retail = { scaled = true } })
+ham.spicedBeefJerky = ham.Item.new(19304, "Spiced Beef Jerky", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.spicyBeefstick = ham.Item.new(17408, "Spicy Beefstick", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.spinefinHalibut = ham.Item.new(8957, "Spinefin Halibut", { hp = 2148, retail = { scaled = true } })
+ham.spongyMorel = ham.Item.new(4606, "Spongy Morel", { hp = 552, forever = { hp = 691.2 }, retail = { scaled = true } })
+ham.spottedYellowtail = ham.Item.new(6887, "Spotted Yellowtail", { hp = 1392, retail = { scaled = true } })
+ham.steamedMandu = ham.Item.new(16170, "Steamed Mandu", { hp = 552, forever = { hp = 691.2 }, retail = { scaled = true } })
+ham.stormwindBrie = ham.Item.new(1707, "Stormwind Brie", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { scaled = true } })
+ham.stripedYellowtail = ham.Item.new(21552, "Striped Yellowtail", { hp = 1392, forever = { hp = 1740 }, retail = { scaled = true } })
+ham.styleensSourSuckerpop = ham.Item.new(18633, "Styleen's Sour Suckerpop", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.succulentPorkRibs = ham.Item.new(2685, "Succulent Pork Ribs", { hp = 552, retail = { scaled = true } })
+ham.telabimBanana = ham.Item.new(4537, "Tel'Abim Banana", { hp = 243.6, forever = { hp = 306.6 }, retail = { hpPct = 60 } })
+ham.tigulesStrawberryIceCream = ham.Item.new(7228, "Tigule's Strawberry Ice Cream", { hp = 552, forever = { hp = 691.2 }, retail = { scaled = true } })
+ham.toughHunkOfBread = ham.Item.new(4540, "Tough Hunk of Bread", { hp = 61.2, forever = { hp = 75.6 }, retail = { hpPct = 60 } })
 ham.ungoroEtherfruit = ham.Item.new(12763, "Un'Goro Etherfruit", { hp = 2148, forever = { hp = 2688 } })
-ham.undermineClamChowder = ham.Item.new(16766, "Undermine Clam Chowder", { hp = 1392 })
-ham.versicolorTreat = ham.Item.new(16167, "Versicolor Treat", { hp = 243.6, forever = { hp = 306.6 } })
-ham.westfallStew = ham.Item.new(733, "Westfall Stew", { hp = 552 })
+ham.undermineClamChowder = ham.Item.new(16766, "Undermine Clam Chowder", { hp = 1392, retail = { scaled = true } })
+ham.versicolorTreat = ham.Item.new(16167, "Versicolor Treat", { hp = 243.6, forever = { hp = 306.6 }, retail = { scaled = true } })
+ham.westfallStew = ham.Item.new(733, "Westfall Stew", { hp = 552, retail = { scaled = true } })
 ham.whipperRootTuber = ham.Item.new(11951, "Whipper Root Tuber", { hp = 800, forever = { hp = 1000 } })
-ham.wildRicecake = ham.Item.new(16169, "Wild Ricecake", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
-ham.winterKimchi = ham.Item.new(22324, "Winter Kimchi", { hp = 2148, forever = { hp = 2688 } })
-ham.winterSquid = ham.Item.new(13755, "Winter Squid", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 } })
+ham.wildRicecake = ham.Item.new(16169, "Wild Ricecake", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { scaled = true } })
+ham.winterKimchi = ham.Item.new(22324, "Winter Kimchi", { hp = 2148, forever = { hp = 2688 }, retail = { scaled = true } })
+ham.winterSquid = ham.Item.new(13755, "Winter Squid", { hp = 874.8, mists = { scaled = true }, forever = { hp = 1096.2 }, retail = { scaled = true } })
 ham.winterVeilCandy = ham.Item.new(21240, "Winter Veil Candy", { hpPct = 50 })
 ham.winterVeilLoaf = ham.Item.new(21236, "Winter Veil Loaf", { hpPct = 50 })
-ham.winterVeilRoast = ham.Item.new(21235, "Winter Veil Roast", { hpPct = 50 })
+ham.winterVeilRoast = ham.Item.new(21235, "Winter Veil Roast", { hpPct = 50, retail = { scaled = true } })
 
 -- TBC - stat ("Well Fed") food, classified from Wowhead's actual tooltip effect text,
 -- opt-in via the includeBuffFood option
@@ -410,45 +410,45 @@ ham.warpBurger = ham.Item.new(27659, "Warp Burger", { buffFood = true, buff = { 
 
 -- TBC - dual restore (health AND mana, no stats)
 ham.conjuredMannaBiscuit = ham.Item.new(34062, "Conjured Manna Biscuit", { conjured = true, hp = 7500, mp = 7200 })
-ham.enrichedTeroconeJuice = ham.Item.new(32722, "Enriched Terocone Juice", { hp = 4320, mp = 5100 })
-ham.hotButteredTrout = ham.Item.new(33053, "Hot Buttered Trout", { hp = 7500, mp = 7200 })
-ham.naaruRation = ham.Item.new(34780, "Naaru Ration", { hp = 7500, mp = 7200 })
-ham.undersporePod = ham.Item.new(28112, "Underspore Pod", { hp = 4410, mp = 4410 })
+ham.enrichedTeroconeJuice = ham.Item.new(32722, "Enriched Terocone Juice", { hp = 4320, mp = 5100, retail = { scaled = true } })
+ham.hotButteredTrout = ham.Item.new(33053, "Hot Buttered Trout", { hp = 7500, mp = 7200, retail = { scaled = true } })
+ham.naaruRation = ham.Item.new(34780, "Naaru Ration", { hp = 7500, mp = 7200, retail = { scaled = true } })
+ham.undersporePod = ham.Item.new(28112, "Underspore Pod", { hp = 4410, mp = 4410, retail = { scaled = true } })
 
 -- TBC - plain food (no stats), reskins of the same restore-only mechanic
-ham.blackenedTrout = ham.Item.new(27661, "Blackened Trout", { hp = 4320 })
-ham.bladespireBagel = ham.Item.new(29449, "Bladespire Bagel", { hp = 7500 })
-ham.clefthoofRibs = ham.Item.new(29451, "Clefthoof Ribs", { hp = 7500 })
+ham.blackenedTrout = ham.Item.new(27661, "Blackened Trout", { hp = 4320, retail = { scaled = true } })
+ham.bladespireBagel = ham.Item.new(29449, "Bladespire Bagel", { hp = 7500, retail = { scaled = true } })
+ham.clefthoofRibs = ham.Item.new(29451, "Clefthoof Ribs", { hp = 7500, retail = { hpPct = 80 } })
 ham.conjuredCroissant = ham.Item.new(22019, "Conjured Croissant", { conjured = true, hp = 7500 })
 ham.deliciousBakedHam = ham.Item.new(35710, "Delicious Baked Ham", { hp = 7800 })
-ham.diamondBerries = ham.Item.new(29393, "Diamond Berries", { hp = 4320 })
-ham.garadarSharp = ham.Item.new(27857, "Garadar Sharp", { hp = 4320 })
-ham.grilledShadowmoonTuber = ham.Item.new(30355, "Grilled Shadowmoon Tuber", { hp = 7500 })
-ham.hellfireSpineleaf = ham.Item.new(24338, "Hellfire Spineleaf", { hp = 2148 })
-ham.honeyBread = ham.Item.new(20857, "Honey Bread", { hp = 61.2 })
-ham.jessensSpecialSlop = ham.Item.new(29412, "Jessen's Special Slop", { hp = 4320 })
+ham.diamondBerries = ham.Item.new(29393, "Diamond Berries", { hp = 4320, retail = { scaled = true } })
+ham.garadarSharp = ham.Item.new(27857, "Garadar Sharp", { hp = 4320, retail = { scaled = true } })
+ham.grilledShadowmoonTuber = ham.Item.new(30355, "Grilled Shadowmoon Tuber", { hp = 7500, retail = { scaled = true } })
+ham.hellfireSpineleaf = ham.Item.new(24338, "Hellfire Spineleaf", { hp = 2148, retail = { scaled = true } })
+ham.honeyBread = ham.Item.new(20857, "Honey Bread", { hp = 61.2, retail = { scaled = true } })
+ham.jessensSpecialSlop = ham.Item.new(29412, "Jessen's Special Slop", { hp = 4320, retail = { scaled = true } })
 ham.jessensSpecialSlopOld = ham.Item.new(29402, "Jessen's Special Slop OLD", { hp = 4320 })
-ham.lyribread = ham.Item.new(29394, "Lyribread", { hp = 7500 })
-ham.magharGrainbread = ham.Item.new(27855, "Mag'har Grainbread", { hp = 4320 })
-ham.magharMildCheese = ham.Item.new(29448, "Mag'har Mild Cheese", { hp = 7500 })
-ham.mingosFortuneGiblets = ham.Item.new(32686, "Mingo's Fortune Giblets", { hp = 7500 })
-ham.mosersMagnificentMuffin = ham.Item.new(28486, "Moser's Magnificent Muffin", { hp = 4320 })
-ham.ogrilaChickenFingers = ham.Item.new(32685, "Ogri'la Chicken Fingers", { hp = 7500 })
-ham.pickledEgg = ham.Item.new(38427, "Pickled Egg", { hp = 4320 })
-ham.rockSaltedPretzel = ham.Item.new(38428, "Rock-Salted Pretzel", { hp = 7500 })
-ham.sandPearPie = ham.Item.new(24072, "Sand Pear Pie", { hp = 243.6 })
-ham.skethylBerries = ham.Item.new(27856, "Skethyl Berries", { hp = 4320 })
-ham.smokedBlackBearMeat = ham.Item.new(30610, "Smoked Black Bear Meat", { hp = 4320 })
-ham.smokedTalbukVenison = ham.Item.new(27854, "Smoked Talbuk Venison", { hp = 4320 })
-ham.spiceBread = ham.Item.new(30816, "Spice Bread", { hp = 61.2 })
-ham.sporeggarMushroom = ham.Item.new(29453, "Sporeggar Mushroom", { hp = 7500 })
-ham.springpawAppetizer = ham.Item.new(23495, "Springpaw Appetizer", { hp = 61.2 })
-ham.stewedTrout = ham.Item.new(33048, "Stewed Trout", { hp = 7500 })
-ham.stromgardeMuenster = ham.Item.new(30458, "Stromgarde Muenster", { hp = 4320 })
-ham.sunspringCarp = ham.Item.new(27858, "Sunspring Carp", { hp = 4320 })
-ham.telaariGrapes = ham.Item.new(29450, "Telaari Grapes", { hp = 7500 })
-ham.zangarCaps = ham.Item.new(27859, "Zangar Caps", { hp = 4320 })
-ham.zangarTrout = ham.Item.new(29452, "Zangar Trout", { hp = 7500 })
+ham.lyribread = ham.Item.new(29394, "Lyribread", { hp = 7500, retail = { scaled = true } })
+ham.magharGrainbread = ham.Item.new(27855, "Mag'har Grainbread", { hp = 4320, retail = { hpPct = 80 } })
+ham.magharMildCheese = ham.Item.new(29448, "Mag'har Mild Cheese", { hp = 7500, retail = { scaled = true } })
+ham.mingosFortuneGiblets = ham.Item.new(32686, "Mingo's Fortune Giblets", { hp = 7500, retail = { scaled = true } })
+ham.mosersMagnificentMuffin = ham.Item.new(28486, "Moser's Magnificent Muffin", { hp = 4320, retail = { scaled = true } })
+ham.ogrilaChickenFingers = ham.Item.new(32685, "Ogri'la Chicken Fingers", { hp = 7500, retail = { scaled = true } })
+ham.pickledEgg = ham.Item.new(38427, "Pickled Egg", { hp = 4320, retail = { scaled = true } })
+ham.rockSaltedPretzel = ham.Item.new(38428, "Rock-Salted Pretzel", { hp = 7500, retail = { scaled = true } })
+ham.sandPearPie = ham.Item.new(24072, "Sand Pear Pie", { hp = 243.6, retail = { scaled = true } })
+ham.skethylBerries = ham.Item.new(27856, "Skethyl Berries", { hp = 4320, retail = { hpPct = 80 } })
+ham.smokedBlackBearMeat = ham.Item.new(30610, "Smoked Black Bear Meat", { hp = 4320, retail = { scaled = true } })
+ham.smokedTalbukVenison = ham.Item.new(27854, "Smoked Talbuk Venison", { hp = 4320, retail = { scaled = true } })
+ham.spiceBread = ham.Item.new(30816, "Spice Bread", { hp = 61.2, retail = { scaled = true } })
+ham.sporeggarMushroom = ham.Item.new(29453, "Sporeggar Mushroom", { hp = 7500, retail = { scaled = true } })
+ham.springpawAppetizer = ham.Item.new(23495, "Springpaw Appetizer", { hp = 61.2, retail = { scaled = true } })
+ham.stewedTrout = ham.Item.new(33048, "Stewed Trout", { hp = 7500, retail = { scaled = true } })
+ham.stromgardeMuenster = ham.Item.new(30458, "Stromgarde Muenster", { hp = 4320, retail = { scaled = true } })
+ham.sunspringCarp = ham.Item.new(27858, "Sunspring Carp", { hp = 4320, retail = { scaled = true } })
+ham.telaariGrapes = ham.Item.new(29450, "Telaari Grapes", { hp = 7500, retail = { scaled = true } })
+ham.zangarCaps = ham.Item.new(27859, "Zangar Caps", { hp = 4320, retail = { scaled = true } })
+ham.zangarTrout = ham.Item.new(29452, "Zangar Trout", { hp = 7500, retail = { scaled = true } })
 
 -- Wrath - stat ("Well Fed") food, classified from Wowhead's actual tooltip effect text,
 -- opt-in via the includeBuffFood option
@@ -497,67 +497,67 @@ ham.worgTartare = ham.Item.new(44953, "Worg Tartare", { buffFood = true, buff = 
 ham.wormDelight = ham.Item.new(34750, "Worm Delight", { buffFood = true, buff = { sta = true, crit = true }, hp = 22500 })
 
 -- Wrath - dual restore (health AND mana, no stats)
-ham.blackJelly = ham.Item.new(45932, "Black Jelly", { hp = 45000, mp = 38400 })
+ham.blackJelly = ham.Item.new(45932, "Black Jelly", { hp = 45000, mp = 38400, retail = { hpPct = 60, mpPct = 60 } })
 ham.conjuredManaPie = ham.Item.new(43518, "Conjured Mana Pie", { conjured = true, hp = 18480, mp = 12840, retail = { hpPct = 100, mpPct = 100 } })
 ham.conjuredManaStrudel = ham.Item.new(43523, "Conjured Mana Strudel", { conjured = true, hp = 67500, mp = 45000, wrath = { hp = 22500, mp = 19200 }, retail = { hpPct = 100, mpPct = 100 } })
 ham.giganticFeast = ham.Item.new(43478, "Gigantic Feast")
-ham.grilledBonescale = ham.Item.new(34760, "Grilled Bonescale", { hp = 22500, mp = 19200 })
-ham.sauteedGoby = ham.Item.new(34761, "Sauteed Goby", { hp = 22500, mp = 19200 })
+ham.grilledBonescale = ham.Item.new(34760, "Grilled Bonescale", { hp = 22500, mp = 19200, retail = { hpPct = 60, mpPct = 60 } })
+ham.sauteedGoby = ham.Item.new(34761, "Sauteed Goby", { hp = 22500, mp = 19200, retail = { hpPct = 60, mpPct = 60 } })
 ham.smallFeast = ham.Item.new(43480, "Small Feast")
-ham.smokedRockfin = ham.Item.new(34759, "Smoked Rockfin", { hp = 22500, mp = 19200 })
+ham.smokedRockfin = ham.Item.new(34759, "Smoked Rockfin", { hp = 22500, mp = 19200, retail = { hpPct = 60, mpPct = 60 } })
 
 -- Wrath - plain food (no stats), reskins of the same restore-only mechanic
-ham.agedDalaranSharp = ham.Item.new(44607, "Aged Dalaran Sharp", { hp = 22500 })
-ham.agedYolk = ham.Item.new(44722, "Aged Yolk", { hp = 22500 })
-ham.berryPieSlice = ham.Item.new(42432, "Berry Pie Slice", { hp = 18480 })
-ham.blackMushroom = ham.Item.new(41751, "Black Mushroom", { hp = 4320 })
-ham.bowelsNBrains = ham.Item.new(38706, "Bowels 'n' Brains", { hp = 22500 })
-ham.breadOfTheDead = ham.Item.new(46691, "Bread of the Dead", { hpPct = 48 })
+ham.agedDalaranSharp = ham.Item.new(44607, "Aged Dalaran Sharp", { hp = 22500, retail = { scaled = true } })
+ham.agedYolk = ham.Item.new(44722, "Aged Yolk", { hp = 22500, retail = { scaled = true } })
+ham.berryPieSlice = ham.Item.new(42432, "Berry Pie Slice", { hp = 18480, retail = { scaled = true } })
+ham.blackMushroom = ham.Item.new(41751, "Black Mushroom", { hp = 4320, retail = { scaled = true } })
+ham.bowelsNBrains = ham.Item.new(38706, "Bowels 'n' Brains", { hp = 22500, retail = { scaled = true } })
+ham.breadOfTheDead = ham.Item.new(46691, "Bread of the Dead", { hpPct = 48, retail = { scaled = true } })
 ham.breadOfTheDeadMists = ham.Item.new(46691, "Bread of the Dead", { buffFood = true, buff = { sta = true, str = true, agi = true, int = true, spi = true }, scaled = true }) -- leaves Well Fed on Mists only
-ham.brinyHardcheese = ham.Item.new(35952, "Briny Hardcheese", { hp = 22500 })
-ham.candySkull = ham.Item.new(46690, "Candy Skull", { hp = 61.2 })
-ham.carrotCupcake = ham.Item.new(42428, "Carrot Cupcake", { hp = 18480 })
-ham.chocolateCakeSlice = ham.Item.new(42433, "Chocolate Cake Slice", { hp = 18480 })
-ham.cornBreadedSausage = ham.Item.new(44940, "Corn-Breaded Sausage", { hp = 22500 })
-ham.crispDalaranApple = ham.Item.new(43087, "Crisp Dalaran Apple", { hp = 22500 })
-ham.crusadersRations = ham.Item.new(42778, "Crusader's Rations", { hp = 22500 })
-ham.crustyFlatbread = ham.Item.new(33449, "Crusty Flatbread", { hp = 18480 })
-ham.dalaranBrownie = ham.Item.new(42431, "Dalaran Brownie", { hp = 22500 })
-ham.dalaranDoughnut = ham.Item.new(42430, "Dalaran Doughnut", { hp = 18480 })
-ham.dalaranSwiss = ham.Item.new(44608, "Dalaran Swiss", { hp = 18480 })
-ham.fattyBluefin = ham.Item.new(37452, "Fatty Bluefin", { hp = 18480 })
-ham.filletOfIcefin = ham.Item.new(33451, "Fillet of Icefin", { hp = 18480 })
-ham.freshDalaranBreadSlice = ham.Item.new(44609, "Fresh Dalaran Bread Slice", { hp = 18480 })
-ham.freshEagleMeat = ham.Item.new(40359, "Fresh Eagle Meat", { hp = 18480 })
-ham.freshlySpearedEmperorSalmon = ham.Item.new(44049, "Freshly-Speared Emperor Salmon", { hp = 22500 })
-ham.frostberries = ham.Item.new(37252, "Frostberries", { hp = 18480 })
-ham.grizzleberries = ham.Item.new(40356, "Grizzleberries", { hp = 18480 })
-ham.homemadeFishFry = ham.Item.new(45901, "Homemade Fish Fry", { hp = 22500 })
-ham.honeySpicedLichen = ham.Item.new(33452, "Honey-Spiced Lichen", { hp = 18480 })
-ham.lovelyCakeSlice = ham.Item.new(42434, "Lovely Cake Slice", { hp = 22500 })
-ham.meadBastedCaribou = ham.Item.new(35953, "Mead Basted Caribou", { hp = 22500 })
-ham.mulgoreSweetPotato = ham.Item.new(46797, "Mulgore Sweet Potato", { hp = 61.2 })
-ham.northernStew = ham.Item.new(34747, "Northern Stew", { hp = 22500 })
-ham.poachedEmperorSalmon = ham.Item.new(35951, "Poached Emperor Salmon", { hp = 22500 })
-ham.rawTallhornChunk = ham.Item.new(40358, "Raw Tallhorn Chunk", { hp = 18480 })
-ham.redVelvetCupcake = ham.Item.new(42429, "Red Velvet Cupcake", { hp = 22500 })
-ham.ripeElwynnPumpkin = ham.Item.new(46784, "Ripe Elwynn Pumpkin", { hp = 61.2 })
-ham.ripeTirisfalPumpkin = ham.Item.new(46796, "Ripe Tirisfal Pumpkin", { hp = 61.2 })
-ham.roastedMysteryBeast = ham.Item.new(44072, "Roasted Mystery Beast", { hp = 22500 })
-ham.saltedVenison = ham.Item.new(33454, "Salted Venison", { hp = 18480 })
-ham.saltedYetiCheese = ham.Item.new(44749, "Salted Yeti Cheese", { hp = 18480 })
-ham.savorySnowplum = ham.Item.new(35948, "Savory Snowplum", { hp = 22500 })
-ham.sizzlingGrizzlyFlank = ham.Item.new(40202, "Sizzling Grizzly Flank", { hp = 22500 })
-ham.slowRoastedEel = ham.Item.new(44071, "Slow-Roasted Eel", { hp = 22500 })
-ham.sourGoatCheese = ham.Item.new(33443, "Sour Goat Cheese", { hp = 18480 })
-ham.sparklingFrostcap = ham.Item.new(35947, "Sparkling Frostcap", { hp = 22500 })
-ham.stewedDrakeflesh = ham.Item.new(41729, "Stewed Drakeflesh", { hp = 22500 })
+ham.brinyHardcheese = ham.Item.new(35952, "Briny Hardcheese", { hp = 22500, retail = { scaled = true } })
+ham.candySkull = ham.Item.new(46690, "Candy Skull", { hp = 61.2, retail = { scaled = true } })
+ham.carrotCupcake = ham.Item.new(42428, "Carrot Cupcake", { hp = 18480, retail = { scaled = true } })
+ham.chocolateCakeSlice = ham.Item.new(42433, "Chocolate Cake Slice", { hp = 18480, retail = { scaled = true } })
+ham.cornBreadedSausage = ham.Item.new(44940, "Corn-Breaded Sausage", { hp = 22500, retail = { scaled = true } })
+ham.crispDalaranApple = ham.Item.new(43087, "Crisp Dalaran Apple", { hp = 22500, retail = { scaled = true } })
+ham.crusadersRations = ham.Item.new(42778, "Crusader's Rations", { hp = 22500, retail = { scaled = true } })
+ham.crustyFlatbread = ham.Item.new(33449, "Crusty Flatbread", { hp = 18480, retail = { hpPct = 80 } })
+ham.dalaranBrownie = ham.Item.new(42431, "Dalaran Brownie", { hp = 22500, retail = { scaled = true } })
+ham.dalaranDoughnut = ham.Item.new(42430, "Dalaran Doughnut", { hp = 18480, retail = { scaled = true } })
+ham.dalaranSwiss = ham.Item.new(44608, "Dalaran Swiss", { hp = 18480, retail = { scaled = true } })
+ham.fattyBluefin = ham.Item.new(37452, "Fatty Bluefin", { hp = 18480, retail = { scaled = true } })
+ham.filletOfIcefin = ham.Item.new(33451, "Fillet of Icefin", { hp = 18480, retail = { scaled = true } })
+ham.freshDalaranBreadSlice = ham.Item.new(44609, "Fresh Dalaran Bread Slice", { hp = 18480, retail = { scaled = true } })
+ham.freshEagleMeat = ham.Item.new(40359, "Fresh Eagle Meat", { hp = 18480, retail = { scaled = true } })
+ham.freshlySpearedEmperorSalmon = ham.Item.new(44049, "Freshly-Speared Emperor Salmon", { hp = 22500, retail = { scaled = true } })
+ham.frostberries = ham.Item.new(37252, "Frostberries", { hp = 18480, retail = { scaled = true } })
+ham.grizzleberries = ham.Item.new(40356, "Grizzleberries", { hp = 18480, retail = { scaled = true } })
+ham.homemadeFishFry = ham.Item.new(45901, "Homemade Fish Fry", { hp = 22500, retail = { scaled = true } })
+ham.honeySpicedLichen = ham.Item.new(33452, "Honey-Spiced Lichen", { hp = 18480, retail = { scaled = true } })
+ham.lovelyCakeSlice = ham.Item.new(42434, "Lovely Cake Slice", { hp = 22500, retail = { scaled = true } })
+ham.meadBastedCaribou = ham.Item.new(35953, "Mead Basted Caribou", { hp = 22500, retail = { scaled = true } })
+ham.mulgoreSweetPotato = ham.Item.new(46797, "Mulgore Sweet Potato", { hp = 61.2, retail = { scaled = true } })
+ham.northernStew = ham.Item.new(34747, "Northern Stew", { hp = 22500, retail = { scaled = true } })
+ham.poachedEmperorSalmon = ham.Item.new(35951, "Poached Emperor Salmon", { hp = 22500, retail = { scaled = true } })
+ham.rawTallhornChunk = ham.Item.new(40358, "Raw Tallhorn Chunk", { hp = 18480, retail = { scaled = true } })
+ham.redVelvetCupcake = ham.Item.new(42429, "Red Velvet Cupcake", { hp = 22500, retail = { scaled = true } })
+ham.ripeElwynnPumpkin = ham.Item.new(46784, "Ripe Elwynn Pumpkin", { hp = 61.2, retail = { scaled = true } })
+ham.ripeTirisfalPumpkin = ham.Item.new(46796, "Ripe Tirisfal Pumpkin", { hp = 61.2, retail = { scaled = true } })
+ham.roastedMysteryBeast = ham.Item.new(44072, "Roasted Mystery Beast", { hp = 22500, retail = { scaled = true } })
+ham.saltedVenison = ham.Item.new(33454, "Salted Venison", { hp = 18480, retail = { scaled = true } })
+ham.saltedYetiCheese = ham.Item.new(44749, "Salted Yeti Cheese", { hp = 18480, retail = { scaled = true } })
+ham.savorySnowplum = ham.Item.new(35948, "Savory Snowplum", { hp = 22500, retail = { hpPct = 80 } })
+ham.sizzlingGrizzlyFlank = ham.Item.new(40202, "Sizzling Grizzly Flank", { hp = 22500, retail = { scaled = true } })
+ham.slowRoastedEel = ham.Item.new(44071, "Slow-Roasted Eel", { hp = 22500, retail = { scaled = true } })
+ham.sourGoatCheese = ham.Item.new(33443, "Sour Goat Cheese", { hp = 18480, retail = { scaled = true } })
+ham.sparklingFrostcap = ham.Item.new(35947, "Sparkling Frostcap", { hp = 22500, retail = { scaled = true } })
+ham.stewedDrakeflesh = ham.Item.new(41729, "Stewed Drakeflesh", { hp = 22500, retail = { scaled = true } })
 ham.stolenRibs = ham.Item.new(36831, "Stolen Ribs", { hp = 7500 })
-ham.sweetPotatoBread = ham.Item.new(35950, "Sweet Potato Bread", { hp = 22500 })
-ham.tangySouthfuryCranberries = ham.Item.new(46793, "Tangy Southfury Cranberries", { hp = 61.2 })
-ham.tangyWetlandCranberries = ham.Item.new(44854, "Tangy Wetland Cranberries", { hp = 61.2 })
-ham.teldrassilSweetPotato = ham.Item.new(44855, "Teldrassil Sweet Potato", { hp = 61.2 })
-ham.tundraBerries = ham.Item.new(35949, "Tundra Berries", { hp = 18480 })
+ham.sweetPotatoBread = ham.Item.new(35950, "Sweet Potato Bread", { hp = 22500, retail = { hpPct = 80 } })
+ham.tangySouthfuryCranberries = ham.Item.new(46793, "Tangy Southfury Cranberries", { hp = 61.2, retail = { scaled = true } })
+ham.tangyWetlandCranberries = ham.Item.new(44854, "Tangy Wetland Cranberries", { hp = 61.2, retail = { scaled = true } })
+ham.teldrassilSweetPotato = ham.Item.new(44855, "Teldrassil Sweet Potato", { hp = 61.2, retail = { scaled = true } })
+ham.tundraBerries = ham.Item.new(35949, "Tundra Berries", { hp = 18480, retail = { hpPct = 80 } })
 
 -- Cata - stat ("Well Fed") food, classified from Wowhead's actual tooltip effect text,
 -- opt-in via the includeBuffFood option
@@ -599,97 +599,97 @@ ham.conjuredManaCake = ham.Item.new(65499, "Conjured Mana Cake", { conjured = tr
 ham.conjuredManaCookie = ham.Item.new(65500, "Conjured Mana Cookie", { conjured = true, hp = 972, mp = 1494, retail = { hpPct = 100, mpPct = 100 } })
 ham.conjuredManaCupcake = ham.Item.new(65516, "Conjured Mana Cupcake", { conjured = true, hp = 2148, mp = 2934, retail = { hpPct = 100, mpPct = 100 } })
 ham.conjuredManaLollipop = ham.Item.new(65517, "Conjured Mana Lollipop", { conjured = true, hp = 4320, mp = 4200, retail = { hpPct = 100, mpPct = 100 } })
-ham.scaldingMurglesnout = ham.Item.new(68687, "Scalding Murglesnout", { hp = 67500, mp = 45000 })
+ham.scaldingMurglesnout = ham.Item.new(68687, "Scalding Murglesnout", { hp = 67500, mp = 45000, retail = { hpPct = 100, mpPct = 100 } })
 
 -- Cata - plain food (no stats), reskins of the same restore-only mechanic
-ham.bearSteaks = ham.Item.new(62909, "\"Bear\" Steaks", { hp = 243.6 })
+ham.bearSteaks = ham.Item.new(62909, "\"Bear\" Steaks", { hp = 243.6, retail = { scaled = true } })
 ham.deliciousWormSteak = ham.Item.new(64641, "\"Delicious\" Worm Steak", { buffFood = true, buff = { sta = true, spi = true }, hp = 874.8 })
-ham.acidicDrink = ham.Item.new(67378, "Acidic Drink", { hp = 61.2 })
-ham.acidicFood = ham.Item.new(67384, "Acidic Food", { hp = 61.2 })
-ham.beerBastedShortRibs = ham.Item.new(75029, "Beer-Basted Short Ribs", { hpPct = 50 })
-ham.bitterDrink = ham.Item.new(67374, "Bitter Drink", { hp = 61.2 })
-ham.bitterFood = ham.Item.new(67380, "Bitter Food", { hp = 61.2 })
-ham.blackenedSurprise = ham.Item.new(62676, "Blackened Surprise", { hp = 67500 })
-ham.brivelthwerpsCrunchyIceCreamBar = ham.Item.new(63691, "Brivelthwerp's Crunchy Ice Cream Bar", { hp = 1392 })
-ham.bubblingDrink = ham.Item.new(67373, "Bubbling Drink", { hp = 61.2 })
-ham.bubblingFood = ham.Item.new(67379, "Bubbling Food", { hp = 61.2 })
-ham.butteryWheatRoll = ham.Item.new(58261, "Buttery Wheat Roll", { hp = 96000 })
-ham.cheeryCherryPie = ham.Item.new(60375, "Cheery Cherry Pie", { hp = 61.2 })
-ham.chillwindOmelet = ham.Item.new(67273, "Chillwind Omelet", { hp = 2148 })
-ham.countryPumpkin = ham.Item.new(60267, "Country Pumpkin", { hp = 61.2 })
-ham.darkmoonDoughnut = ham.Item.new(74921, "Darkmoon Doughnut", { hp = 96000 })
-ham.draenicDumplings = ham.Item.new(75031, "Draenic Dumplings", { hpPct = 50 })
-ham.exoticDrink = ham.Item.new(67371, "Exotic Drink", { hp = 61.2 })
-ham.exoticFood = ham.Item.new(67365, "Exotic Food", { hp = 61.2 })
-ham.fishFry = ham.Item.new(62677, "Fish Fry", { hp = 96000 })
-ham.forsakenFoieGras = ham.Item.new(75034, "Forsaken Foie Gras", { hpPct = 50 })
-ham.foulDrink = ham.Item.new(67376, "Foul Drink", { hp = 61.2 })
-ham.foulFood = ham.Item.new(67382, "Foul Food", { hp = 61.2 })
-ham.frozenCreamCustard = ham.Item.new(63692, "Frozen \"Cream\" Custard", { hp = 874.8, mists = { scaled = true } })
-ham.garrsKeyLimePie = ham.Item.new(61383, "Garr's Key Lime Pie", { hp = 874.8, mists = { scaled = true } })
-ham.gilneanWhite = ham.Item.new(58276, "Gilnean White", { hp = 22500 })
-ham.gnomereganGnuggets = ham.Item.new(75030, "Gnomeregan Gnuggets", { hpPct = 50 })
-ham.goblinShortbread = ham.Item.new(49600, "Goblin Shortbread", { hp = 243.6 })
-ham.greenHamEggs = ham.Item.new(75033, "Green Ham & Eggs", { hpPct = 50 })
-ham.grilledShark = ham.Item.new(58263, "Grilled Shark", { hp = 96000 })
-ham.halfEatenRat = ham.Item.new(49397, "Half-Eaten Rat", { hp = 243.6 })
-ham.hardtack = ham.Item.new(58275, "Hardtack", { hp = 22500 })
-ham.hellHootBarbecue = ham.Item.new(67271, "Hell-Hoot Barbecue", { hp = 2148 })
-ham.highlandPomegranate = ham.Item.new(58265, "Highland Pomegranate", { hp = 96000 })
-ham.highlandSheepCheese = ham.Item.new(58259, "Highland Sheep Cheese", { hp = 96000 })
-ham.hoboSurprise = ham.Item.new(60268, "Hobo Surprise", { hp = 61.2 })
-ham.hotCrossBuns = ham.Item.new(49603, "Hot Cross Buns", { hp = 243.6 })
-ham.iceCreamBar = ham.Item.new(69244, "Ice Cream Bar", { hp = 1392 })
-ham.iceCreamCakeSlice = ham.Item.new(69243, "Ice Cream Cake Slice", { hp = 18480 })
-ham.lambShank = ham.Item.new(49361, "Lamb Shank", { hp = 243.6 })
-ham.leftoverBoarMeat = ham.Item.new(57544, "Leftover Boar Meat", { hp = 61.2 })
-ham.lotsOMeatPie = ham.Item.new(60377, "Lots 'o Meat Pie", { hp = 61.2 })
-ham.massiveTurkeyLeg = ham.Item.new(58269, "Massive Turkey Leg", { hp = 96000 })
-ham.mrBubblesShockinglyDeliciousIceCream = ham.Item.new(57518, "Mr. Bubble's Shockingly Delicious Ice Cream", { hp = 552 })
-ham.mudPie = ham.Item.new(60379, "Mud Pie", { hp = 61.2 })
-ham.mulgoreMeatPie = ham.Item.new(75032, "Mulgore Meat Pie", { hpPct = 50 })
-ham.oilyGiblets = ham.Item.new(59231, "Oily Giblets", { hp = 22500 })
-ham.ooeyGooeyGelato = ham.Item.new(63693, "Ooey Gooey Gelato", { hp = 552 })
-ham.pineNutBread = ham.Item.new(58260, "Pine Nut Bread", { hp = 67500 })
-ham.plumpkinPie = ham.Item.new(60378, "Plumpkin Pie", { hp = 61.2 })
-ham.puzzlingDrink = ham.Item.new(67369, "Puzzling Drink", { hp = 61.2 })
-ham.puzzlingFood = ham.Item.new(67363, "Puzzling Food", { hp = 61.2 })
-ham.roastedBeef = ham.Item.new(58268, "Roasted Beef", { hp = 67500 })
-ham.rockHardBiscuit = ham.Item.new(59227, "Rock-Hard Biscuit", { hp = 22500 })
-ham.saltySeaDog = ham.Item.new(73260, "Salty Sea Dog", { hp = 96000 })
-ham.scarletPolypore = ham.Item.new(58267, "Scarlet Polypore", { hp = 96000 })
-ham.shyRotamSteak = ham.Item.new(67272, "Shy-Rotam Steak", { hp = 2148 })
-ham.silithidFreeSorbet = ham.Item.new(63694, "Silithid-Free Sorbet", { hp = 552 })
-ham.silvermoonSteak = ham.Item.new(75036, "Silvermoon Steak", { hpPct = 50 })
-ham.simmeredSquid = ham.Item.new(58277, "Simmered Squid", { hp = 22500 })
-ham.slicedRawBillfish = ham.Item.new(58262, "Sliced Raw Billfish", { hp = 67500 })
-ham.slightlyWormEatenHardtack = ham.Item.new(49253, "Slightly Worm-Eaten Hardtack", { hp = 61.2 })
-ham.smokedStringCheese = ham.Item.new(58258, "Smoked String Cheese", { hp = 67500 })
-ham.steamingDrink = ham.Item.new(67377, "Steaming Drink", { hp = 61.2 })
-ham.steamingFood = ham.Item.new(67383, "Steaming Food", { hp = 61.2 })
-ham.stewedRabbit = ham.Item.new(58280, "Stewed Rabbit", { hp = 22500 })
-ham.strangeDrink = ham.Item.new(67367, "Strange Drink", { hp = 61.2 })
-ham.strangeFood = ham.Item.new(67361, "Strange Food", { hp = 61.2 })
-ham.stuffedBushChicken = ham.Item.new(62910, "Stuffed Bush Chicken", { hp = 552 })
-ham.sweetDrink = ham.Item.new(67375, "Sweet Drink", { hp = 61.2 })
-ham.sweetFood = ham.Item.new(67381, "Sweet Food", { hp = 61.2 })
-ham.tastyPuffball = ham.Item.new(58279, "Tasty Puffball", { hp = 22500 })
-ham.teldrassilTenderloin = ham.Item.new(75027, "Teldrassil Tenderloin", { hpPct = 50 })
-ham.thriceSpicedCrunchyStew = ham.Item.new(69920, "Thrice-Spiced Crunchy Stew", { hp = 243.6 })
-ham.trollTartare = ham.Item.new(75035, "Troll Tartare", { hpPct = 50 })
-ham.tropicalSunfruit = ham.Item.new(58278, "Tropical Sunfruit", { hp = 22500 })
-ham.unidentifiableMeatDish = ham.Item.new(59232, "Unidentifiable Meat Dish", { hp = 67500 })
-ham.ursiusFlank = ham.Item.new(67270, "Ursius Flank", { hp = 2148 })
-ham.vegetarianDrink = ham.Item.new(67370, "Vegetarian Drink", { hp = 61.2 })
-ham.vegetarianFood = ham.Item.new(67364, "Vegetarian Food", { hp = 61.2 })
-ham.venisonJerky = ham.Item.new(67230, "Venison Jerky", { hp = 243.6 })
-ham.vilePurpleFungus = ham.Item.new(59228, "Vile Purple Fungus", { hp = 67500 })
-ham.violetMorel = ham.Item.new(58266, "Violet Morel", { hp = 67500 })
-ham.weirdDrink = ham.Item.new(67368, "Weird Drink", { hp = 61.2 })
-ham.weirdFood = ham.Item.new(67362, "Weird Food", { hp = 61.2 })
-ham.wrigglingDrink = ham.Item.new(67372, "Wriggling Drink", { hp = 61.2 })
-ham.wrigglingFood = ham.Item.new(67366, "Wriggling Food", { hp = 61.2 })
-ham.yetichokeHearts = ham.Item.new(65731, "Yetichoke Hearts", { hp = 552 })
+ham.acidicDrink = ham.Item.new(67378, "Acidic Drink", { hp = 61.2, retail = { scaled = true } })
+ham.acidicFood = ham.Item.new(67384, "Acidic Food", { hp = 61.2, retail = { scaled = true } })
+ham.beerBastedShortRibs = ham.Item.new(75029, "Beer-Basted Short Ribs", { hpPct = 50, retail = { scaled = true } })
+ham.bitterDrink = ham.Item.new(67374, "Bitter Drink", { hp = 61.2, retail = { scaled = true } })
+ham.bitterFood = ham.Item.new(67380, "Bitter Food", { hp = 61.2, retail = { scaled = true } })
+ham.blackenedSurprise = ham.Item.new(62676, "Blackened Surprise", { hp = 67500, retail = { scaled = true } })
+ham.brivelthwerpsCrunchyIceCreamBar = ham.Item.new(63691, "Brivelthwerp's Crunchy Ice Cream Bar", { hp = 1392, retail = { scaled = true } })
+ham.bubblingDrink = ham.Item.new(67373, "Bubbling Drink", { hp = 61.2, retail = { scaled = true } })
+ham.bubblingFood = ham.Item.new(67379, "Bubbling Food", { hp = 61.2, retail = { scaled = true } })
+ham.butteryWheatRoll = ham.Item.new(58261, "Buttery Wheat Roll", { hp = 96000, retail = { hpPct = 80 } })
+ham.cheeryCherryPie = ham.Item.new(60375, "Cheery Cherry Pie", { hp = 61.2, retail = { scaled = true } })
+ham.chillwindOmelet = ham.Item.new(67273, "Chillwind Omelet", { hp = 2148, retail = { scaled = true } })
+ham.countryPumpkin = ham.Item.new(60267, "Country Pumpkin", { hp = 61.2, retail = { scaled = true } })
+ham.darkmoonDoughnut = ham.Item.new(74921, "Darkmoon Doughnut", { hp = 96000, retail = { scaled = true } })
+ham.draenicDumplings = ham.Item.new(75031, "Draenic Dumplings", { hpPct = 50, retail = { scaled = true } })
+ham.exoticDrink = ham.Item.new(67371, "Exotic Drink", { hp = 61.2, retail = { scaled = true } })
+ham.exoticFood = ham.Item.new(67365, "Exotic Food", { hp = 61.2, retail = { scaled = true } })
+ham.fishFry = ham.Item.new(62677, "Fish Fry", { hp = 96000, retail = { scaled = true } })
+ham.forsakenFoieGras = ham.Item.new(75034, "Forsaken Foie Gras", { hpPct = 50, retail = { scaled = true } })
+ham.foulDrink = ham.Item.new(67376, "Foul Drink", { hp = 61.2, retail = { scaled = true } })
+ham.foulFood = ham.Item.new(67382, "Foul Food", { hp = 61.2, retail = { scaled = true } })
+ham.frozenCreamCustard = ham.Item.new(63692, "Frozen \"Cream\" Custard", { hp = 874.8, mists = { scaled = true }, retail = { scaled = true } })
+ham.garrsKeyLimePie = ham.Item.new(61383, "Garr's Key Lime Pie", { hp = 874.8, mists = { scaled = true }, retail = { scaled = true } })
+ham.gilneanWhite = ham.Item.new(58276, "Gilnean White", { hp = 22500, retail = { scaled = true } })
+ham.gnomereganGnuggets = ham.Item.new(75030, "Gnomeregan Gnuggets", { hpPct = 50, retail = { scaled = true } })
+ham.goblinShortbread = ham.Item.new(49600, "Goblin Shortbread", { hp = 243.6, retail = { scaled = true } })
+ham.greenHamEggs = ham.Item.new(75033, "Green Ham & Eggs", { hpPct = 50, retail = { scaled = true } })
+ham.grilledShark = ham.Item.new(58263, "Grilled Shark", { hp = 96000, retail = { scaled = true } })
+ham.halfEatenRat = ham.Item.new(49397, "Half-Eaten Rat", { hp = 243.6, retail = { scaled = true } })
+ham.hardtack = ham.Item.new(58275, "Hardtack", { hp = 22500, retail = { scaled = true } })
+ham.hellHootBarbecue = ham.Item.new(67271, "Hell-Hoot Barbecue", { hp = 2148, retail = { scaled = true } })
+ham.highlandPomegranate = ham.Item.new(58265, "Highland Pomegranate", { hp = 96000, retail = { hpPct = 80 } })
+ham.highlandSheepCheese = ham.Item.new(58259, "Highland Sheep Cheese", { hp = 96000, retail = { scaled = true } })
+ham.hoboSurprise = ham.Item.new(60268, "Hobo Surprise", { hp = 61.2, retail = { scaled = true } })
+ham.hotCrossBuns = ham.Item.new(49603, "Hot Cross Buns", { hp = 243.6, retail = { scaled = true } })
+ham.iceCreamBar = ham.Item.new(69244, "Ice Cream Bar", { hp = 1392, retail = { hpPct = 60 } })
+ham.iceCreamCakeSlice = ham.Item.new(69243, "Ice Cream Cake Slice", { hp = 18480, retail = { hpPct = 60 } })
+ham.lambShank = ham.Item.new(49361, "Lamb Shank", { hp = 243.6, retail = { scaled = true } })
+ham.leftoverBoarMeat = ham.Item.new(57544, "Leftover Boar Meat", { hp = 61.2, retail = { scaled = true } })
+ham.lotsOMeatPie = ham.Item.new(60377, "Lots 'o Meat Pie", { hp = 61.2, retail = { scaled = true } })
+ham.massiveTurkeyLeg = ham.Item.new(58269, "Massive Turkey Leg", { hp = 96000, retail = { scaled = true } })
+ham.mrBubblesShockinglyDeliciousIceCream = ham.Item.new(57518, "Mr. Bubble's Shockingly Delicious Ice Cream", { hp = 552, retail = { scaled = true } })
+ham.mudPie = ham.Item.new(60379, "Mud Pie", { hp = 61.2, retail = { scaled = true } })
+ham.mulgoreMeatPie = ham.Item.new(75032, "Mulgore Meat Pie", { hpPct = 50, retail = { scaled = true } })
+ham.oilyGiblets = ham.Item.new(59231, "Oily Giblets", { hp = 22500, retail = { scaled = true } })
+ham.ooeyGooeyGelato = ham.Item.new(63693, "Ooey Gooey Gelato", { hp = 552, retail = { scaled = true } })
+ham.pineNutBread = ham.Item.new(58260, "Pine Nut Bread", { hp = 67500, retail = { hpPct = 80 } })
+ham.plumpkinPie = ham.Item.new(60378, "Plumpkin Pie", { hp = 61.2, retail = { scaled = true } })
+ham.puzzlingDrink = ham.Item.new(67369, "Puzzling Drink", { hp = 61.2, retail = { scaled = true } })
+ham.puzzlingFood = ham.Item.new(67363, "Puzzling Food", { hp = 61.2, retail = { scaled = true } })
+ham.roastedBeef = ham.Item.new(58268, "Roasted Beef", { hp = 67500, retail = { scaled = true } })
+ham.rockHardBiscuit = ham.Item.new(59227, "Rock-Hard Biscuit", { hp = 22500, retail = { scaled = true } })
+ham.saltySeaDog = ham.Item.new(73260, "Salty Sea Dog", { hp = 96000, retail = { scaled = true } })
+ham.scarletPolypore = ham.Item.new(58267, "Scarlet Polypore", { hp = 96000, retail = { scaled = true } })
+ham.shyRotamSteak = ham.Item.new(67272, "Shy-Rotam Steak", { hp = 2148, retail = { scaled = true } })
+ham.silithidFreeSorbet = ham.Item.new(63694, "Silithid-Free Sorbet", { hp = 552, retail = { scaled = true } })
+ham.silvermoonSteak = ham.Item.new(75036, "Silvermoon Steak", { hpPct = 50, retail = { scaled = true } })
+ham.simmeredSquid = ham.Item.new(58277, "Simmered Squid", { hp = 22500, retail = { scaled = true } })
+ham.slicedRawBillfish = ham.Item.new(58262, "Sliced Raw Billfish", { hp = 67500, retail = { scaled = true } })
+ham.slightlyWormEatenHardtack = ham.Item.new(49253, "Slightly Worm-Eaten Hardtack", { hp = 61.2, retail = { scaled = true } })
+ham.smokedStringCheese = ham.Item.new(58258, "Smoked String Cheese", { hp = 67500, retail = { scaled = true } })
+ham.steamingDrink = ham.Item.new(67377, "Steaming Drink", { hp = 61.2, retail = { scaled = true } })
+ham.steamingFood = ham.Item.new(67383, "Steaming Food", { hp = 61.2, retail = { scaled = true } })
+ham.stewedRabbit = ham.Item.new(58280, "Stewed Rabbit", { hp = 22500, retail = { scaled = true } })
+ham.strangeDrink = ham.Item.new(67367, "Strange Drink", { hp = 61.2, retail = { scaled = true } })
+ham.strangeFood = ham.Item.new(67361, "Strange Food", { hp = 61.2, retail = { scaled = true } })
+ham.stuffedBushChicken = ham.Item.new(62910, "Stuffed Bush Chicken", { hp = 552, retail = { scaled = true } })
+ham.sweetDrink = ham.Item.new(67375, "Sweet Drink", { hp = 61.2, retail = { scaled = true } })
+ham.sweetFood = ham.Item.new(67381, "Sweet Food", { hp = 61.2, retail = { scaled = true } })
+ham.tastyPuffball = ham.Item.new(58279, "Tasty Puffball", { hp = 22500, retail = { scaled = true } })
+ham.teldrassilTenderloin = ham.Item.new(75027, "Teldrassil Tenderloin", { hpPct = 50, retail = { scaled = true } })
+ham.thriceSpicedCrunchyStew = ham.Item.new(69920, "Thrice-Spiced Crunchy Stew", { hp = 243.6, retail = { scaled = true } })
+ham.trollTartare = ham.Item.new(75035, "Troll Tartare", { hpPct = 50, retail = { scaled = true } })
+ham.tropicalSunfruit = ham.Item.new(58278, "Tropical Sunfruit", { hp = 22500, retail = { scaled = true } })
+ham.unidentifiableMeatDish = ham.Item.new(59232, "Unidentifiable Meat Dish", { hp = 67500, retail = { scaled = true } })
+ham.ursiusFlank = ham.Item.new(67270, "Ursius Flank", { hp = 2148, retail = { scaled = true } })
+ham.vegetarianDrink = ham.Item.new(67370, "Vegetarian Drink", { hp = 61.2, retail = { scaled = true } })
+ham.vegetarianFood = ham.Item.new(67364, "Vegetarian Food", { hp = 61.2, retail = { scaled = true } })
+ham.venisonJerky = ham.Item.new(67230, "Venison Jerky", { hp = 243.6, retail = { scaled = true } })
+ham.vilePurpleFungus = ham.Item.new(59228, "Vile Purple Fungus", { hp = 67500, retail = { scaled = true } })
+ham.violetMorel = ham.Item.new(58266, "Violet Morel", { hp = 67500, retail = { scaled = true } })
+ham.weirdDrink = ham.Item.new(67368, "Weird Drink", { hp = 61.2, retail = { scaled = true } })
+ham.weirdFood = ham.Item.new(67362, "Weird Food", { hp = 61.2, retail = { scaled = true } })
+ham.wrigglingDrink = ham.Item.new(67372, "Wriggling Drink", { hp = 61.2, retail = { scaled = true } })
+ham.wrigglingFood = ham.Item.new(67366, "Wriggling Food", { hp = 61.2, retail = { scaled = true } })
+ham.yetichokeHearts = ham.Item.new(65731, "Yetichoke Hearts", { hp = 552, retail = { scaled = true } })
 
 -- Mists - stat ("Well Fed") food, classified from Wowhead's actual tooltip effect text,
 -- opt-in via the includeBuffFood option
@@ -801,40 +801,40 @@ ham.yakCheeseCurds = ham.Item.new(81401, "Yak Cheese Curds", { buffFood = true, 
 -- Mists - dual restore (health AND mana, no stats)
 ham.conjuredManaBuns = ham.Item.new(80618, "Conjured Mana Buns", { conjured = true, hp = 300000, mp = 300000, retail = { hpPct = 100, mpPct = 100 } }) -- Conjured Mana Fritter on Retail
 ham.conjuredManaPudding = ham.Item.new(80610, "Conjured Mana Pudding", { conjured = true, hp = 300000, mp = 300000, retail = { hpPct = 100, mpPct = 100 } })
-ham.freezeDriedHyenaJerky = ham.Item.new(98116, "Freeze-Dried Hyena Jerky", { hp = 200000, mp = 200000 })
-ham.ginsengTea = ham.Item.new(75026, "Ginseng Tea", { hp = 200000, mp = 200000 })
-ham.kRE = ham.Item.new(98111, "K.R.E.", { hp = 200000, mp = 200000 })
-ham.lemonFlowerPudding = ham.Item.new(108920, "Lemon Flower Pudding", { hp = 300000, mp = 300000 })
+ham.freezeDriedHyenaJerky = ham.Item.new(98116, "Freeze-Dried Hyena Jerky", { hp = 200000, mp = 200000, retail = { hpPct = 60, mpPct = 60 } })
+ham.ginsengTea = ham.Item.new(75026, "Ginseng Tea", { hp = 200000, mp = 200000, retail = { scaled = true } })
+ham.kRE = ham.Item.new(98111, "K.R.E.", { hp = 200000, mp = 200000, retail = { hpPct = 60, mpPct = 60 } })
+ham.lemonFlowerPudding = ham.Item.new(108920, "Lemon Flower Pudding", { hp = 300000, mp = 300000, retail = { hpPct = 100, mpPct = 100 } })
 ham.madBrewersBreakfast = ham.Item.new(75038, "Mad Brewer's Breakfast", { buffFood = true, buff = { str = true }, hp = 300000, mp = 300000 })
 ham.megaFood4000 = ham.Item.new(80239, "Mega Food 4000", { buffFood = true, buff = { int = true }, scaled = true })
-ham.perfectlyCookedInstantNoodles = ham.Item.new(86026, "Perfectly Cooked Instant Noodles", { hp = 200000, mp = 200000 })
+ham.perfectlyCookedInstantNoodles = ham.Item.new(86026, "Perfectly Cooked Instant Noodles", { hp = 200000, mp = 200000, retail = { hpPct = 100, mpPct = 100 } })
 ham.perpetualLeftovers = ham.Item.new(87253, "Perpetual Leftovers")
-ham.scorpionCrunchies = ham.Item.new(98118, "Scorpion Crunchies", { hp = 200000, mp = 200000 })
+ham.scorpionCrunchies = ham.Item.new(98118, "Scorpion Crunchies", { hp = 200000, mp = 200000, retail = { hpPct = 60, mpPct = 60 } })
 
 -- Mists - plain food (no stats), reskins of the same restore-only mechanic
 ham.ancientShawl = ham.Item.new(103644, "Ancient Shawl")
-ham.barnacleBouillabaisse = ham.Item.new(82449, "Barnacle Bouillabaisse", { hp = 300000 })
-ham.batteredCarp = ham.Item.new(74609, "Battered Carp", { hp = 22500 })
-ham.chiltonStilton = ham.Item.new(81921, "Chilton Stilton", { hp = 300000 })
-ham.cornmealBiscuit = ham.Item.new(82450, "Cornmeal Biscuit", { hp = 200000 })
-ham.crispyDojaniEel = ham.Item.new(81175, "Crispy Dojani Eel", { hp = 200000 })
-ham.fishCake = ham.Item.new(74641, "Fish Cake", { hp = 300000 })
-ham.freshBread = ham.Item.new(86508, "Fresh Bread", { hp = 200000 })
-ham.frybread = ham.Item.new(82451, "Frybread", { hp = 300000 })
-ham.humongousFungus = ham.Item.new(81916, "Humongous Fungus", { hp = 300000 })
-ham.krasarangFritters = ham.Item.new(85504, "Krasarang Fritters", { hp = 200000 })
-ham.muttonStew = ham.Item.new(81917, "Mutton Stew", { hp = 200000 })
-ham.pepperedPuffball = ham.Item.new(81889, "Peppered Puffball", { hp = 200000 })
-ham.pickledPigsSnout = ham.Item.new(81918, "Pickled Pig's Snout", { hp = 300000 })
-ham.plumpFig = ham.Item.new(81920, "Plump Fig", { hp = 300000 })
-ham.redRaspberry = ham.Item.new(81919, "Red Raspberry", { hp = 200000 })
-ham.redridgeRoquefort = ham.Item.new(81922, "Redridge Roquefort", { hp = 200000 })
-ham.rootVeggieStew = ham.Item.new(88398, "Root Veggie Stew", { hp = 300000 })
-ham.slicedPeaches = ham.Item.new(86057, "Sliced Peaches", { hp = 200000 })
-ham.smokedSquidBelly = ham.Item.new(82448, "Smoked Squid Belly", { hp = 200000 })
-ham.sourGreenApple = ham.Item.new(58264, "Sour Green Apple", { hp = 67500 })
-ham.thickCutBacon = ham.Item.new(90135, "Thick-Cut Bacon", { hp = 300000 })
-ham.tortoiseJerky = ham.Item.new(83097, "Tortoise Jerky", { hp = 200000 })
+ham.barnacleBouillabaisse = ham.Item.new(82449, "Barnacle Bouillabaisse", { hp = 300000, retail = { hpPct = 80 } })
+ham.batteredCarp = ham.Item.new(74609, "Battered Carp", { hp = 22500, retail = { scaled = true } })
+ham.chiltonStilton = ham.Item.new(81921, "Chilton Stilton", { hp = 300000, retail = { hpPct = 80 } })
+ham.cornmealBiscuit = ham.Item.new(82450, "Cornmeal Biscuit", { hp = 200000, retail = { hpPct = 80 } })
+ham.crispyDojaniEel = ham.Item.new(81175, "Crispy Dojani Eel", { hp = 200000, retail = { scaled = true } })
+ham.fishCake = ham.Item.new(74641, "Fish Cake", { hp = 300000, retail = { hpPct = 80 } })
+ham.freshBread = ham.Item.new(86508, "Fresh Bread", { hp = 200000, retail = { scaled = true } })
+ham.frybread = ham.Item.new(82451, "Frybread", { hp = 300000, retail = { hpPct = 80 } })
+ham.humongousFungus = ham.Item.new(81916, "Humongous Fungus", { hp = 300000, retail = { hpPct = 80 } })
+ham.krasarangFritters = ham.Item.new(85504, "Krasarang Fritters", { hp = 200000, retail = { scaled = true } })
+ham.muttonStew = ham.Item.new(81917, "Mutton Stew", { hp = 200000, retail = { scaled = true } })
+ham.pepperedPuffball = ham.Item.new(81889, "Peppered Puffball", { hp = 200000, retail = { scaled = true } })
+ham.pickledPigsSnout = ham.Item.new(81918, "Pickled Pig's Snout", { hp = 300000, retail = { hpPct = 80 } })
+ham.plumpFig = ham.Item.new(81920, "Plump Fig", { hp = 300000, retail = { hpPct = 80 } })
+ham.redRaspberry = ham.Item.new(81919, "Red Raspberry", { hp = 200000, retail = { hpPct = 80 } })
+ham.redridgeRoquefort = ham.Item.new(81922, "Redridge Roquefort", { hp = 200000, retail = { scaled = true } })
+ham.rootVeggieStew = ham.Item.new(88398, "Root Veggie Stew", { hp = 300000, retail = { hpPct = 80 } })
+ham.slicedPeaches = ham.Item.new(86057, "Sliced Peaches", { hp = 200000, retail = { scaled = true } })
+ham.smokedSquidBelly = ham.Item.new(82448, "Smoked Squid Belly", { hp = 200000, retail = { scaled = true } })
+ham.sourGreenApple = ham.Item.new(58264, "Sour Green Apple", { hp = 67500, retail = { hpPct = 80 } })
+ham.thickCutBacon = ham.Item.new(90135, "Thick-Cut Bacon", { hp = 300000, retail = { hpPct = 80 } })
+ham.tortoiseJerky = ham.Item.new(83097, "Tortoise Jerky", { hp = 200000, retail = { scaled = true } })
 
 -- Forever - plain food
 ham.carrotSalad = ham.Item.new(278122, "Carrot Salad", { hp = 2688 }) -- Forever only
@@ -916,9 +916,96 @@ ham.roastedBoarMeatForever = ham.Item.new(2681, "Roasted Boar Meat", { buffFood 
 ham.ketharasHyjalStew = ham.Item.new(262433, "Ketharas' Hyjal Stew", { hp = 5514, mp = 5514 }) -- Forever only
 ham.restorativeBread = ham.Item.new(282018, "Restorative Bread", { hpPct = 100, mpPct = 100 }) -- Forever only
 
--- The flavor's whole food list, best first, before any option.
+-- Older food (GLOSSARY.md), Retail only: by stat ("hp" for food, "mp" for drink) its items by id,
+-- and each item's place in the normal and in the weakest-first order. Built once, the lists never
+-- change.
+local olderFood
+
+-- The items of an entry in an expansion block: one item, or a { } group of the same strength.
+local function itemsIn(entry)
+  return entry.getId and { entry } or entry
+end
+
+-- From a list of expansion blocks, newest first, each strongest first with { } groups of the same
+-- strength (Core/Food/Retail.lua). Normally each expansion's dual-restore items, those on the other
+-- list too, go before its plain ones. Weakest first starts with the oldest expansion's last group;
+-- a group shares one place.
+local function orderOlder(blocks, onOtherList)
+  local items = {}
+  for _, block in ipairs(blocks) do
+    local plain = {}
+    for _, entry in ipairs(block) do
+      for _, item in ipairs(itemsIn(entry)) do
+        table.insert(onOtherList[item] and items or plain, item)
+      end
+    end
+    for _, item in ipairs(plain) do table.insert(items, item) end
+  end
+
+  local byId, normalPlaces = {}, {}
+  for i, item in ipairs(items) do byId[item.getId()], normalPlaces[item] = item, i end
+
+  local weakestPlaces, place = {}, 0
+  for b = #blocks, 1, -1 do
+    for e = #blocks[b], 1, -1 do
+      place = place + 1
+      for _, item in ipairs(itemsIn(blocks[b][e])) do weakestPlaces[item] = place end
+    end
+  end
+  return { byId = byId, normalPlaces = normalPlaces, weakestPlaces = weakestPlaces }
+end
+
+local function itemsOf(blocks)
+  local set = {}
+  for _, block in ipairs(blocks) do
+    for _, entry in ipairs(block) do
+      for _, item in ipairs(itemsIn(entry)) do set[item] = true end
+    end
+  end
+  return set
+end
+
+local function olderFoodOf(stat)
+  if not olderFood then
+    local food, drink = ham.getOlderFoodForRetail(), ham.getOlderDrinkForRetail()
+    olderFood = { hp = orderOlder(food, itemsOf(drink)), mp = orderOlder(drink, itemsOf(food)) }
+  end
+  return olderFood[stat]
+end
+
+-- The ids of the items in the bags, the reagent bag included: { [itemId] = true }. The bags don't
+-- change within a frame, so all the macros of an update share one look at them.
+local heldIds, heldAt
+local function idsInBags()
+  local now = GetTime()
+  if heldAt == now then return heldIds end
+  heldIds, heldAt = {}, now
+  for bag = 0, NUM_TOTAL_EQUIPPED_BAG_SLOTS do
+    for slot = 1, C_Container.GetContainerNumSlots(bag) do
+      local id = C_Container.GetContainerItemID(bag, slot)
+      if id then heldIds[id] = true end
+    end
+  end
+  return heldIds
+end
+
+-- Adds the older food (stat "hp") or drink ("mp") the bags hold below the current expansion's list.
+-- Only what they hold: the older lists are far longer than the current one, and asking the client
+-- about each of their items made a bag change several times slower.
+function ham.withOlderFood(list, stat)
+  local older, held = olderFoodOf(stat), {}
+  for id in pairs(idsInBags()) do
+    if older.byId[id] then table.insert(held, older.byId[id]) end
+  end
+  table.sort(held, function(a, b) return older.normalPlaces[a] < older.normalPlaces[b] end)
+  for _, item in ipairs(held) do table.insert(list, item) end
+  return list
+end
+
+-- The flavor's whole food list, best first, before any option; of Retail's older food only what the
+-- bags hold.
 function ham.allFood()
-  if ham.isRetail and ham.getFoodForRetail then return ham.getFoodForRetail() end
+  if ham.isRetail and ham.getFoodForRetail then return ham.withOlderFood(ham.getFoodForRetail(), "hp") end
   if ham.isClassic and ham.getFoodForClassic then return ham.getFoodForClassic() end
   if ham.isTBC and ham.getFoodForTBC then return ham.getFoodForTBC() end
   if ham.isWrath and ham.getFoodForWrath then return ham.getFoodForWrath() end
@@ -934,23 +1021,24 @@ local function amountOf(item, key)
   return item.restores[key]
 end
 
--- Conjured before the rest, comparable before not, the least first, then list order.
+-- By group (conjured, older, the rest; comparable before not), the lowest rank first, then list order.
 local function weaker(a, b)
   if a.group ~= b.group then return a.group < b.group end
-  if a.amount ~= b.amount then return a.amount < b.amount end
+  if a.rank ~= b.rank then return a.rank < b.rank end
   return a.index < b.index
 end
 
 -- Weakest food first (and drink, by mana): a copy of a food or drink list with its items that
 -- aren't buff food ranked by what they restore of stat ("hp" or "mp"), the least first. Conjured
--- items go first, their weakest first, then the rest that can be compared, then those that can't,
--- in list order. Ties keep the list order. A list is ranked by flat amounts, or by shares where it
--- has none (Retail); a share in a list of flat amounts, a level-scaled amount or none at all can't
--- be compared. Buff food keeps its place in the list: ham.orderBuffFood places it afterwards.
+-- items go first, their weakest first, then Retail's older food, the oldest expansion first, then
+-- the rest that can be compared, then those that can't, in list order. Ties keep the list order. A
+-- list is ranked by flat amounts, or by shares where it has none (Retail); a share in a list of flat
+-- amounts, a level-scaled amount or none at all can't be compared. Buff food keeps its place in the list: ham.orderBuffFood places it afterwards.
 function ham.weakestFirst(list, stat)
   local key = stat .. "Pct"
+  local olderPlaces = ham.isRetail and olderFoodOf(stat).weakestPlaces or {}
   for _, item in ipairs(list) do
-    if amountOf(item, stat) then
+    if not olderPlaces[item] and amountOf(item, stat) then
       key = stat
       break
     end
@@ -959,11 +1047,16 @@ function ham.weakestFirst(list, stat)
   local slots, ranked = {}, {}
   for i, item in ipairs(list) do
     if not item.hasTag("buffFood") then
-      local amount = amountOf(item, key)
-      local group = item.hasTag("conjured") and 0 or 2
-      if amount == nil then group = group + 1 end
+      -- groups: 0 and 1 conjured, 2 older food by its place, 3 and 4 the rest by amount; 1 and 4
+      -- can't be compared
+      local rank, group = olderPlaces[item], 2
+      if not rank then
+        rank = amountOf(item, key)
+        group = item.hasTag("conjured") and 0 or 3
+        if rank == nil then group = group + 1 end
+      end
       table.insert(slots, i)
-      table.insert(ranked, { item = item, group = group, amount = amount or 0, index = i })
+      table.insert(ranked, { item = item, group = group, rank = rank or 0, index = i })
     end
   end
   table.sort(ranked, weaker)

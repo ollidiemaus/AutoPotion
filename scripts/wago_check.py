@@ -12,6 +12,9 @@ build of each listed interface version (cached between runs) and reports:
   ORDER    an entry restores more than an entry listed above it in the same list section,
            or a lower crafting quality is listed above a higher one of the same item
            (Fleeting variants count as the same item)
+  ORDER    Retail's older food (GLOSSARY.md): an item is in another expansion's block than the client
+           files it under, a { } group holds items of different strength, or a group is listed
+           below a weaker one of its expansion
   ERROR    a cooldown talent (ham.cooldownTalents in Core/Spells/<Flavor>.lua) is not in
            that flavor's talent tree, or doesn't take off the seconds the addon says
   RESTORE  a food or drink item doesn't record in its tags (see Core/Item.lua) what it restores in
@@ -30,7 +33,8 @@ A list section is the run of entries below one comment block. Sections whose com
 says "order doesn't matter" are not order-checked. Amounts come from the item's spell
 data. Flat amounts and percentages are compared separately; amounts that scale with the
 player's level (all Retail potions and bandages, old food in Mists) can't be compared,
-so those entries are skipped. Cooldown talents are checked against the newest build
+so those entries are skipped; Retail's older food compares by its scaling coefficients, within
+one expansion. Cooldown talents are checked against the newest build
 of each flavor that has them. Entries a list adds with table.insert (zone-locked items, for
 instance) get every check but the order.
 
@@ -83,6 +87,12 @@ NOT_CONSUMABLE_CLASS_OK = {
     5514,  # Mana Agate, a mana gem filed under Armor/Miscellaneous in every client
     12662,  # Demonic Rune, filed under Trade Goods/Other on Forever
     20520,  # Dark Rune, filed under Trade Goods/Other on Forever
+    # Food and drink Retail files under Miscellaneous
+    17405,  # Green Garden Tea
+    *range(128779, 128792),  # the starting zones' rations, Northshire to Deathknell
+    155810,  # Tirasreli Gourmet Chocolate
+    161053,  # Salty Dog Crackers
+    172146,  # Glazed Bear Meat
 }
 ITEM_TABLES = ["ItemSparse", "Item", "ItemEffect", "ItemXItemEffect", "CraftingQuality"]
 SPELL_TABLES = ["SpellEffect", "SpellMisc", "SpellDuration"]
@@ -296,6 +306,33 @@ def read_sections(path, defs):
     return sections
 
 
+def read_older(path, defs):
+    """The blocks of a file's older list (getOlderFoodForRetail): [(expansion, [[(line, var)]])], a
+    block's groups strongest first. An item outside a { } group is a group of its own."""
+    blocks, group, inside = [], None, False
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        s = line.strip()
+        if m := FUNC_RE.search(s):
+            inside = "getOlder" in m.group(1)
+        if not inside:
+            continue
+        if m := re.fullmatch(r"expansion = (\d+),", s):
+            blocks.append((int(m.group(1)), []))
+            group = None  # the { before it opened the block
+        elif s == "{":
+            group = []
+        elif s == "},":
+            if group:
+                blocks[-1][1].append(group)
+            group = None
+        elif (m := ENTRY_RE.fullmatch(s)) and m.group(1) in defs:
+            if group is None:
+                blocks[-1][1].append([(n, m.group(1))])
+            else:
+                group.append((n, m.group(1)))
+    return blocks
+
+
 def read_lists(defs, files):
     """{flavor: {category: [sections]}}"""
     lists = defaultdict(dict)
@@ -448,6 +485,37 @@ class Client:
             self._spell_amounts(spell, total, 0)
         return total
 
+    def strength(self, item_id, cat):
+        """(kind, value) that compares what a Food or Drink item restores with others of its
+        expansion: a share, a flat amount or, when it follows the player's level, the scaling
+        coefficient over the whole eat. Only values of one kind compare. The War Within has
+        coefficients of two scales, below 1 and in the hundreds, so those are two kinds."""
+        amounts = self.amounts(item_id)
+        if not amounts["scaled"]:
+            return sort_value(cat, amounts)
+        total = sum(self._coefficient(s, cat, 0) for s in self.item_spells.get(item_id, []))
+        if total <= 0:  # Underspore Pod's mana is flat, its health isn't
+            flat = amounts["mp" if cat in MANA_CATEGORIES else "hp"]
+            return ("flat", round(flat, 1)) if flat > 1 else (None, 0)
+        return ("large coefficient" if total > 100 else "coefficient"), round(total, 2)
+
+    def _coefficient(self, spell, cat, depth):
+        effects = self.effects.get(spell, [])
+        per5 = defaultdict(float)
+        for e in effects:
+            if e["Effect"] == "6":
+                per5[e["EffectAura"]] += num(e.get("Coefficient"))
+        if cat in MANA_CATEGORIES:
+            # the mana regen aura leaves its coefficient to the dummy aura on many drinks
+            value = per5.get("85", 0) or ("85" in per5 and per5.get("226", 0))
+        else:
+            value = per5.get("84", 0)
+        total = value * self.duration.get(spell, 0) / 5000
+        for e in effects:
+            if e["Effect"] in ("64", "140") and depth < 2 and num(e["EffectTriggerSpell"]) > 0:
+                total += self._coefficient(int(num(e["EffectTriggerSpell"])), cat, depth + 1)
+        return total
+
     def buff_kinds(self, item_id):
         """The buff kinds of the buff that eating the item leaves: from the description where its
         spell has one in the Spell table (Retail), else from the aura types of the long auras
@@ -541,6 +609,10 @@ class Client:
                     key, amount = "mp", val * dur / 5000
                 elif aura == "226" and val > 0 and dummy_aura:  # PERIODIC_DUMMY with the amount
                     key, amount = "mp" if dummy_aura == "85" else "hp", val * dur / 5000
+                elif aura == "226" and base <= 1 and num(e.get("Coefficient")) > 0 and auras & {"84", "85"}:
+                    # the scaling coefficient on the dummy aura, none on the regen aura next to it
+                    # (most of Retail's older drinks)
+                    key = "mp" if "85" in auras else "hp"
             if key:
                 # a base of 0/1 with a scaling coefficient is a placeholder: the game computes the
                 # amount from the player's level instead (Retail potions, old food in Mists)
@@ -670,6 +742,35 @@ def check_order(flavor, cat, fname, sections, defs, client, dump, out):
                 if e["tier"] and later["tier"] > e["tier"] and later["name"] == e["name"]:
                     out.append(f"ORDER    [{flavor}] {path}:{e['line']} {e['var']} (quality {e['tier']}) is listed "
                                f"above {later['var']} (quality {later['tier']}) of the same item")
+
+
+def check_older(flavor, cat, fname, defs, client, out):
+    """Checks an older list's blocks against the client: the expansion, the groups, their order."""
+    path = f"Core/{cat}/{fname}.lua"
+    blocks = read_older(ROOT / path, defs)
+    for (newer, _), (older, _) in zip(blocks, blocks[1:]):
+        if newer <= older:
+            out.append(f"ORDER    [{flavor}] {path} lists expansion {older} below {newer}")
+    for expansion, groups in blocks:
+        weakest = {}  # kind -> (value, var) of the last group of that kind
+        for group in groups:
+            strengths = []
+            for line, var in group:
+                item_id = defs[var]["id"]
+                strengths.append(client.strength(item_id, cat))
+                # none (-3) counts as the oldest
+                filed = max(0, int(num((client.sparse.get(item_id) or {}).get("ExpansionID"))))
+                if filed != expansion:
+                    out.append(f"ORDER    [{flavor}] {path}:{line} {var} ({item_id}) is listed under expansion "
+                               f"{expansion} but the client files it under {filed}")
+                if strengths[-1] != strengths[0]:
+                    out.append(f"ORDER    [{flavor}] {path}:{line} {var} ({item_id}) restores {strengths[-1]} "
+                               f"but shares a group with {group[0][1]}, {strengths[0]}")
+            (line, var), (kind, value) = group[0], strengths[0]
+            if kind in weakest and value >= weakest[kind][0]:
+                out.append(f"ORDER    [{flavor}] {path}:{line} {var} ({defs[var]['id']}) restores {value:g} "
+                           f"({kind}) but is listed below {weakest[kind][1]}, {weakest[kind][0]:g}")
+            weakest[kind] = (value, var)
 
 
 def read_skip_list():
@@ -865,6 +966,8 @@ def main():
         if not args.no_order:
             for cat, sections in cats.items():
                 check_order(fl, cat, files[fl], sections, defs, cs[-1], args.dump, out)
+                if cat in RESTORE_CATEGORIES:
+                    check_older(fl, cat, files[fl], defs, cs[-1], out)
 
     for fl, ts in talents.items():
         if builds.get(fl):

@@ -28,6 +28,7 @@ read_globals = {
     "CreateMacro", "DeleteMacro", "EditMacro", "GetMacroInfo", "GetNumMacros", "MAX_ACCOUNT_MACROS",
     "MegaMacro", "MegaMacroGlobalData",
     -- Items, spells, units
+    "NUM_TOTAL_EQUIPPED_BAG_SLOTS",
     "GetInstanceInfo", "GetInventoryItemID", "GetInventoryItemTexture", "GetItemCooldown", "GetItemSpell",
     "GetSpellBaseCooldown", "GetSpellInfo", "GetSpellTexture", "GetTime", "IsSpellKnown", "UnitClass",
     "UnitFactionGroup", "LOCALIZED_CLASS_NAMES_MALE", "InCombatLockdown", "IsInInstance", "UnitLevel",
