@@ -14,13 +14,13 @@ function ham.bandageSettingsFrame:recalculateContentHeight()
 	self.content:SetHeight(contentTop - titleTop + PADDING + ham.PREVIEW_ROW_HEIGHT + PADDING)
 end
 
--- Update the Bandage Priority section with the bandage spell the macro casts first, if any, then
--- the bandage items in the bags, best first
+-- Update the Bandage Priority section with the bandage spell while the macro casts it, then the
+-- bandage items in the bags, best first
 function ham.bandageSettingsFrame:updateBandagePrio()
 	local row = self.priorityRow
 	if row == nil then return end
 	row:reset()
-	local spell = ham.getBandageSpell()
+	local spell = ham.pickBandageOrSpell()
 	if spell then row:add("spell", spell.getId()) end
 	row:addItemsInBags(ham.getBandages())
 	row:finish()

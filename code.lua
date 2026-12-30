@@ -386,34 +386,53 @@ local function checkMegaMacroAddon()
   end
 end
 
--- Rapid Regeneration's cooldown in seconds: the bandage spell's castsequence starts over after it
-local BANDAGE_SPELL_COOLDOWN = 180
+-- Returns a function that rebuilds the macros once a cooldown is over, `delay` seconds from now. It
+-- keeps one timer: a call for another time replaces it, one for the same time leaves it alone.
+local function newCooldownRefresh()
+  local timer = nil
+  local timerTarget = 0
+  return function(delay)
+    if not delay or delay <= 0 then return end
+    local target = GetTime() + delay + 0.1
+    if timer and math.abs(target - timerTarget) < 0.2 then return end
+    if timer and timer.Cancel then timer:Cancel() end
+    timerTarget = target
+    local handle
+    local function onExpire()
+      if timer ~= handle then return end
+      timer = nil
+      ham.refreshPreviews()
+      ham.requestMacroUpdate()
+    end
+    if C_Timer.NewTimer then
+      handle = C_Timer.NewTimer(delay + 0.1, onExpire)
+    else
+      handle = {}
+      C_Timer.After(delay + 0.1, onExpire)
+    end
+    timer = handle
+  end
+end
 
--- Build bandage macro string (highest available bandage first)
+local scheduleBandageSpellRefresh = newCooldownRefresh()
+
+-- Build bandage macro string: the bandage spell while it's ready, else the best bandage. Neither
+-- triggers the global cooldown, so two plain lines would fire both on one press; [nocombat] and
+-- [combat] exclude each other. In combat the macro can't change, so a castsequence goes from the
+-- spell to the bandage: three times, as Recently Bandaged lasts a third of the spell's cooldown.
 local function buildBandageMacroString()
-  local sequence = {}
-  local bandages = ham.getBandages()
-  for _, item in ipairs(bandages) do
-    if item.getCount() > 0 then
-      table.insert(sequence, "item:" .. tostring(item.getId()))
-      break
-    end
+  local spell, bandage, remaining = ham.pickBandageOrSpell()
+  scheduleBandageSpellRefresh(remaining)
+  local item = bandage and "item:" .. tostring(bandage.getId())
+  if spell and item then
+    local name = spell.getName()
+    return "#showtooltip\n/cast [nocombat] " .. name
+      .. "\n/castsequence [combat,@player] reset=combat/" .. ham.BANDAGE_SPELL_COOLDOWN .. " "
+      .. table.concat({ name, item, item, item }, ", ")
   end
-
-  -- Neither the spell nor the bandage triggers the global cooldown, so two lines would fire both
-  -- on one press: a castsequence takes the bandage while the spell is on its cooldown
-  local spell = ham.getBandageSpell()
-  if spell then
-    if #sequence == 0 then
-      return "#showtooltip\n/cast " .. spell.getName()
-    end
-    return "#showtooltip\n/castsequence [@player] reset=combat/" .. BANDAGE_SPELL_COOLDOWN .. " " .. spell.getName() .. ", " .. sequence[1]
-  end
-
-  if #sequence == 0 then
-    return "#showtooltip"
-  end
-  return "#showtooltip\n/use [@player] " .. sequence[1]
+  if spell then return "#showtooltip\n/cast " .. spell.getName() end
+  if item then return "#showtooltip\n/use [@player] " .. item end
+  return "#showtooltip"
 end
 
 -- The first item of a priority list (best first) that is in the bags, or nil.
@@ -455,42 +474,13 @@ local function buildFoodDrinkMacroString()
   return buildUseMacroString(firstInBags(ham.getFood(settings)), firstInBags(ham.getDrink(settings)))
 end
 
-local manaCooldownTimer = nil
-local manaCooldownTimerTarget = 0
-
-local function scheduleManaCooldownRefresh(delay)
-  if not delay or delay <= 0 then return end
-  local now = GetTime and GetTime() or 0
-  local target = now + delay + 0.1
-  if manaCooldownTimer and math.abs(target - manaCooldownTimerTarget) < 0.2 then
-    return
-  end
-  if manaCooldownTimer and manaCooldownTimer.Cancel then
-    manaCooldownTimer:Cancel()
-  end
-  manaCooldownTimerTarget = target
-  local handle
-  local function onExpire()
-    if manaCooldownTimer ~= handle then return end
-    manaCooldownTimer = nil
-    manaCooldownTimerTarget = 0
-    ham.refreshPreviews()
-    ham.requestMacroUpdate()
-  end
-  if C_Timer.NewTimer then
-    handle = C_Timer.NewTimer(delay + 0.1, onExpire)
-  else
-    handle = {}
-    C_Timer.After(delay + 0.1, onExpire)
-  end
-  manaCooldownTimer = handle
-end
+local scheduleManaCooldownRefresh = newCooldownRefresh()
 
 -- Build mana potion macro string: the ticked mana spells the character knows (best restore
 -- first), then the best mana gem, then the best mana potion, then (with "Include Demonic Runes")
 -- a demonic rune, the last resort as it costs health. None of them share a cooldown, so with two
--- or more a castsequence uses one per press and starts over with the first when combat starts or
--- ends. The first entry's cooldown (a spell's with its cooldown talents) is the reset timer. With
+-- or more a castsequence uses one per press and starts over with the first when combat ends. The
+-- first entry's cooldown (a spell's with its cooldown talents) is the reset timer. With
 -- a mana spell the line is cast on the player, so a friendly target never gets Innervate. When
 -- skipManaGemOnCooldown is enabled and the gem is on cooldown with the potion ready sooner,
 -- skip the gem until it comes back off cooldown.
@@ -828,9 +818,23 @@ local eventHandlers = {
   UNIT_AURA = function(_, _, updateInfo)
     ham.onPlayerAura(updateInfo)
   end,
-  -- encounters, M+ and PvP hide auras from addons; after one, they can be read again
+  -- encounters, M+ and PvP hide auras from addons, combat cooldowns too; after one, they can be
+  -- read again
   ADDON_RESTRICTION_STATE_CHANGED = function()
     ham.onRestrictionChanged()
+    ham.onCooldownRestrictionChanged()
+  end,
+  -- the bandage spell's cooldown, whatever button cast it
+  UNIT_SPELLCAST_CHANNEL_START = function(_, _, _, spellId)
+    ham.onChannelStart(spellId)
+  end,
+  UNIT_SPELLCAST_CHANNEL_STOP = function()
+    ham.onChannelStop()
+  end,
+  -- fires before the combat lockdown: the last moment to write what is pending
+  PLAYER_REGEN_DISABLED = function()
+    ham.onCombatStart()
+    flushMacroUpdate()
   end,
   -- run what was requested during combat
   PLAYER_REGEN_ENABLED = function()
@@ -873,6 +877,12 @@ if C_EventUtils.IsEventValid("ADDON_RESTRICTION_STATE_CHANGED") then
   updateFrame:RegisterEvent("ADDON_RESTRICTION_STATE_CHANGED")
 end
 updateFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+-- the bandage spell is Forever content
+if ham.rapidRegeneration then
+  updateFrame:RegisterUnitEvent("UNIT_SPELLCAST_CHANNEL_START", "player")
+  updateFrame:RegisterUnitEvent("UNIT_SPELLCAST_CHANNEL_STOP", "player")
+  updateFrame:RegisterEvent("PLAYER_REGEN_DISABLED")
+end
 -- only the player's own pet, not every group member's
 updateFrame:RegisterUnitEvent("UNIT_PET", "player")
 updateFrame:RegisterUnitEvent("UNIT_AURA", "player")

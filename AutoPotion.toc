@@ -51,6 +51,7 @@ Core/Potions/Cata.lua
 Core/Potions/Mists.lua
 Core/Potions/Forever.lua
 Core/Bandages.lua
+Core/BandageSpell.lua
 Core/Bandages/Retail.lua
 Core/Bandages/Classic.lua
 Core/Bandages/TBC.lua

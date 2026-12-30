@@ -97,6 +97,7 @@ end
 --   items            { [itemId] = { name =, icon =, spell = { name =, id = }, requiredLevel = } },
 --                    all optional; requiredLevel is the level C_Item.GetItemInfo reports (0)
 --   itemCooldowns    { [itemId] = { start =, duration =, enable = 1 } }, optional
+--   spellCooldowns   { [spellId] = { start =, duration = } }, optional; over once the time has passed
 --   equipped         { [inventorySlot] = itemId }
 --   emptyItemCache   true to start with no item in the item cache, as after clearing the Cache
 --                    folder: C_Item.GetItemInfo reports an item only once it has loaded
@@ -133,6 +134,11 @@ function Client.new(options)
     bags = copy(options.bags or {}),
     items = copy(options.items or {}),
     itemCooldowns = copy(options.itemCooldowns or {}),
+    spellCooldowns = copy(options.spellCooldowns or {}),
+    cooldownsHidden = options.cooldownsHidden or false, -- see Client:hideCooldowns
+    castsHidden = false,                                -- see Client:hideCasts
+    channeling = nil, -- the spell the player is channeling
+    secrets = setmetatable({}, { __mode = "k" }),
     equipped = copy(options.equipped or {}),
     -- { [itemId] = true } for the items loaded, nil when every item is
     itemCache = options.emptyItemCache and {} or nil,
@@ -316,6 +322,7 @@ function Client:reload()
     level = self.level, skills = self.skills,
     instanceType = self.instanceType, mapId = self.mapId, bags = self.bags, items = self.items,
     itemCooldowns = self.itemCooldowns, time = self.time,
+    spellCooldowns = self.spellCooldowns, cooldownsHidden = self.cooldownsHidden,
     equipped = self.equipped, spells = self.spells, knownSpells = knownSpells, petSpells = petSpells,
     auras = auras,
     savedVariables = saved, maxAccountMacros = self.maxAccountMacros, megaMacro = self.megaMacroNames,
@@ -444,6 +451,62 @@ function Client:setItemCooldown(itemId, duration, start, enable)
   self:fireEvent("BAG_UPDATE_COOLDOWN")
 end
 
+-- Spell casts and cooldowns --------------------------------------------------------------------
+
+-- A value the game keeps from addons: issecretvalue tells, and comparing it by size or computing
+-- with it is a Lua error, as in game.
+function Client:secret()
+  local value = {}
+  self.secrets[value] = true
+  return value
+end
+
+local function castArguments(client, spellId)
+  if client.castsHidden then return "player", client:secret(), client:secret() end
+  return "player", "Cast-3-" .. spellId, spellId
+end
+
+-- The player starts channeling this spell, from whatever button: its cooldown (the spell's
+-- baseCooldown) starts with the channel, which goes on until stopChannel.
+function Client:startChannel(spellId)
+  if self.channeling then error("the player is already channeling " .. self.channeling, 2) end
+  self.channeling = spellId
+  self.spellCooldowns[spellId] = {
+    start = math.max(self.time, 0.01), duration = (self.spells[spellId].baseCooldown or 0) / 1000,
+  }
+  self:fireEvent("UNIT_SPELLCAST_CHANNEL_START", castArguments(self, spellId))
+  self:fireEvent("UNIT_SPELLCAST_SUCCEEDED", castArguments(self, spellId))
+end
+
+-- The channel is over: it ran to its end, or moving, acting or damage cancelled it. The client
+-- fires the same event for both.
+function Client:stopChannel()
+  if not self.channeling then error("the player isn't channeling", 2) end
+  local spellId = self.channeling
+  self.channeling = nil
+  self:fireEvent("UNIT_SPELLCAST_CHANNEL_STOP", castArguments(self, spellId))
+end
+
+-- The game hides cooldowns from addons, C_Spell.GetSpellCooldown's times are secret values until
+-- showCooldowns. ADDON_RESTRICTION_STATE_CHANGED comes before the restriction becomes active and
+-- after it ends.
+local COMBAT = 0                            -- Enum.AddOnRestrictionType.Combat
+local INACTIVE, ACTIVATING = 0, 1           -- Enum.AddOnRestrictionState
+function Client:hideCooldowns()
+  self:fireEvent("ADDON_RESTRICTION_STATE_CHANGED", COMBAT, ACTIVATING)
+  self.cooldownsHidden = true
+end
+
+function Client:showCooldowns()
+  self.cooldownsHidden = false
+  self:fireEvent("ADDON_RESTRICTION_STATE_CHANGED", COMBAT, INACTIVE)
+end
+
+-- From now on the cast events carry secret values instead of the spell.
+function Client:hideCasts()
+  self.castsHidden = true
+end
+
 -- Auras ---------------------------------------------------------------------------------------
 
 -- The spell's name in the client's locale, as C_Spell.GetSpellName and the auras report it: its
@@ -494,7 +557,6 @@ end
 -- C_Secrets.ShouldAurasBeSecret reports true until showAuras. ADDON_RESTRICTION_STATE_CHANGED
 -- comes before the restriction becomes active and after it ends.
 local ENCOUNTER = 1                         -- Enum.AddOnRestrictionType.Encounter
-local INACTIVE, ACTIVATING = 0, 1           -- Enum.AddOnRestrictionState
 function Client:hideAuras()
   self:fireEvent("ADDON_RESTRICTION_STATE_CHANGED", ENCOUNTER, ACTIVATING)
   self.aurasHidden = true
