@@ -45,6 +45,8 @@ ham.defaults = {
     separateManaGemMacro = false,
     -- AutoManaPotion uses a demonic rune after the mana potion (costs health; not on Retail)
     includeDemonicRunes = false,
+    -- AutoManaPotion also uses the worn mana items the player wears (Classic Era, TBC, Forever)
+    useWornManaItems = false,
     soulburn = false,
     -- Forever: the AutoBandage macro casts Rapid Regeneration (Troll racial) before the bandage
     rapidRegenerationBandage = true,

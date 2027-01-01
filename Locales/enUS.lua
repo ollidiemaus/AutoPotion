@@ -103,6 +103,9 @@ L["Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. I
 -- Classic Era, TBC and Forever
 L["Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. It shares its cooldown with the mana gems, so it is left out while the macro uses a mana gem."] =
 "Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. It shares its cooldown with the mana gems, so it is left out while the macro uses a mana gem."
+L["Use worn mana items"] = "Use worn mana items"
+L["Also use the gear you wear that restores mana, like Robe of the Archmage or Warmth of Forgiveness. Every press uses each one that is ready, together with the mana gem or potion."] =
+"Also use the gear you wear that restores mana, like Robe of the Archmage or Warmth of Forgiveness. Every press uses each one that is ready, together with the mana gem or potion."
 L["Reset successful!"] = "Reset successful!"
 L["Reset to Default"] = "Reset to Default"
 L["Shows the bandage that will currently be used, based on what is in your bags."] =

@@ -100,6 +100,12 @@ local function installItems(client, env)
       client.apiCalls["C_Item.GetItemCount"] = client:apiCallCount("C_Item.GetItemCount") + 1
       return client.bags[tonumber(itemId)] or 0
     end,
+    IsEquippedItem = function(itemId)
+      for _, equipped in pairs(client.equipped) do
+        if equipped == tonumber(itemId) then return true end
+      end
+      return false
+    end,
     -- an item the cache lacks reports nothing; the request loads it by the next frame
     GetItemInfo = function(itemId)
       local id, data = item(itemId)

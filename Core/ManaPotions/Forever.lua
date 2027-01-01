@@ -62,3 +62,13 @@ function ham.getDemonicRunesForForever()
     ham.darkRune,    -- 900-1500
   }
 end
+
+-- Worn mana items, by mana restored, highest first. All worn ones are used at once; the order
+-- decides which are left out of a macro that gets too long.
+function ham.getWornManaItemsForForever()
+  return {
+    ham.robeOfTheArchmage,   -- 500
+    ham.warmthOfForgiveness, -- 500
+    ham.earthenSigil,        -- 400 over 10 sec
+  }
+end
