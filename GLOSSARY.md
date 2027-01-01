@@ -130,10 +130,19 @@ _Avoid_: Mana stone, gem (also means socket gems)
 
 **Demonic rune**:
 Demonic Rune or Dark Rune: an item that restores mana at a cost of health. Both share one
-cooldown, apart from the mana potions' and the mana gems' ones, so AutoManaPotion can use one
-after the mana potion, as the last resort. It is off unless the player turns it on, and not
-offered on Retail, where its flat amount is worthless.
+cooldown, apart from the mana potions' one, so AutoManaPotion can use one after the mana potion,
+as the last resort. On Classic Era, TBC and Forever the mana gems share that cooldown too, so
+there AutoManaPotion leaves the rune out while it uses a mana gem. It is off unless the player
+turns it on, and not offered on Retail, where its flat amount is worthless.
 _Avoid_: Rune (also means death knight runes), Dark Rune (only one of the two)
+
+**Worn mana item**:
+A piece of gear whose use effect restores the wearer's mana, at once or over some seconds, like
+Robe of the Archmage or Warmth of Forgiveness. One that costs health, is channeled, has a random
+or other main effect, or has a cooldown over 5 minutes is not one. It counts only while worn, and
+AutoManaPotion uses every one the player wears along with its normal press. It is off unless the
+player turns it on.
+_Avoid_: Mana trinket (the robe is none), equipped item, on-use item
 
 **Mana spell**:
 A player spell with a cooldown that brings the caster's own mana back within seconds of a press,
