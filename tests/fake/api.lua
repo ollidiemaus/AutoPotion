@@ -465,6 +465,8 @@ local function installSettings(client, env)
     end,
     RegisterAddOnCategory = function(category) category.addOn = true end,
     OpenToCategory = function(categoryId)
+      -- restricted for addons in combat; the player opens the panel through the game menu
+      if client:blockProtected("C_SettingsUtil.OpenSettingsPanel") then return end
       for _, category in ipairs(categories) do
         if category.ID == categoryId then display(category) end
       end

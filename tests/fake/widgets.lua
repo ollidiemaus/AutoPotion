@@ -344,6 +344,33 @@ end
 function Button:SetEnabled(enabled) self[0].disabled = not enabled end
 function Button:IsEnabled() return not self[0].disabled end
 
+-- The clicks the button reacts to ("AnyUp" unless it says otherwise).
+function Button:RegisterForClicks(...)
+  self[0].clicks = {}
+  for i = 1, select("#", ...) do self[0].clicks[(select(i, ...))] = true end
+end
+
+-- Attributes of a protected frame, locked in combat. Addons load before the lockdown starts, after
+-- a /reload in combat too.
+function Frame:SetAttribute(name, value)
+  local client = self[0].client
+  if self[0].protected and client.addonLoaded and client:blockProtected("SetAttribute") then return end
+  self[0].attributes = self[0].attributes or {}
+  self[0].attributes[name] = value
+end
+function Frame:GetAttribute(name) return self[0].attributes and self[0].attributes[name] end
+
+-- What a key bound to the button makes it do: the macro it runs on key down or key up, if any.
+-- SecureActionButton_OnClick acts on one of them, by the "cast on key down" setting; Wrath's and
+-- Cata's (the legacySecureButtons option) on every click the button is registered for.
+function Widgets.macroOnKey(button, down)
+  local state = button[0]
+  if not state.protected or not (state.clicks or { AnyUp = true })[down and "AnyDown" or "AnyUp"] then return nil end
+  local client = state.client
+  if not client.legacySecureButtons and down ~= client.castOnKeyDown then return nil end
+  if button:GetAttribute("type") == "macro" then return button:GetAttribute("macro") end
+end
+
 -- CheckButton --------------------------------------------------------------------------------
 
 function CheckButton:SetChecked(checked) self[0].checked = checked and true or false end
@@ -468,6 +495,7 @@ local templates = {
     scrollBar.ScrollDownButton = Widgets.CreateFrame(client, "Button", "$parentScrollDownButton", scrollBar)
     scrollFrame.ScrollBar = scrollBar
   end,
+  SecureActionButtonTemplate = function(button) button[0].protected = true end,
   InputBoxTemplate = function(editBox)
     editBox.Left = editBox:CreateTexture(nil, "BACKGROUND")
     editBox.Right = editBox:CreateTexture(nil, "BACKGROUND")
@@ -500,6 +528,9 @@ function Widgets.install(client, env)
   env.CreateFrame = function(...) return Widgets.CreateFrame(client, ...) end
   for _, name in ipairs(FONT_OBJECTS) do
     env[name] = setmetatable({ [0] = { class = Font, name = name } }, Font.meta)
+  end
+  if not client.legacySecureButtons then
+    env.SecureActionButton_ShouldUseOnKeyDown = function() return client.castOnKeyDown end
   end
   env.UIParent = Widgets.CreateFrame(client, "Frame", "UIParent")
   env.GameTooltip = Widgets.CreateFrame(client, "GameTooltip", "GameTooltip", env.UIParent)

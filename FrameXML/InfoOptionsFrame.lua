@@ -114,7 +114,13 @@ function ham.infoSettingsFrame:addSubcategory(panel)
 	end
 end
 
+-- Opening the game's settings is restricted for addons in combat (C_SettingsUtil.OpenSettingsPanel),
+-- so then the player is told instead.
 function ham.infoSettingsFrame:open()
+	if InCombatLockdown() then
+		print("|cffb48ef9AutoPotion:|r " .. L["The settings can't be opened in combat. Try again after the fight."])
+		return
+	end
 	if self.category then
 		Settings.OpenToCategory(self.category:GetID())
 	else

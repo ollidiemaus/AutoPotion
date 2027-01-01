@@ -127,3 +127,21 @@ test("retail: with MegaMacro, rebuilding with unchanged bags and settings writes
   assertEqual(macroWrites(client), expected)
   assertEqual(client:megaMacroText("AutoBandage"):match("item:%d+"), "item:1251")
 end)
+
+test("retail: a macro the player hasn't created in MegaMacro is reported once", function()
+  local client = Client.new({ megaMacro = { "AutoPotion" } })
+  client:login()
+  rebuild(client)
+  client:addToBags(1251, 5) -- Linen Bandage
+  client:nextFrame()
+  for _, name in ipairs({ "AutoFood", "AutoDrink", "AutoBandage", "AutoManaPotion" }) do
+    local count = 0
+    for _, line in ipairs(client.printed) do
+      if line:find("named " .. name .. ".", 1, true) then count = count + 1 end
+    end
+    assertEqual(count, 1, name)
+  end
+  assertEqual(#client.printed, 4)
+  assertEqual(client:megaMacroText("AutoPotion") ~= nil, true)
+  assertEqual(client.errors, {})
+end)

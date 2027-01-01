@@ -90,3 +90,21 @@ for _, flavor in ipairs(Client.FLAVOR_NAMES) do
       "Spell " .. DESPERATE_PRAYER .. ", item:" .. POTIONS[flavor].best)
   end)
 end
+
+-- A castsequence stops at an item that's gone, so the spell must be all that's left.
+for _, flavor in ipairs(Client.FLAVOR_NAMES) do
+  test(flavor .. ": with a healing spell known, using up the last item leaves only the spell in the macro", function()
+    local potion = flavor == "retail" and 244838 or 13446 -- Invigorating / Major Healing Potion
+    local client = Client.new({
+      flavor = flavor, class = "PRIEST", knownSpells = { 19236 }, bags = { [potion] = 1 },
+      spells = { [19236] = { name = "Desperate Prayer" } },
+    })
+    client:login()
+    assertEqual(client:macroText("AutoPotion"),
+      "#showtooltip \n/castsequence [@player] reset=combat Desperate Prayer, item:" .. potion)
+    client:addToBags(potion, -1)
+    client:nextFrame()
+    assertEqual(client:macroText("AutoPotion"),
+      "#showtooltip \n/castsequence [@player] reset=combat Desperate Prayer")
+  end)
+end
