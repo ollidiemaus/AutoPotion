@@ -478,7 +478,8 @@ local scheduleManaCooldownRefresh = newCooldownRefresh()
 
 -- Build mana potion macro string: the ticked mana spells the character knows (best restore
 -- first), then the best mana gem, then the best mana potion, then (with "Include Demonic Runes")
--- a demonic rune, the last resort as it costs health. None of them share a cooldown, so with two
+-- a demonic rune, the last resort as it costs health. None of them share a cooldown (the rune is
+-- left out where it shares the gem's), so with two
 -- or more a castsequence uses one per press and starts over with the first when combat ends. The
 -- first entry's cooldown (a spell's with its cooldown talents) is the reset timer. With
 -- a mana spell the line is cast on the player, so a friendly target never gets Innervate. When

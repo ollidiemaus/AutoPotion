@@ -130,6 +130,8 @@ local function characterFor(flavor, label, page)
     options.bags[13446], options.bags[118] = nil, nil -- Major, Minor Healing Potion
     options.bags[241650] = 5                          -- Major Discolored Healing Potion
   end
+  -- a mana gem shares the demonic runes' cooldown and keeps them out of the macro
+  if label == "Include Demonic Runes" then options.bags[8008] = nil end -- Mana Ruby
   -- the AutoFoodDrink page's boxes change the macro once the player asked for it
   if page and page[2] == "AutoFoodDrink" then
     options.savedVariables = { HAMDB = { foodDrinkMacro = true } }

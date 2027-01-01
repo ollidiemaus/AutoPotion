@@ -212,7 +212,10 @@ function ham.manaPotionSettingsFrame:InitializeOptions()
 		end)
 		demonicRuneButton:HookScript("OnEnter", function(_, btn, down)
 			GameTooltip:SetOwner(demonicRuneButton, "ANCHOR_TOPRIGHT")
-			GameTooltip:SetText(L["Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. It has a cooldown of its own, so the next press uses it."], nil, nil, nil, nil, true)
+			GameTooltip:SetText(ham.demonicRunesShareGemCooldown
+				and L["Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. It shares its cooldown with the mana gems, so it is left out while the macro uses a mana gem."]
+				or L["Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. It has a cooldown of its own, so the next press uses it."],
+				nil, nil, nil, nil, true)
 			GameTooltip:Show()
 		end)
 		demonicRuneButton:HookScript("OnLeave", function(_, btn, down)

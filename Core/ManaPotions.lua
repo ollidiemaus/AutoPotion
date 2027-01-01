@@ -137,11 +137,15 @@ function ham.getManaGem()
   return ham.getBestManaGem()
 end
 
--- Demonic runes: restore mana at a cost of health, on a cooldown of their own apart from the mana
--- potions' and the mana gems' ones. With "Include Demonic Runes" AutoManaPotion uses one after the
--- mana potion. Not offered on Retail, where the flat amount is worthless.
+-- Demonic runes: restore mana at a cost of health, on a cooldown apart from the mana potions' one.
+-- With "Include Demonic Runes" AutoManaPotion uses one after the mana potion. Not offered on
+-- Retail, where the flat amount is worthless.
 ham.demonicRune = ham.Item.new(12662, "Demonic Rune")
 ham.darkRune = ham.Item.new(20520, "Dark Rune")
+
+-- Classic Era, TBC and Forever put the mana gems on the demonic runes' cooldown (spell category
+-- 1153); from Wrath on the gems have their own (category 100).
+ham.demonicRunesShareGemCooldown = ham.isClassic or ham.isTBC or ham.isForever
 
 local function getDemonicRunes()
   if ham.isClassic and ham.getDemonicRunesForClassic then return ham.getDemonicRunesForClassic() end
@@ -155,8 +159,11 @@ end
 
 -- The demonic rune AutoManaPotion uses last: the first one in the bags, nil without one, with
 -- "Include Demonic Runes" off, or on Retail. One is enough, the macro never uses two in a row.
+-- Also nil while the macro uses a mana gem that shares the cooldown: after the gem the sequence
+-- would be stuck on the rune until the gem is ready again.
 function ham.getDemonicRune()
   if ham.isRetail or not ham.options.includeDemonicRunes then return nil end
+  if ham.demonicRunesShareGemCooldown and ham.getManaGem() then return nil end
   for _, demonicRune in ipairs(getDemonicRunes()) do
     if demonicRune.getCount() > 0 then return demonicRune end
   end
