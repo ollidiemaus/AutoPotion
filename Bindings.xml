@@ -1,23 +1,10 @@
 <Bindings>
-  <Binding name="AutoPotion Macro" category="Auto Potion">
-    -- AutoPotion
-  </Binding>
-  <Binding name="AutoBandage Macro" category="Auto Potion">
-    -- AutoBandage
-  </Binding>
-  <Binding name="AutoFood Macro" category="Auto Potion">
-    -- AutoFood
-  </Binding>
-  <Binding name="AutoDrink Macro" category="Auto Potion">
-    -- AutoDrink
-  </Binding>
-  <Binding name="AutoFoodDrink Macro" category="Auto Potion">
-    -- AutoFoodDrink
-  </Binding>
-  <Binding name="AutoManaPotion Macro" category="Auto Potion">
-    -- AutoManaPotion
-  </Binding>
-  <Binding name="AutoManaGem Macro" category="Auto Potion">
-    -- AutoManaGem
-  </Binding>
+  <!-- Each key clicks a secure button that runs the macro, see Bindings.lua -->
+  <Binding name="CLICK AutoPotionKeyAutoPotion:LeftButton" category="Auto Potion"/>
+  <Binding name="CLICK AutoPotionKeyAutoBandage:LeftButton" category="Auto Potion"/>
+  <Binding name="CLICK AutoPotionKeyAutoFood:LeftButton" category="Auto Potion"/>
+  <Binding name="CLICK AutoPotionKeyAutoDrink:LeftButton" category="Auto Potion"/>
+  <Binding name="CLICK AutoPotionKeyAutoFoodDrink:LeftButton" category="Auto Potion"/>
+  <Binding name="CLICK AutoPotionKeyAutoManaPotion:LeftButton" category="Auto Potion"/>
+  <Binding name="CLICK AutoPotionKeyAutoManaGem:LeftButton" category="Auto Potion"/>
 </Bindings>

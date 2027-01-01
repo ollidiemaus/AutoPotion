@@ -310,3 +310,63 @@ for flavor, gem in pairs({ retail = MANA_GEM, classic = MANA_RUBY, forever = MAN
     assert(tooltip:find("goes back to the mana gem when combat ends, and when", 1, true), tooltip)
   end)
 end
+
+-- BAG_UPDATE_COOLDOWN fires many times in a fight.
+for _, flavor in ipairs({ "classic", "forever", "retail" }) do
+  local items = FLAVOR_ITEMS[flavor]
+  local function skippingGem()
+    local client = mage(flavor, { [items.gem] = 1, [items.potion] = 5 })
+    client:openSettings("AutoPotion", "AutoManaPotion")
+    client:clickCheckbox(SKIP_CD_LABEL)
+    client:nextFrame()
+    return client
+  end
+
+  local function itemCounts(client, events)
+    local before = client:apiCallCount("C_Item.GetItemCount")
+    for _ = 1, events do client:fireEvent("BAG_UPDATE_COOLDOWN") end
+    client:nextFrame()
+    return client:apiCallCount("C_Item.GetItemCount") - before
+  end
+
+  test(flavor .. ": in combat a burst of cooldown events with no page open only looks for the gem", function()
+    local client = skippingGem()
+    client:closeSettings()
+    client:nextFrame()
+    client:enterCombat()
+    local counts = itemCounts(client, 10)
+    assertEqual(counts <= 10, true, "item counts: " .. counts)
+  end)
+
+  test(flavor .. ": a burst of cooldown events costs as much as one", function()
+    local client = skippingGem()
+    assertEqual(itemCounts(client, 10), itemCounts(client, 1), "out of combat")
+    client:enterCombat()
+    assertEqual(itemCounts(client, 10), itemCounts(client, 1), "in combat")
+  end)
+
+  test(flavor .. ": a gem used in combat leaves the open preview at once and the macro after combat", function()
+    local client = skippingGem()
+    client:enterCombat()
+    client:setItemCooldown(items.gem, 600)
+    client:nextFrame()
+    assertEqual(previewOf(client), { Api.itemIcon(items.potion) })
+    assertEqual(client:macroText("AutoManaPotion"), sequence(items.reset, items.gem, items.potion))
+    client:leaveCombat()
+    assertEqual(client:macroText("AutoManaPotion"), uses(items.potion))
+    assertEqual(client.blockedActions, {})
+    assertEqual(client.errors, {})
+  end)
+
+  -- only Forever's client has the addon write pending updates as combat starts
+  if flavor == "forever" then
+    test(flavor .. ": a gem used in the frame combat starts is out of the macro in that combat", function()
+      local client = skippingGem()
+      client:setItemCooldown(items.gem, 600)
+      client:enterCombat()
+      client:nextFrame()
+      assertEqual(client:macroText("AutoManaPotion"), uses(items.potion))
+      assertEqual(client.blockedActions, {})
+    end)
+  end
+end

@@ -111,6 +111,9 @@ end
 --   maxAccountMacros the client's limit of general macros, 120 by default
 --   megaMacro        { name, ... } global macros in a stub MegaMacro addon, installed and loaded
 --                    (Retail only, as the addon checks it only there)
+--   castOnKeyDown    the "cast on key down" setting, true by default
+--   legacySecureButtons  true for secure buttons as in Wrath's and Cata's clients, see
+--                    Widgets.macroOnKey
 function Client.new(options)
   options = options or {}
   local flavorName = options.flavor or "retail"
@@ -154,6 +157,8 @@ function Client.new(options)
     macros = { account = {}, character = {} },
     maxAccountMacros = options.maxAccountMacros or 120,
     megaMacroNames = options.megaMacro,
+    castOnKeyDown = options.castOnKeyDown ~= false,
+    legacySecureButtons = options.legacySecureButtons or false,
     -- records
     errors = {},
     printed = {},
@@ -626,6 +631,39 @@ function Client:deleteMacro(name)
     end
   end
   error("no macro " .. tostring(name), 2)
+end
+
+-- Key bindings --------------------------------------------------------------------------------
+
+-- The addon's key bindings as the game's key binding list shows them, { [label] = command }, from
+-- Bindings.xml, which the client loads on its own.
+function Client:keyBindings()
+  local file = assert(io.open("Bindings.xml", "rb"))
+  local xml = file:read("*a")
+  file:close()
+  local bindings = {}
+  for command in xml:gmatch('<Binding%s+name="([^"]+)"') do
+    bindings[self.env["BINDING_NAME_" .. command] or command] = command
+  end
+  return bindings
+end
+
+-- The player presses and releases the key bound to the binding with this label. Returns the texts of
+-- the macros it ran. Only a binding that clicks a secure button can run one.
+function Client:pressKeyFor(label)
+  local command = self:keyBindings()[label]
+  if not command then error("no key binding " .. label, 2) end
+  local ran = {}
+  local buttonName = command:match("^CLICK (.+):LeftButton$")
+  local button = buttonName and self.env[buttonName]
+  if button then
+    for _, down in ipairs({ true, false }) do
+      local macro = Widgets.macroOnKey(button, down)
+      local text = macro and self:macroText(macro)
+      if text then table.insert(ran, text) end
+    end
+  end
+  return ran
 end
 
 -- Combat: PLAYER_REGEN_DISABLED fires before the lockdown starts, PLAYER_REGEN_ENABLED after

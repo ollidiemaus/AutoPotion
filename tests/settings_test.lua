@@ -274,3 +274,21 @@ for _, flavor in ipairs(Client.FLAVOR_NAMES) do
     assertEqual(#newer.errors, 0, table.concat(newer.errors, "\n\n"))
   end)
 end
+
+for _, flavor in ipairs(Client.FLAVOR_NAMES) do
+  test(flavor .. ": /ap opens the settings, in combat it says why it can't", function()
+    local client = Client.new({ flavor = flavor })
+    client:login()
+    client:enterCombat()
+    client:typeCommand("/ap")
+    assertEqual(client.env.SettingsPanel:IsShown(), false)
+    assertEqual(client.blockedActions, {})
+    assertEqual(#client.printed, 1)
+    assertEqual(client.printed[1]:find("in combat", 1, true) ~= nil, true, client.printed[1])
+
+    client:leaveCombat()
+    client:typeCommand("/ap")
+    assertEqual(client.env.SettingsPanel:IsShown(), true)
+    assertEqual(#client.printed, 1)
+  end)
+end

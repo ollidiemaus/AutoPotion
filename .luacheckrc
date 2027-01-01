@@ -21,7 +21,7 @@ read_globals = {
     "AuraUtil", "C_AddOns", "C_Container", "C_EventUtils", "C_Item", "C_Map", "C_PvP", "C_Secrets", "C_Spell",
     "C_SkillInfo", "C_SpellBook", "C_Timer", "C_UnitAuras", "Constants", "Enum", "Settings",
     -- Frames and UI
-    "CreateFrame", "GameTooltip", "GameFontHighlightSmall", "InterfaceOptionsFramePanelContainer",
+    "CreateFrame", "SecureActionButton_ShouldUseOnKeyDown", "GameTooltip", "GameFontHighlightSmall", "InterfaceOptionsFramePanelContainer",
     "InterfaceOptionsFrame_OpenToCategory", "InterfaceOptions_AddCategory", "CopyTable",
     "FONT_COLOR_CODE_CLOSE", "GRAY_FONT_COLOR", "GREEN_FONT_COLOR_CODE", "HIGHLIGHT_FONT_COLOR",
     -- Macros

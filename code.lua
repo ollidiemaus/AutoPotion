@@ -263,6 +263,8 @@ local function buildSpellMacroString()
 end
 
 local function buildItemMacroString()
+  itemsMacroString = ''
+
   if next(ham.itemIdList) ~= nil then
     for i, name in ipairs(ham.itemIdList) do
       local entry
@@ -282,8 +284,12 @@ local function buildItemMacroString()
   end
 end
 
+local writtenText = {}     -- [macro name] = the text last written to it this session
+local reportedFull = {}    -- [macro name] = true once the player was told it didn't fit
+local reportedMissing = {} -- [macro name] = true once the player was told MegaMacro lacks it
+
 -- Hands the text to the MegaMacro macro with this display name. Returns false when the player
--- hasn't created it.
+-- hasn't created it, and tells them once per session for each macro.
 local function updateMegaMacro(name, text)
   for _, macro in pairs(MegaMacroGlobalData.Macros) do
     if macro.DisplayName == name then
@@ -292,13 +298,13 @@ local function updateMegaMacro(name, text)
       return true
     end
   end
-  print("|cffff0000AutoPotion Error:|r Missing global '" ..
-    tostring(name) .. "' macro in MegaMacro. Please create it then reload your game.")
+  if not reportedMissing[name] then
+    reportedMissing[name] = true
+    print("|cffb48ef9AutoPotion:|r " ..
+      format(L["MegaMacro has no global macro named %s. Create it there, then reload your game."], name))
+  end
   return false
 end
-
-local writtenText = {}   -- [macro name] = the text last written to it this session
-local reportedFull = {}  -- [macro name] = true once the player was told it didn't fit
 
 -- Retail and Forever list the limit in Constants.MacroConsts, the older clients in a global.
 local function maxGeneralMacros()
@@ -723,11 +729,25 @@ local function isShown(page)
   return page.panel ~= nil and page.panel:IsVisible()
 end
 
--- Works out the current priorities from the bags and shows them on the settings pages that are
--- open. It makes no protected calls, so it also runs in combat.
-function ham.refreshPreviews()
+-- A page the player never opened has no parent yet, and the game counts it as visible.
+local function isOpen(page)
+  return isShown(page) and page.panel:GetParent() ~= nil
+end
+
+local function isAnyPageOpen()
+  return isOpen(ham.settingsFrame) or isOpen(ham.bandageSettingsFrame) or isOpen(ham.foodSettingsFrame)
+    or isOpen(ham.drinkSettingsFrame) or isOpen(ham.foodDrinkSettingsFrame)
+    or isOpen(ham.manaPotionSettingsFrame)
+end
+
+-- Works out the current priorities from the bags.
+local function updatePriorities()
   ham.checkTinker()
   ham.updateHeals()
+end
+
+-- Shows the current priorities on the settings pages that are open.
+local function drawPreviews()
   if isShown(ham.settingsFrame) then ham.settingsFrame:updatePrio() end
   if isShown(ham.bandageSettingsFrame) then ham.bandageSettingsFrame:updateBandagePrio() end
   if isShown(ham.foodSettingsFrame) then ham.foodSettingsFrame:updateFoodPrio() end
@@ -736,8 +756,17 @@ function ham.refreshPreviews()
   if isShown(ham.manaPotionSettingsFrame) then ham.manaPotionSettingsFrame:updateManaPotionPrio() end
 end
 
+-- Works out the current priorities and shows them on the settings pages that are open; does
+-- nothing while none is. It makes no protected calls, so it also runs in combat.
+function ham.refreshPreviews()
+  if not isAnyPageOpen() then return end
+  updatePriorities()
+  drawPreviews()
+end
+
 local function rebuildMacros()
-  ham.refreshPreviews()
+  updatePriorities()
+  drawPreviews()
   ham.updateMacro()
   ham.updateBandageMacro()
   ham.updateFoodMacro()
@@ -749,9 +778,20 @@ end
 
 local updatePending = false -- an update was requested and hasn't run yet
 local flushArmed = false    -- a next-frame flush is waiting
+local cooldownsChanged = false -- BAG_UPDATE_COOLDOWN fired since the last flush
+
+-- Item cooldowns changed: with a mana gem in the bags the macros follow, in combat only the
+-- previews.
+local function followCooldowns()
+  cooldownsChanged = false
+  if not ham.getManaGem() then return end
+  updatePending = true
+  if InCombatLockdown() then ham.refreshPreviews() end
+end
 
 -- Runs a pending update unless combat lockdown blocks it; PLAYER_REGEN_ENABLED runs it then.
 local function flushMacroUpdate()
+  if cooldownsChanged then followCooldowns() end
   if not updatePending or InCombatLockdown() then return end
   -- dont attempt to create macro until MegaMacro addon is checked; the check requests an update
   if not megaMacro.checked then
@@ -768,13 +808,18 @@ local function onNextFrame()
   flushMacroUpdate()
 end
 
+local function armFlush()
+  if flushArmed then return end
+  flushArmed = true
+  C_Timer.After(0, onNextFrame)
+end
+
 -- The one way to get the macros rebuilt. Requests made in the same frame lead to one rebuild on
 -- the next frame; a request made in combat waits until combat ends.
 function ham.requestMacroUpdate()
   updatePending = true
-  if flushArmed or InCombatLockdown() then return end
-  flushArmed = true
-  C_Timer.After(0, onNextFrame)
+  if InCombatLockdown() then return end
+  armFlush()
 end
 
 -- `message` is a constant, so it costs nothing while debug mode is off
@@ -794,12 +839,12 @@ local eventHandlers = {
   end,
   -- fires once a burst of BAG_UPDATEs has settled
   BAG_UPDATE_DELAYED = requestOn("event: BAG_UPDATE_DELAYED"),
+  -- fires in bursts, in combat too: looked at once on the next frame
   BAG_UPDATE_COOLDOWN = function()
-    if not (ham.isWatchingManaCooldowns and ham.isWatchingManaCooldowns()) then return end
-    if not (ham.getManaGem and ham.getManaGem()) then return end
+    if not ham.isWatchingManaCooldowns() then return end
     log("event: BAG_UPDATE_COOLDOWN")
-    ham.refreshPreviews()
-    ham.requestMacroUpdate()
+    cooldownsChanged = true
+    armFlush()
   end,
   UNIT_PET = requestOn("event: UNIT_PET"),
   -- also on zoning: the instanced-PvP rules depend on the zone

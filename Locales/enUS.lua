@@ -161,6 +161,12 @@ L["AutoFoodDrink"] = "AutoFoodDrink" -- DO NOT TRANSLATE
 L["AutoManaPotion"] = "AutoManaPotion" -- DO NOT TRANSLATE
 L["AutoManaGem"] = "AutoManaGem" -- DO NOT TRANSLATE
 
+-- InfoOptionsFrame.lua, /ap in combat
+L["The settings can't be opened in combat. Try again after the fight."] =
+"The settings can't be opened in combat. Try again after the fight."
+
 -- code.lua
+L["MegaMacro has no global macro named %s. Create it there, then reload your game."] =
+"MegaMacro has no global macro named %s. Create it there, then reload your game."
 L["Couldn't create the %s macro: your general macros are full. Delete one of them and it will be created."] =
 "Couldn't create the %s macro: your general macros are full. Delete one of them and it will be created."
