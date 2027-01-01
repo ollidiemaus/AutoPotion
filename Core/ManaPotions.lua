@@ -137,11 +137,15 @@ function ham.getManaGem()
   return ham.getBestManaGem()
 end
 
--- Demonic runes: restore mana at a cost of health, on a cooldown of their own apart from the mana
--- potions' and the mana gems' ones. With "Include Demonic Runes" AutoManaPotion uses one after the
--- mana potion. Not offered on Retail, where the flat amount is worthless.
+-- Demonic runes: restore mana at a cost of health, on a cooldown apart from the mana potions' one.
+-- With "Include Demonic Runes" AutoManaPotion uses one after the mana potion. Not offered on
+-- Retail, where the flat amount is worthless.
 ham.demonicRune = ham.Item.new(12662, "Demonic Rune")
 ham.darkRune = ham.Item.new(20520, "Dark Rune")
+
+-- Classic Era, TBC and Forever put the mana gems on the demonic runes' cooldown (spell category
+-- 1153); from Wrath on the gems have their own (category 100).
+ham.demonicRunesShareGemCooldown = ham.isClassic or ham.isTBC or ham.isForever
 
 local function getDemonicRunes()
   if ham.isClassic and ham.getDemonicRunesForClassic then return ham.getDemonicRunesForClassic() end
@@ -155,12 +159,69 @@ end
 
 -- The demonic rune AutoManaPotion uses last: the first one in the bags, nil without one, with
 -- "Include Demonic Runes" off, or on Retail. One is enough, the macro never uses two in a row.
+-- Also nil while the macro uses a mana gem that shares the cooldown: after the gem the sequence
+-- would be stuck on the rune until the gem is ready again.
 function ham.getDemonicRune()
   if ham.isRetail or not ham.options.includeDemonicRunes then return nil end
+  if ham.demonicRunesShareGemCooldown and ham.getManaGem() then return nil end
   for _, demonicRune in ipairs(getDemonicRunes()) do
     if demonicRune.getCount() > 0 then return demonicRune end
   end
   return nil
+end
+
+-- Worn mana items (GLOSSARY.md): gear whose use effect restores the wearer's mana. With "Use worn
+-- mana items" AutoManaPotion uses each one the player wears on a line of its own. Deliberately NOT
+-- included:
+--  * cooldowns over 5 minutes, which a routine press would waste (Second Wind outside Season of
+--    Discovery, Celestial Orb, Arcane Orb, Ley Orb, Energy Cloak, Veildust Medicine Bag, Mark of
+--    the Dragon Lord)
+--  * a cost of health (Circle of Flame, Miniaturized Combustion Chamber)
+--  * channels, which the next cast or step ends (Glimmering Naaru Sliver)
+--  * a random or other main effect (Fire Ruby, Minor/Major Recombobulator, Satchel of Potions,
+--    Enamored Water Spirit, Season of Discovery's Mar'li's Eye), or only cheaper spells
+ham.robeOfTheArchmage = ham.Item.new(14152, "Robe of the Archmage")
+ham.warmthOfForgiveness = ham.Item.new(23027, "Warmth of Forgiveness")
+ham.warmthOfForgivenessSoD = ham.Item.new(236320, "Warmth of Forgiveness") -- Season of Discovery
+ham.marlisEye = ham.Item.new(19930, "Mar'li's Eye")
+ham.secondWindSoD = ham.Item.new(227967, "Second Wind") -- Season of Discovery, 2 min cooldown
+ham.earthenSigil = ham.Item.new(20525, "Earthen Sigil")
+ham.figurineJadeOwl = ham.Item.new(21748, "Figurine - Jade Owl")
+ham.figurineEmeraldOwl = ham.Item.new(21777, "Figurine - Emerald Owl")
+ham.figurineTalasiteOwl = ham.Item.new(24127, "Figurine - Talasite Owl")
+ham.figurineSeasprayAlbatross = ham.Item.new(35703, "Figurine - Seaspray Albatross")
+
+local function getWornManaItemList()
+  if ham.isClassic and ham.getWornManaItemsForClassic then return ham.getWornManaItemsForClassic() end
+  if ham.isTBC and ham.getWornManaItemsForTBC then return ham.getWornManaItemsForTBC() end
+  if ham.isForever and ham.getWornManaItemsForForever then return ham.getWornManaItemsForForever() end
+  return {}
+end
+
+-- Whether this character gets the "Use worn mana items" box: a class with mana, on Classic Era,
+-- TBC or Forever. On the later flavors what these items restore is worth little.
+function ham.offersWornManaItems()
+  local class = ham.myPlayer.englishClass
+  return (ham.isClassic or ham.isTBC or ham.isForever) and class ~= "WARRIOR" and class ~= "ROGUE"
+end
+
+-- The slots the items above go in: chest and both trinkets
+local WORN_MANA_ITEM_SLOTS = { [5] = true, [13] = true, [14] = true }
+
+-- Whether a change of gear in this slot can change what AutoManaPotion uses.
+function ham.isWornManaItemSlot(slot)
+  return ham.options.useWornManaItems and WORN_MANA_ITEM_SLOTS[slot] == true and ham.offersWornManaItems()
+end
+
+-- The worn mana items the player wears, empty with "Use worn mana items" off. One in the bags
+-- doesn't count: /use would put it on.
+function ham.getWornManaItems()
+  local worn = {}
+  if not ham.options.useWornManaItems or not ham.offersWornManaItems() then return worn end
+  for _, item in ipairs(getWornManaItemList()) do
+    if C_Item.IsEquippedItem(item.getId()) then table.insert(worn, item) end
+  end
+  return worn
 end
 
 local function getRawManaPotions()

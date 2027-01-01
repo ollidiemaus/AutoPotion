@@ -39,7 +39,8 @@ end
 -- buff food last, a mana potion that only counts as a Rejuvenation potion, a weaker potion, food
 -- and drink of each kind for the "Weakest ... First" boxes, a mana gem, a demonic rune, and a spell with a
 -- cooldown for "go back to your first heal once its cooldown is over". The Retail one is a Warlock, the only class with the
--- Soulburn box, and wears the Heartseeking Health Injector tinker.
+-- Soulburn box, and wears the Heartseeking Health Injector tinker. The Warrior of the others has no
+-- mana and so no "Use worn mana items" box; worn_mana_item_test.lua covers that one.
 local CLASSIC_ERA_CHARACTER = {
   class = "WARRIOR",
   bags = {
@@ -130,6 +131,8 @@ local function characterFor(flavor, label, page)
     options.bags[13446], options.bags[118] = nil, nil -- Major, Minor Healing Potion
     options.bags[241650] = 5                          -- Major Discolored Healing Potion
   end
+  -- a mana gem shares the demonic runes' cooldown and keeps them out of the macro
+  if label == "Include Demonic Runes" then options.bags[8008] = nil end -- Mana Ruby
   -- the AutoFoodDrink page's boxes change the macro once the player asked for it
   if page and page[2] == "AutoFoodDrink" then
     options.savedVariables = { HAMDB = { foodDrinkMacro = true } }

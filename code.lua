@@ -476,14 +476,41 @@ end
 
 local scheduleManaCooldownRefresh = newCooldownRefresh()
 
+-- The mana macro around its `body` (the line for the spells, gem, potion and rune, "" without
+-- any), with a /use line for each worn mana item. They are off the global cooldown, so they fire
+-- on the same press and, unlike in the castsequence, never hold it up while on cooldown. They go
+-- below the body, as #showtooltip shows the macro's first line. With mana spells (`firstSpell` is
+-- the first one's name) they go above it, where they can't cut a channel like Evocation short, and
+-- the macro shows that spell. Lines that don't fit in a macro's 255 characters are left out.
+local function withWornManaItems(body, firstSpell)
+  local header = "#showtooltip"
+  local lines = {}
+  local length = #header + (firstSpell and #firstSpell + 1 or 0) + 1 + #body
+  for _, item in ipairs(ham.getWornManaItems()) do
+    local line = "/use item:" .. tostring(item.getId())
+    length = length + 1 + #line
+    if length > 255 then break end
+    table.insert(lines, line)
+  end
+  if firstSpell and #lines > 0 then
+    header = header .. " " .. firstSpell
+    table.insert(lines, body)
+  elseif body ~= "" then
+    table.insert(lines, 1, body)
+  end
+  table.insert(lines, 1, header)
+  return table.concat(lines, "\n")
+end
+
 -- Build mana potion macro string: the ticked mana spells the character knows (best restore
 -- first), then the best mana gem, then the best mana potion, then (with "Include Demonic Runes")
--- a demonic rune, the last resort as it costs health. None of them share a cooldown, so with two
+-- a demonic rune, the last resort as it costs health. None of them share a cooldown (the rune is
+-- left out where it shares the gem's), so with two
 -- or more a castsequence uses one per press and starts over with the first when combat ends. The
 -- first entry's cooldown (a spell's with its cooldown talents) is the reset timer. With
 -- a mana spell the line is cast on the player, so a friendly target never gets Innervate. When
 -- skipManaGemOnCooldown is enabled and the gem is on cooldown with the potion ready sooner,
--- skip the gem until it comes back off cooldown.
+-- skip the gem until it comes back off cooldown. Worn mana items get lines of their own.
 local function buildManaPotionMacroString()
   local spells = ham.myPlayer.getManaSpells()
   local items = {}
@@ -508,10 +535,11 @@ local function buildManaPotionMacroString()
   for _, spell in ipairs(spells) do table.insert(sequence, spell.getName()) end
   for _, item in ipairs(items) do table.insert(sequence, "item:" .. tostring(item.getId())) end
   if #sequence == 0 then
-    return "#showtooltip"
+    return withWornManaItems("")
   end
   local command, target, firstCooldown
-  if #spells > 0 then
+  local firstSpell = spells[1] and spells[1].getName()
+  if firstSpell then
     command, target = "/cast ", "[@player] "
     firstCooldown = talentedCooldown(spells[1].getId())
   else
@@ -519,10 +547,10 @@ local function buildManaPotionMacroString()
     firstCooldown = itemCooldown(items[1].getId())
   end
   if #sequence == 1 then
-    return "#showtooltip\n" .. command .. target .. sequence[1]
+    return withWornManaItems(command .. target .. sequence[1], firstSpell)
   end
-  return "#showtooltip\n/castsequence " .. target .. "reset=" .. resetArgument(firstCooldown) .. " "
-    .. table.concat(sequence, ", ")
+  return withWornManaItems("/castsequence " .. target .. "reset=" .. resetArgument(firstCooldown) .. " "
+    .. table.concat(sequence, ", "), firstSpell)
 end
 
 local function buildManaGemMacroString()
@@ -778,9 +806,10 @@ local eventHandlers = {
   PLAYER_ENTERING_WORLD = requestOn("event: PLAYER_ENTERING_WORLD"),
   -- crossing into another zone has no loading screen; Forever has zone-locked potions
   ZONE_CHANGED_NEW_AREA = requestOn("event: ZONE_CHANGED_NEW_AREA"),
-  -- only a tinker slot can change what the macros use; a gear set fires this once per slot
+  -- only a tinker slot (Retail) or a worn mana item's slot can change what the macros use; a gear
+  -- set fires this once per slot
   PLAYER_EQUIPMENT_CHANGED = function(_, slot)
-    if isTinkerSlot(slot) then
+    if (ham.isRetail and isTinkerSlot(slot)) or ham.isWornManaItemSlot(slot) then
       log("event: PLAYER_EQUIPMENT_CHANGED")
       ham.requestMacroUpdate()
     end
@@ -858,8 +887,8 @@ end
 if not ham.isRetail then
   updateFrame:RegisterEvent("SKILL_LINES_CHANGED")
 end
--- tinkers are Retail content
-if ham.isRetail then
+-- tinkers are Retail content, worn mana items Classic Era, TBC and Forever
+if ham.isRetail or ham.offersWornManaItems() then
   updateFrame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 end
 if ham.isForever then

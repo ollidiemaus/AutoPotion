@@ -1,6 +1,7 @@
 -- Demonic runes in the AutoManaPotion macro: off by default; with the "Include Demonic Runes"
--- box on the mana potion page ticked, one demonic rune goes last, after the mana gem and the mana
--- potion. Not offered on Retail.
+-- box on the mana potion page ticked, one demonic rune goes last, after the mana potion. While the
+-- macro uses a mana gem there is none: on Classic Era and Forever both share a cooldown. Not
+-- offered on Retail.
 local Client = require("fake.client")
 local Api = require("fake.api")
 
@@ -69,17 +70,27 @@ for _, flavor in ipairs({ "classic", "forever" }) do
     assertEqual(previewOf(client), { Api.itemIcon(MAJOR_MANA_POTION) })
   end)
 
-  test(flavor .. ": mana gem, then mana potion, then the rune, reset after the gem's cooldown", function()
+  -- the gem and the rune share a cooldown here, so the sequence would get stuck on the rune
+  test(flavor .. ": a mana gem keeps the rune out of the macro until the last gem is gone", function()
     local client = mage(flavor, { [MANA_RUBY] = 1, [MAJOR_MANA_POTION] = 5, [DEMONIC_RUNE] = 2 })
     tick(client, LABEL)
-    assertEqual(client:macroText("AutoManaPotion"),
-      sequence("combat/60", MANA_RUBY, MAJOR_MANA_POTION, DEMONIC_RUNE))
+    assertEqual(client:macroText("AutoManaPotion"), sequence("combat/60", MANA_RUBY, MAJOR_MANA_POTION))
+
+    client:addToBags(MANA_RUBY, -1)
+    client:nextFrame()
+    assertEqual(client:macroText("AutoManaPotion"), sequence("combat", MAJOR_MANA_POTION, DEMONIC_RUNE))
   end)
 
-  test(flavor .. ": with no mana potion the rune follows the gem, or stands alone", function()
+  test(flavor .. ": with the mana gem in its own macro the rune follows the potion", function()
+    local client = mage(flavor, { [MANA_RUBY] = 1, [MAJOR_MANA_POTION] = 5, [DEMONIC_RUNE] = 2 })
+    tick(client, LABEL, "Separate Mana Gem macro (AutoManaGem)")
+    assertEqual(client:macroText("AutoManaPotion"), sequence("combat", MAJOR_MANA_POTION, DEMONIC_RUNE))
+  end)
+
+  test(flavor .. ": with no mana potion the gem stands alone, then the rune", function()
     local client = mage(flavor, { [MANA_RUBY] = 1, [DEMONIC_RUNE] = 2 })
     tick(client, LABEL)
-    assertEqual(client:macroText("AutoManaPotion"), sequence("combat/60", MANA_RUBY, DEMONIC_RUNE))
+    assertEqual(client:macroText("AutoManaPotion"), uses(MANA_RUBY))
 
     client:addToBags(MANA_RUBY, -1)
     client:nextFrame()
@@ -122,16 +133,20 @@ for _, flavor in ipairs({ "classic", "forever" }) do
     assertEqual(client:macroText("AutoManaPotion"), sequence("combat", MAJOR_MANA_POTION, DEMONIC_RUNE))
   end)
 
-  test(flavor .. ": the preview shows the rune last, and drops it with the box off", function()
-    local client = mage(flavor, { [MANA_RUBY] = 1, [MAJOR_MANA_POTION] = 5, [DEMONIC_RUNE] = 2 })
+  test(flavor .. ": the preview shows the rune last, and drops it with the box off or a mana gem", function()
+    local client = mage(flavor, { [MAJOR_MANA_POTION] = 5, [DEMONIC_RUNE] = 2 })
     tick(client, LABEL)
-    assertEqual(previewOf(client),
-      { Api.itemIcon(MANA_RUBY), Api.itemIcon(MAJOR_MANA_POTION), Api.itemIcon(DEMONIC_RUNE) })
+    assertEqual(previewOf(client), { Api.itemIcon(MAJOR_MANA_POTION), Api.itemIcon(DEMONIC_RUNE) })
 
-    client:clickCheckbox(LABEL)
+    client:addToBags(MANA_RUBY, 1)
     client:nextFrame()
     assertEqual(previewOf(client), { Api.itemIcon(MANA_RUBY), Api.itemIcon(MAJOR_MANA_POTION) })
-    assertEqual(client:macroText("AutoManaPotion"), sequence("combat/60", MANA_RUBY, MAJOR_MANA_POTION))
+
+    client:addToBags(MANA_RUBY, -1)
+    client:clickCheckbox(LABEL)
+    client:nextFrame()
+    assertEqual(previewOf(client), { Api.itemIcon(MAJOR_MANA_POTION) })
+    assertEqual(client:macroText("AutoManaPotion"), uses(MAJOR_MANA_POTION))
   end)
 
   test(flavor .. ": ticking the box in combat reaches the macro when combat ends", function()

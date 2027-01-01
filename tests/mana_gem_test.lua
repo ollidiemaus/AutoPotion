@@ -264,21 +264,25 @@ for _, flavor in ipairs({ "classic", "forever", "retail" }) do
 end
 
 for _, flavor in ipairs({ "classic", "forever" }) do
-  test(flavor .. ": skips a mana gem on cooldown for a demonic rune even without a mana potion", function()
+  -- the demonic rune shares the gem's cooldown, so it isn't ready any sooner
+  test(flavor .. ": doesn't skip a mana gem on cooldown for a demonic rune", function()
     local DEMONIC_RUNE = 12662
     local client = mage(flavor, { [MANA_RUBY] = 1, [DEMONIC_RUNE] = 2 }, {
-      itemCooldowns = { [MANA_RUBY] = { start = 1, duration = 60 } },
+      itemCooldowns = {
+        [MANA_RUBY] = { start = 1, duration = 60 },
+        [DEMONIC_RUNE] = { start = 1, duration = 60 },
+      },
     })
     client:openSettings("AutoPotion", "AutoManaPotion")
     client:clickCheckbox(SKIP_CD_LABEL)
     client:clickCheckbox("Include Demonic Runes")
     client:nextFrame()
-    assertEqual(client:macroText("AutoManaPotion"), uses(DEMONIC_RUNE))
-    assertEqual(previewOf(client), { Api.itemIcon(DEMONIC_RUNE) })
+    assertEqual(client:macroText("AutoManaPotion"), uses(MANA_RUBY))
+    assertEqual(previewOf(client), { Api.itemIcon(MANA_RUBY) })
     assertEqual(client.errors, {})
   end)
 
-  test(flavor .. ": keeps mana gem first when potion has longer CD even if demonic rune is ready", function()
+  test(flavor .. ": keeps mana gem first when potion has longer CD, without the demonic rune", function()
     local DEMONIC_RUNE = 12662
     local client = mage(flavor, { [MANA_RUBY] = 1, [MAJOR_MANA_POTION] = 5, [DEMONIC_RUNE] = 2 }, {
       itemCooldowns = {
@@ -292,9 +296,8 @@ for _, flavor in ipairs({ "classic", "forever" }) do
     client:nextFrame()
     assertEqual(client:macroText("AutoManaPotion"),
       "#showtooltip\n/castsequence reset=combat/60 item:" .. MANA_RUBY
-        .. ", item:" .. MAJOR_MANA_POTION .. ", item:" .. DEMONIC_RUNE)
-    assertEqual(previewOf(client),
-      { Api.itemIcon(MANA_RUBY), Api.itemIcon(MAJOR_MANA_POTION), Api.itemIcon(DEMONIC_RUNE) })
+        .. ", item:" .. MAJOR_MANA_POTION)
+    assertEqual(previewOf(client), { Api.itemIcon(MANA_RUBY), Api.itemIcon(MAJOR_MANA_POTION) })
     assertEqual(client.errors, {})
   end)
 end

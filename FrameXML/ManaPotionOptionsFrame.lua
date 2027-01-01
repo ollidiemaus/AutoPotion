@@ -16,7 +16,7 @@ function ham.manaPotionSettingsFrame:recalculateContentHeight()
 end
 
 -- Update the Mana Potion Priority section: the ticked mana spells the character knows, then the
--- mana potion items in the bags, best first
+-- mana potion items in the bags, best first, then the worn mana items
 function ham.manaPotionSettingsFrame:updateManaPotionPrio()
 	local row = self.priorityRow
 	if row == nil then return end
@@ -44,6 +44,9 @@ function ham.manaPotionSettingsFrame:updateManaPotionPrio()
 		table.insert(items, demonicRune)
 	end
 	row:addItemsInBags(items)
+	for _, item in ipairs(ham.getWornManaItems()) do
+		row:add("item", item.getId())
+	end
 	row:finish()
 	self:recalculateContentHeight()
 end
@@ -212,7 +215,10 @@ function ham.manaPotionSettingsFrame:InitializeOptions()
 		end)
 		demonicRuneButton:HookScript("OnEnter", function(_, btn, down)
 			GameTooltip:SetOwner(demonicRuneButton, "ANCHOR_TOPRIGHT")
-			GameTooltip:SetText(L["Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. It has a cooldown of its own, so the next press uses it."], nil, nil, nil, nil, true)
+			GameTooltip:SetText(ham.demonicRunesShareGemCooldown
+				and L["Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. It shares its cooldown with the mana gems, so it is left out while the macro uses a mana gem."]
+				or L["Use a Demonic Rune or Dark Rune after the mana potion. It costs you health. It has a cooldown of its own, so the next press uses it."],
+				nil, nil, nil, nil, true)
 			GameTooltip:Show()
 		end)
 		demonicRuneButton:HookScript("OnLeave", function(_, btn, down)
@@ -220,6 +226,26 @@ function ham.manaPotionSettingsFrame:InitializeOptions()
 		end)
 		ham.settingsFrame:trackOptionCheckbox(demonicRuneButton, "includeDemonicRunes")
 		lastCheckbox = demonicRuneButton
+	end
+
+	-- use worn mana items toggle (gear that restores mana on use, like Robe of the Archmage)
+	if ham.offersWornManaItems() then
+		local wornManaItemsButton = CreateFrame("CheckButton", nil, self.content, "InterfaceOptionsCheckButtonTemplate")
+		wornManaItemsButton:SetPoint("TOPLEFT", lastCheckbox, "BOTTOMLEFT", 0, -8)
+		wornManaItemsButton.Text:SetText(L["Use worn mana items"])
+		wornManaItemsButton:HookScript("OnClick", function(_, btn, down)
+			ham.settingsFrame:updateConfig("useWornManaItems", wornManaItemsButton:GetChecked())
+		end)
+		wornManaItemsButton:HookScript("OnEnter", function(_, btn, down)
+			GameTooltip:SetOwner(wornManaItemsButton, "ANCHOR_TOPRIGHT")
+			GameTooltip:SetText(L["Also use the gear you wear that restores mana, like Robe of the Archmage or Warmth of Forgiveness. Every press uses each one that is ready, together with the mana gem or potion."], nil, nil, nil, nil, true)
+			GameTooltip:Show()
+		end)
+		wornManaItemsButton:HookScript("OnLeave", function(_, btn, down)
+			GameTooltip:Hide()
+		end)
+		ham.settingsFrame:trackOptionCheckbox(wornManaItemsButton, "useWornManaItems")
+		lastCheckbox = wornManaItemsButton
 	end
 
 	-- mana potion priority header

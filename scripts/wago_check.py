@@ -87,6 +87,13 @@ NOT_CONSUMABLE_CLASS_OK = {
     5514,  # Mana Agate, a mana gem filed under Armor/Miscellaneous in every client
     12662,  # Demonic Rune, filed under Trade Goods/Other on Forever
     20520,  # Dark Rune, filed under Trade Goods/Other on Forever
+    # Worn mana items, which are gear
+    14152,  # Robe of the Archmage
+    19930,  # Mar'li's Eye
+    20525,  # Earthen Sigil
+    21748, 21777, 24127, 35703,  # Figurines: Jade, Emerald and Talasite Owl, Seaspray Albatross
+    23027, 236320,  # Warmth of Forgiveness
+    227967,  # Second Wind (Season of Discovery)
     # Food and drink Retail files under Miscellaneous
     17405,  # Green Garden Tea
     *range(128779, 128792),  # the starting zones' rations, Northshire to Deathknell
